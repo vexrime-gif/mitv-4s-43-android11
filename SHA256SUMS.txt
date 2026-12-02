@@ -1,2 +1,9 @@
-895d7ac3251281ff23a77ebad9a54c27d17fe4133f78f59856ec1a981b8c1aab  wipedata/MiTVUpgrade_6886.bin
-40487ffddf312116b0c1d1320aa536ce41c4801a8d4c60f64c15d9b5234e2c83  keepdata/MiTVUpgrade_6886.bin
+# SHA-256 Checksums for Xiaomi Mi TV 4S 43" (L43M5-5ARUM / nino) Android 11 Port
+
+# v1.0-wipedata (Clean install — required when upgrading from stock Android 9)
+# Size: 1838878752 bytes (1.71 GiB)
+9544cd98d23e8da7e6b64ab3579b7b520fb0287f3cb1d3212af3b60f4cf19a4a  wipedata/MiTVUpgrade_6886.bin
+
+# v1.0-keepdata (Update over existing Android 11 port — preserves /data)
+# Size: 1837826080 bytes (1.71 GiB)
+d6ad9c98685a947e45eabe1f6a41ece065af05639db02cb53aca4ce7599dcb8b  keepdata/MiTVUpgrade_6886.bin
