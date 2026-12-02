@@ -33,8 +33,8 @@ Pick one build below. Both releases ship the exact filename expected by the boot
 
 | Build | Use case | Size | SHA-256 | Release |
 | :--- | :--- | :---: | :--- | :---: |
-| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install. | 1.71 GiB | `9544cd98d23e8da7e6b64ab3579b7b520fb0287f3cb1d3212af3b60f4cf19a4a` | [**Download `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-wipedata) |
-| **`keepdata`** | Updating an existing Android 11 port while keeping apps, accounts, and settings. | 1.71 GiB | `d6ad9c98685a947e45eabe1f6a41ece065af05639db02cb53aca4ce7599dcb8b` | [**Download `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-keepdata) |
+| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install. | 1.73 GiB | `b195ba945c25fd3e7ec77c1bcbee91be6ec535954b168b898830749b6fe980d9` | [**Download `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-wipedata) |
+| **`keepdata`** | Updating an existing Android 11 port while keeping apps, accounts, and settings. | 1.73 GiB | `b8fe737c53662987eb455fcc7fe78fa7231c0d9228c382211a3c316c7fad0806` | [**Download `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-keepdata) |
 
 ## Tested Hardware
 
@@ -127,6 +127,7 @@ Pick one build below. Both releases ship the exact filename expected by the boot
 6. Keep holding until the blue **`Upgrading…`** progress screen appears, then release.
 7. Wait **5–7 minutes** for flashing to complete. **Do not disconnect power during the update.**
 8. After flashing finishes, **unplug the USB drive** and wait for boot (first boot after `wipedata` takes 3–5 minutes).
+9. Magisk 31.1 installs automatically on first boot. If Magisk shows an "Additional Setup" / reboot dialog when opened, simply press **Cancel**.
 
 To revert to Android 9 later, place a stock `MiTVUpgrade_6886.bin` on the root of a FAT32 drive and repeat the same button-hold sequence.
 

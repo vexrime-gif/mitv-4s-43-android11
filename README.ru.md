@@ -33,8 +33,8 @@ Android 11 (`machuca 1065`) с Magisk 31.1 и NinoHome 4.0 для **Xiaomi Mi TV
 
 | Сборка | Назначение | Размер | SHA-256 | Релиз |
 | :--- | :--- | :---: | :--- | :---: |
-| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data`. | 1.71 ГБ | `9544cd98d23e8da7e6b64ab3579b7b520fb0287f3cb1d3212af3b60f4cf19a4a` | [**Скачать `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-wipedata) |
-| **`keepdata`** | Обновление поверх уже установленного порта Android 11 с сохранением приложений, аккаунтов и настроек. | 1.71 ГБ | `d6ad9c98685a947e45eabe1f6a41ece065af05639db02cb53aca4ce7599dcb8b` | [**Скачать `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-keepdata) |
+| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data`. | 1.73 ГБ | `b195ba945c25fd3e7ec77c1bcbee91be6ec535954b168b898830749b6fe980d9` | [**Скачать `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-wipedata) |
+| **`keepdata`** | Обновление поверх уже установленного порта Android 11 с сохранением приложений, аккаунтов и настроек. | 1.73 ГБ | `b8fe737c53662987eb455fcc7fe78fa7231c0d9228c382211a3c316c7fad0806` | [**Скачать `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-keepdata) |
 
 ## Протестированное железо
 
@@ -127,6 +127,7 @@ Android 11 (`machuca 1065`) с Magisk 31.1 и NinoHome 4.0 для **Xiaomi Mi TV
 6. Держите кнопку до появления синего экрана **`Upgrading…`**, затем отпустите.
 7. Дождитесь завершения прошивки (**5–7 минут**). **Не отключайте питание во время процесса.**
 8. После окончания прошивки **вытащите флешку** и дождитесь загрузки (первый запуск после `wipedata` занимает 3–5 минут).
+9. Magisk 31.1 установится автоматически при первом запуске. Если при открытии Magisk выскочит окно про дополнительную настройку и перезагрузку, просто нажмите **Отмена (Cancel)**.
 
 Для отката на Android 9 достаточно записать стоковый `MiTVUpgrade_6886.bin` в корень FAT32-флешки и повторить ту же процедуру с удержанием кнопки.
 
