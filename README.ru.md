@@ -14,7 +14,7 @@ Android 11 (`machuca 1065`) с Magisk 31.1 и NinoHome 4.0 для **Xiaomi Mi TV
 
 [**🇬🇧 English (README.md)**](README.md) · **🇷🇺 Русский**
 
-[Скачать](#скачать-прошивку) · [Скриншоты](#скриншоты) · [Сравнение](#сравнение-android-9-и-android-11) · [Установка](#установка-с-флешки) · [Проверка SHA-256](#проверка-контрольных-сумм)
+[Скачать](#скачать-прошивку) · [Скриншоты](#скриншоты) · [Сравнение](#сравнение-android-9-и-android-11) · [Установка](#установка-с-флешки) · [Проверка SHA-256](#проверка-контрольных-сумм) · [Поддержать](#поддержать-проект)
 
 <br />
 
@@ -143,6 +143,18 @@ Get-FileHash MiTVUpgrade_6886.bin -Algorithm SHA256
 ```
 
 Актуальные суммы также хранятся в файле [`SHA256SUMS.txt`](SHA256SUMS.txt).
+
+## Поддержать проект
+
+Если порт оказался полезным и вы хотите поддержать разработку:
+
+| Сеть | Адрес |
+| :--- | :--- |
+| **Bitcoin (BTC)** | `bc1p9hw3zsg6aqqjct0zhtfn8vqga7kf2j0uk53njqgcdk29w76jv5fsxz5t96` |
+| **Ethereum (ETH)** | `0x9a1E4DBa47b5936b6800d4Ed747f13F36446C872` |
+| **Solana (SOL)** | `2uwejiVRqYUuVV6kkcRa1AFoaQwGfqb6CG1R93u9mXmj` |
+| **Hyperliquid** | `0x9a1E4DBa47b5936b6800d4Ed747f13F36446C872` |
+| **TON** | `UQAXKr-WhuKkPcy4P0SUe3golvYKPbPJxuCNvMvcwffrkgLc` |
 
 ## Используемые компоненты
 

@@ -14,7 +14,7 @@ Android 11 (`machuca 1065`) with Magisk 31.1 and NinoHome 4.0 for **Xiaomi Mi TV
 
 **English** · [**🇷🇺 Русский (README.ru.md)**](README.ru.md)
 
-[Downloads](#downloads) · [Screenshots](#screenshots) · [Android 9 vs 11](#android-9-vs-android-11) · [Installation](#installation) · [Checksums](#verify-checksums)
+[Downloads](#downloads) · [Screenshots](#screenshots) · [Android 9 vs 11](#android-9-vs-android-11) · [Installation](#installation) · [Checksums](#verify-checksums) · [Support](#support)
 
 <br />
 
@@ -143,6 +143,18 @@ Get-FileHash MiTVUpgrade_6886.bin -Algorithm SHA256
 ```
 
 Full checksums are also stored in [`SHA256SUMS.txt`](SHA256SUMS.txt).
+
+## Support
+
+If this port is useful and you want to support further development:
+
+| Network | Address |
+| :--- | :--- |
+| **Bitcoin (BTC)** | `bc1p9hw3zsg6aqqjct0zhtfn8vqga7kf2j0uk53njqgcdk29w76jv5fsxz5t96` |
+| **Ethereum (ETH)** | `0x9a1E4DBa47b5936b6800d4Ed747f13F36446C872` |
+| **Solana (SOL)** | `2uwejiVRqYUuVV6kkcRa1AFoaQwGfqb6CG1R93u9mXmj` |
+| **Hyperliquid** | `0x9a1E4DBa47b5936b6800d4Ed747f13F36446C872` |
+| **TON** | `UQAXKr-WhuKkPcy4P0SUe3golvYKPbPJxuCNvMvcwffrkgLc` |
 
 ## Credits & Upstream Components
 
