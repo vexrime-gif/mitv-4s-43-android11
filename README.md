@@ -27,12 +27,10 @@ Android 11 (`machuca 1065`) with Magisk 31.1 and NinoHome 4.1 for **Xiaomi Mi TV
 > [!IMPORTANT]
 > **Bootloader safety:** This firmware does not modify or flash `MBOOT` or `mmcblk0boot0`. Your factory bootloader stays intact, so you can revert to stock Android 9 over USB at any time. Flash at your own risk.
 
-> [!WARNING]
-> Tested on L43M5-5ARUM (43″). A 55″ MSSP1 installation was reported to restart at 34%. The cause is unconfirmed.
 
 ## Downloads
 
-Download all four parts from one release and follow REASSEMBLE.txt. The resulting file must be named `MiTVUpgrade_6886.bin`.
+Download `MiTVUpgrade_6886.bin` from the appropriate release and check its SHA-256.
 
 | Build | Use case | Size | SHA-256 | Release |
 | :--- | :--- | :---: | :--- | :---: |
