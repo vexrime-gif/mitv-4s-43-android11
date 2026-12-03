@@ -2,13 +2,13 @@
 
 # Xiaomi Mi TV 4S 43" · Android 11 Port
 
-Android 11 (`machuca 1065`) with Magisk 31.1 and NinoHome 4.0 for **Xiaomi Mi TV 4S 43" Russia** (`L43M5-5ARUM` / `nino` / MStar M7322)
+Android 11 (`machuca 1065`) with Magisk 31.1 and NinoHome 4.1 for **Xiaomi Mi TV 4S 43" Russia** (`L43M5-5ARUM` / `nino` / MStar M7322)
 
 <p>
   <a href="#downloads"><img src="https://img.shields.io/badge/Android-11%20(API%2030)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 11" /></a>
   <a href="#android-9-vs-android-11"><img src="https://img.shields.io/badge/Kernel-4.9.243+-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux 4.9.243+" /></a>
   <a href="#downloads"><img src="https://img.shields.io/badge/Root-Magisk%2031.1-00AF9C?style=for-the-badge" alt="Magisk 31.1" /></a>
-  <a href="#screenshots"><img src="https://img.shields.io/badge/Launcher-NinoHome%204.0-5B8DEF?style=for-the-badge" alt="NinoHome 4.0" /></a>
+  <a href="#screenshots"><img src="https://img.shields.io/badge/Launcher-NinoHome%204.1-5B8DEF?style=for-the-badge" alt="NinoHome 4.1" /></a>
   <a href="#installation"><img src="https://img.shields.io/badge/MBOOT-Untouched-2EA043?style=for-the-badge" alt="MBOOT Untouched" /></a>
 </p>
 
@@ -27,14 +27,17 @@ Android 11 (`machuca 1065`) with Magisk 31.1 and NinoHome 4.0 for **Xiaomi Mi TV
 > [!IMPORTANT]
 > **Bootloader safety:** This firmware does not modify or flash `MBOOT` or `mmcblk0boot0`. Your factory bootloader stays intact, so you can revert to stock Android 9 over USB at any time. Flash at your own risk.
 
+> [!WARNING]
+> Tested on L43M5-5ARUM (43″). A 55″ MSSP1 installation was reported to restart at 34%. The cause is unconfirmed.
+
 ## Downloads
 
-Pick one build below. Both releases ship the exact filename expected by the bootloader (`MiTVUpgrade_6886.bin`), so do not rename the file.
+Download all four parts from one release and follow REASSEMBLE.txt. The resulting file must be named `MiTVUpgrade_6886.bin`.
 
 | Build | Use case | Size | SHA-256 | Release |
 | :--- | :--- | :---: | :--- | :---: |
-| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install. | 1.73 GiB | `b195ba945c25fd3e7ec77c1bcbee91be6ec535954b168b898830749b6fe980d9` | [**Download `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-wipedata) |
-| **`keepdata`** | Updating an existing Android 11 port while keeping apps, accounts, and settings. | 1.73 GiB | `b8fe737c53662987eb455fcc7fe78fa7231c0d9228c382211a3c316c7fad0806` | [**Download `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.0-keepdata) |
+| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install. | 1.73 GiB | `6835535e17d1d9a17163b8a1a56b6686eff123a4c24d6a9c9ef178d63f4dbcaf` | [**Download `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.1-wipedata) |
+| **`keepdata`** | Updating an existing Android 11 port while keeping apps, accounts, and settings. | 1.73 GiB | `95aa78df906456088c54138b0d8080be1d1791be1afcc6309f7a8a7ce00a7962` | [**Download `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.1-keepdata) |
 
 ## Tested Hardware
 
@@ -52,7 +55,7 @@ Pick one build below. Both releases ship the exact filename expected by the boot
 | **OS & Kernel** | Android 9 (API 28), Linux `4.9.118` | **Android 11 (API 30), Linux `4.9.243+`** |
 | **Root** | None | **Magisk 31.1** in SAR ramdisk (stock kernel binary untouched) |
 | **Hardware Crypto** | Software CPU crypto only | **4 ARMv8 CE modules** (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) for faster VPN and HTTPS |
-| **Launcher** | PatchWall + ad-heavy Google TV | **NinoHome 4.0** (`priv-app` + Cortex-A55 `speed` AOT): follows Android TV system language (11 languages), 10 color themes, deduplicated Watch Next, service filters, D-pad app reordering, Open-Meteo weather, 1080p screensaver |
+| **Launcher** | PatchWall + ad-heavy Google TV | **NinoHome 4.1** (`priv-app`): follows Android TV system language (11 languages), four themes with distinct layouts, deduplicated Watch Next, service filters, D-pad app reordering, Open-Meteo weather, 1080p screensaver |
 | **System Bloat & RAM** | 40+ telemetry, ad, and background services (`TVManager`, `MiTVGallery`, `PatchWall`, etc.) | **40+ packages and daemons removed** (~415 MB RAM freed, >250 MB storage reclaimed) plus system `hosts` ad/telemetry blocklist |
 | **4K Playback & Tuning** | 4K frame drops and memory stalls | **Mali-470 locked at 600 MHz**, ZRAM 900 MB LZ4 (`swappiness=60`, `page-cluster=0`), SurfaceFlinger tuning, `hashKey_Merlin_RU.bin` HW decoders (4K60 VP9/HEVC/AVC), `cubic` + `pfifo_fast` Wi-Fi stack |
 | **Display & HDMI 2.0** | HDMI Enhanced Mode hidden | **HDMI 2.0 Enhanced Mode unlocked** (4K 60Hz HDR / 10-bit) + BOE 43" color matrices on A11 MIU tables |
@@ -61,14 +64,14 @@ Pick one build below. Both releases ship the exact filename expected by the boot
 | **Fonts & Controllers** | Legacy Roboto, basic A9 keylayouts | **Medeo v1.1.0** (`MedeoSans` + `MedeoMono`), **Noto 3D Emoji**, and **177 keylayouts + 21 IDC configs** (AOSP 17 + HyperOS TV) |
 
 <details>
-<summary><b>Technical details: NinoHome 4.0 languages, kernel modules & removed packages</b></summary>
+<summary><b>Technical details: NinoHome 4.1 languages, kernel modules & removed packages</b></summary>
 
 <br />
 
-- **NinoHome 4.0 automatic localization (11 languages):** Switches automatically with Android TV system settings: English, Russian, Ukrainian, French, German, Spanish, Italian, Polish, Turkish, Belarusian, and Kazakh.
+- **NinoHome 4.1 automatic localization (11 languages):** Switches automatically with Android TV system settings: English, Russian, Ukrainian, French, German, Spanish, Italian, Polish, Turkish, Belarusian, and Kazakh.
 - **Hardware 4K decoders:** Ships the original `hashKey_Merlin_RU.bin` in `/tvconfig/config/HASHKEY_SIGN/` so hardware AVC, HEVC, VP9 (4K60), AAC, and AC3 decoding work without crashes.
 - **Active kernel modules:** `aes-ce-cipher.ko`, `ghash-ce.ko`, `sha1-ce.ko`, `crc32-arm64.ko`, plus BusyBox 1.37.0 in `/system/xbin` (67 applet links).
-- **Removed bloat & daemons:** `updateservice` (OTA), `MiTVBiAnalytics`, `MiTVStat`, `MNetflixObserver`, `MiChannel`, `mitvplus`, `PlayAutoInstallConfig`, `Netflix`, `Primevideo`, `PlayGamesPano`, `VideosPano`, `Backdrop`, `GoogleFeedback`, `TVMusic`, `TVLauncher`, `TVRecommendations`, `TvHome` (PatchWall), `FloatingFrame`, `TvLock`, `BackgroundDetectionService`, `MiTVGallery`, `MiTVDream`, `TVManager`, `CalendarProvider`, `ContactsProvider`, `SecureElement`, `RetailDisplay`, `DeskClock`, `iorapd`, `perfetto`, `traced`, `incidentd`, `k2logcat`, `mtk_dynamic_swappiness`, duplicate `/vendor/etc/recovery.img` (33 MB), and unused audio profiles.
+- **Removed bloat & daemons:** `updateservice` (OTA), `MiTVBiAnalytics`, `MiTVStat`, `MNetflixObserver`, `MiChannel`, `mitvplus`, `PlayAutoInstallConfig`, `Netflix`, `Primevideo`, `PlayGamesPano`, `VideosPano`, `Backdrop`, `GoogleFeedback`, `TVMusic`, `TVLauncher`, `TVRecommendations`, `TvHome` (PatchWall), `FloatingFrame`, `TvLock`, `BackgroundDetectionService`, `MiTVGallery`, `MiTVDream`, `TVManager`, `CalendarProvider`, `ContactsProvider`, `SecureElement`, `RetailDisplay`, `DeskClock`, `iorapd`, `perfetto`, `traced`, `incidentd`, `k2logcat`, `mtk_dynamic_swappiness`, duplicate `/vendor/etc/recovery.img` (33 MB).
 
 </details>
 
@@ -81,8 +84,8 @@ Pick one build below. Both releases ship the exact filename expected by the boot
       <sub><b>System Info:</b> Android 11, Kernel 4.9.243+, Build RTT2.211214.001.1065</sub>
     </td>
     <td width="50%">
-      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.0 Home Screen" width="100%" /><br />
-      <sub><b>NinoHome 4.0:</b> Pinned apps, Continue Watching, and cross-service shelves</sub>
+      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1 Home Screen" width="100%" /><br />
+      <sub><b>NinoHome 4.1:</b> Pinned apps, Continue Watching, and cross-service shelves</sub>
     </td>
   </tr>
   <tr>
@@ -102,7 +105,7 @@ Pick one build below. Both releases ship the exact filename expected by the boot
     </td>
     <td width="50%">
       <img src="screenshots/06_themes_settings.png" alt="10 Themes in Settings" width="100%" /><br />
-      <sub><b>Settings:</b> 10 color themes (Nino, HyperOS, Apple Glass, OLED Black, etc.)</sub>
+      <sub><b>Settings:</b> Theme selector in NinoHome 4.0</sub>
     </td>
   </tr>
   <tr>
