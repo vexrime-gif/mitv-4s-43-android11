@@ -34,8 +34,8 @@ Download `MiTVUpgrade_6886.bin` from the appropriate release and check its SHA-2
 
 | Build | Use case | Size | SHA-256 | Release |
 | :--- | :--- | :---: | :--- | :---: |
-| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install. | 1.73 GiB | `6835535e17d1d9a17163b8a1a56b6686eff123a4c24d6a9c9ef178d63f4dbcaf` | [**Download `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.1-wipedata) |
-| **`keepdata`** | Updating an existing Android 11 port while keeping apps, accounts, and settings. | 1.73 GiB | `95aa78df906456088c54138b0d8080be1d1791be1afcc6309f7a8a7ce00a7962` | [**Download `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.1-keepdata) |
+| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install. | 1.71 GiB | `e3ba0985e20832ab2f28227f43d6d281d14bd2f96b2e4ca3a1774cee095a1e3f` | [**Download `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-wipedata) |
+| **`keepdata`** | Updating an existing Android 11 port while keeping apps, accounts, and settings. | 1.71 GiB | `70bfc0d9b985a00aceeb5606ece2801847d8818f94450fa74f1e00bf779ecad1` | [**Download `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-keepdata) |
 
 ## Tested Hardware
 

@@ -34,8 +34,8 @@ Android 11 (`machuca 1065`) с Magisk 31.1 и NinoHome 4.1 для **Xiaomi Mi TV
 
 | Сборка | Назначение | Размер | SHA-256 | Релиз |
 | :--- | :--- | :---: | :--- | :---: |
-| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data`. | 1.73 ГБ | `6835535e17d1d9a17163b8a1a56b6686eff123a4c24d6a9c9ef178d63f4dbcaf` | [**Скачать `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.1-wipedata) |
-| **`keepdata`** | Обновление поверх уже установленного порта Android 11 с сохранением приложений, аккаунтов и настроек. | 1.73 ГБ | `95aa78df906456088c54138b0d8080be1d1791be1afcc6309f7a8a7ce00a7962` | [**Скачать `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.1-keepdata) |
+| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data`. | 1.71 ГБ | `e3ba0985e20832ab2f28227f43d6d281d14bd2f96b2e4ca3a1774cee095a1e3f` | [**Скачать `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-wipedata) |
+| **`keepdata`** | Обновление поверх уже установленного порта Android 11 с сохранением приложений, аккаунтов и настроек. | 1.71 ГБ | `70bfc0d9b985a00aceeb5606ece2801847d8818f94450fa74f1e00bf779ecad1` | [**Скачать `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-keepdata) |
 
 ## Протестированное железо
 
