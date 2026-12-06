@@ -1,154 +1,322 @@
 <div align="center">
 
-# Xiaomi Mi TV 4S 43" · Порт Android 11
+<a id="top"></a>
 
-Android 11 (`machuca 1065`) с Magisk 31.1 и NinoHome 4.1 для **Xiaomi Mi TV 4S 43" Russia** (`L43M5-5ARUM` / `nino` / MStar M7322)
+# Xiaomi Mi TV 4S 43" · Android 11
+
+**`machuca 1065`** · Magisk 31.1 · NinoHome 4.1 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="#скачать-прошивку"><img src="https://img.shields.io/badge/Android-11%20(API%2030)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 11" /></a>
-  <a href="#сравнение-android-9-и-android-11"><img src="https://img.shields.io/badge/Ядро-4.9.243+-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux 4.9.243+" /></a>
-  <a href="#скачать-прошивку"><img src="https://img.shields.io/badge/Root-Magisk%2031.1-00AF9C?style=for-the-badge" alt="Magisk 31.1" /></a>
-  <a href="#скриншоты"><img src="https://img.shields.io/badge/Лаунчер-NinoHome%204.1-5B8DEF?style=for-the-badge" alt="NinoHome 4.1" /></a>
-  <a href="#установка-с-флешки"><img src="https://img.shields.io/badge/MBOOT-Не%20тронут-2EA043?style=for-the-badge" alt="MBOOT Untouched" /></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.2%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="Загрузки v1.2" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.2%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
+  <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%AF%D0%B4%D1%80%D0%BE-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/%D0%AF%D0%B4%D1%80%D0%BE-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
+  <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
+  <a href="#gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NinoHome-4.1-6D28D9?style=for-the-badge&labelColor=24292F" /><img alt="NinoHome 4.1" src="https://img.shields.io/badge/NinoHome-4.1-6D28D9?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
 </p>
 
-[**🇬🇧 English (README.md)**](README.md) · **🇷🇺 Русский**
+<p>
+  <a href="#downloads"><kbd> Скачать </kbd></a>
+  <a href="#architecture"><kbd> Схема </kbd></a>
+  <a href="#comparison"><kbd> A9 и A11 </kbd></a>
+  <a href="#gallery"><kbd> Галерея </kbd></a>
+  <a href="#specs"><kbd> Железо </kbd></a>
+  <a href="#installation"><kbd> Установка </kbd></a>
+  <a href="#checksums"><kbd> SHA-256 </kbd></a>
+  <a href="#faq"><kbd> FAQ </kbd></a>
+  <a href="#support"><kbd> Поддержать </kbd></a>
+    ·  
+  <a href="README.md">EN</a> / <b>RU</b>
+</p>
 
-[Скачать](#скачать-прошивку) · [Скриншоты](#скриншоты) · [Сравнение](#сравнение-android-9-и-android-11) · [Установка](#установка-с-флешки) · [Проверка SHA-256](#проверка-контрольных-сумм) · [Поддержать](#поддержать-проект)
-
-<br />
-
-<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.0 на Xiaomi Mi TV 4S 43" width="92%" />
+<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1 на Xiaomi Mi TV 4S 43" width="100%" />
 
 </div>
 
----
+| ~415 МБ ОЗУ свободно | 4K60 HDR и HDMI 2.0 | Удалено 40+ служб | MBOOT не тронут[^1] |
+| :---: | :---: | :---: | :---: |
+| >250 МБ очищено в системе | Аппаратные декодеры и 10-bit | Без телеметрии и рекламы | Откат на Android 9 в любой момент |
 
 > [!IMPORTANT]
-> **Безопасность загрузчика:** разделы `MBOOT` и `mmcblk0boot0` в этой прошивке не изменяются и не прошиваются. Родной загрузчик телевизора остаётся нетронутым. Для восстановления сначала подберите USB-образ для точной модели. Все действия выполняются на свой страх и риск.
+> **Безопасность загрузчика.** Разделы `MBOOT` и `mmcblk0boot0` в этой прошивке не изменяются и не прошиваются. Родной загрузчик телевизора остаётся нетронутым. Для восстановления сначала подберите USB-образ для точной модели. Все действия выполняются на свой страх и риск.
 
+---
+
+<a id="downloads"></a>
 
 ## Скачать прошивку
 
-Скачайте `MiTVUpgrade_6886.bin` из нужного релиза и сверьте SHA-256.
+Оба релиза содержат образ `MiTVUpgrade_6886.bin`. Перед записью на флешку сверьте контрольную сумму в разделе [Проверка SHA-256](#checksums).
 
-| Сборка | Назначение | Размер | SHA-256 | Релиз |
-| :--- | :--- | :---: | :--- | :---: |
-| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data`. | 1.71 ГБ | `e3ba0985e20832ab2f28227f43d6d281d14bd2f96b2e4ca3a1774cee095a1e3f` | [**Скачать `wipedata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-wipedata) |
-| **`keepdata`** | Обновление поверх уже установленного порта Android 11 с сохранением приложений, аккаунтов и настроек. | 1.71 ГБ | `70bfc0d9b985a00aceeb5606ece2801847d8818f94450fa74f1e00bf779ecad1` | [**Скачать `keepdata`**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-keepdata) |
+| Сборка | Назначение | Размер | Релиз |
+| :--- | :--- | :---: | :---: |
+| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 1.71 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.2 wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-wipedata) |
+| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 1.71 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.2 keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-keepdata) |
 
-## Протестированное железо
+---
 
-| Компонент | Характеристики |
-| :--- | :--- |
-| **Модель** | Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM`, SKU `ELA4528RU`, сборка РФ) |
-| **Плата и код** | `nino` (`MiTV-MSSP1`), плата `MST148B_10ANQHT_18115` (`V57Y`, профиль `V57Y_28`) |
-| **Матрица** | BOE 43" 4K UHD 3840x2160 (`UD_VB1_8LANE_BOE_H10_43.ini`). Профили CSOT 43" (`pq_F1A`) и остальные панели платы `V57Y` также включены. |
-| **Платформа** | MStar / MediaTek **M7322** (4x Cortex-A55), Mali-470 MP3, 2 ГБ ОЗУ, Wi-Fi/BT MT7668 |
+<a id="architecture"></a>
+
+## Схема обновления и отката
+
+```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif",
+    "fontSize": "13px",
+    "lineColor": "#484F58",
+    "edgeLabelBackground": "#0D1117",
+    "textColor": "#C9D1D9"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 32,
+    "rankSpacing": 48,
+    "padding": 18
+  }
+}}%%
+flowchart LR
+    A9("<b>Стоковый Android 9</b><br/>nino 4768"):::muted
+    A11("<b>Порт Android 11</b><br/>Текущая сборка"):::muted
+
+    WIPE(["<b>wipedata</b><br/>Чистая установка · очистка /data"]):::blue
+    KEEP(["<b>keepdata</b><br/>Обновление · сохраняет /data"]):::indigo
+
+    FLASH("<b>Прошивка с USB · FAT32 MBR</b><br/>MiTVUpgrade_6886.bin<br/>Кнопка MI + питание"):::hub
+
+    SYS("<b>Android 11 · machuca 1065</b><br/>Magisk 31.1 · NinoHome 4.1"):::green
+    SAFE(["<b>MBOOT не тронут</b><br/>Откат на сток A9 в любой момент"]):::teal
+
+    A9 --> WIPE
+    A11 --> KEEP
+    WIPE --> FLASH
+    KEEP --> FLASH
+    FLASH --> SYS
+    FLASH -.->|"Загрузчик не затрагивается"| SAFE
+
+    classDef muted fill:#161B22,stroke:#30363D,stroke-width:1.5px,color:#E6EDF3
+    classDef blue fill:#0B2545,stroke:#0A84FF,stroke-width:1.5px,color:#FFFFFF
+    classDef indigo fill:#1D1B4B,stroke:#6366F1,stroke-width:1.5px,color:#FFFFFF
+    classDef hub fill:#1C2128,stroke:#8B949E,stroke-width:1.5px,color:#F0F6FC
+    classDef green fill:#0B2E1E,stroke:#30D158,stroke-width:2px,color:#FFFFFF
+    classDef teal fill:#0B2929,stroke:#2DD4BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E6EDF3
+
+    linkStyle 0,2 stroke:#0A84FF,stroke-width:1.5px
+    linkStyle 1,3 stroke:#6366F1,stroke-width:1.5px
+    linkStyle 4 stroke:#30D158,stroke-width:2px
+    linkStyle 5 stroke:#2DD4BF,stroke-width:1.5px
+```
+
+---
+
+<a id="comparison"></a>
 
 ## Сравнение Android 9 и Android 11
 
 | Параметр | Стоковый Android 9 (`nino 4768`) | Порт Android 11 (`machuca 1065`) |
 | :--- | :--- | :--- |
-| **ОС и ядро** | Android 9 (API 28), Linux `4.9.118` | **Android 11 (API 30), Linux `4.9.243+`** |
+| **ОС и ядро** | Android 9 (API 28) · Linux `4.9.118` | **Android 11 (API 30) · Linux `4.9.243+`** |
 | **Root** | Нет | **Magisk 31.1** в SAR ramdisk (бинарник ядра не патчен) |
-| **Аппаратное шифрование** | Только программно на CPU | **4 модуля ARMv8 CE** (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) ускоряют VPN и HTTPS |
-| **Лаунчер** | Тяжёлый PatchWall + Google TV с рекламой | **NinoHome 4.1** (`priv-app`): автоматический язык системы (11 языков), четыре темы с разной геометрией, дедупликация рекомендаций, фильтры кинотеатров, сортировка приложений пультом, погода Open-Meteo, заставка 1080p |
-| **Мусор и ОЗУ** | 40+ рекламных и фоновых служб (`TVManager`, `MiTVGallery`, `PatchWall` и др.) | **Удалено >40 пакетов и демонов** (~415 МБ ОЗУ свободно, >250 МБ в системе) + системный `hosts`-блокер рекламы |
-| **4K-видео и настройка** | Просадки кадров и нехватка памяти в 4K | **Mali-470 зафиксирован на 600 МГц**, ZRAM 900 МБ LZ4 (`swappiness=60`, `page-cluster=0`), тюнинг SurfaceFlinger, ключ `hashKey_Merlin_RU.bin` (4K60 VP9/HEVC/AVC), стек Wi-Fi `cubic` + `pfifo_fast` |
-| **Экран и HDMI 2.0** | Расширенный режим HDMI скрыт | **Разблокирован HDMI 2.0 Enhanced Mode** (4K 60Hz HDR / 10-bit) + цветовые матрицы BOE 43" на таблицах MIU от A11 |
+| **Аппаратное шифрование** | Только программно на CPU | **4 модуля ARMv8 CE** для ускорения VPN и HTTPS |
+| **Лаунчер** | Тяжёлый PatchWall + Google TV с рекламой | **NinoHome 4.1** (`priv-app`): 11 авто-языков, 4 темы с разной геометрией, дедупликация рекомендаций, фильтры кинотеатров, сортировка пультом, погода и заставка 1080p |
+| **Мусор и ОЗУ** | 40+ рекламных и фоновых служб | **Удалено >40 пакетов** (~415 МБ ОЗУ, >250 МБ в системе) + системный `hosts`-блокер |
+| **4K-видео и настройка** | Просадки кадров и нехватка памяти в 4K | **Mali-470 @ 600 МГц**, ZRAM 900 МБ LZ4, ключ `hashKey_Merlin_RU.bin` (4K60), тюнинг SurfaceFlinger и Wi-Fi |
+| **Экран и HDMI 2.0** | Расширенный режим HDMI скрыт | **HDMI 2.0 Enhanced Mode** (4K 60Hz HDR / 10-bit) + цветовые матрицы BOE 43" на таблицах MIU от A11 |
 | **Google и WebView** | Сборки 2020 года | **WebView 139** (`speed` AOT), Google-подписанные Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS и компоненты HyperOS TV |
 | **Сертификаты HTTPS** | Устаревшая база 2020 года | **189 актуальных корневых CA** (Mozilla CA Bundle + AOSP 17 + действующие корни A11) в `/system` и `/tvconfig` |
-| **Шрифты и геймпады** | Старый Roboto, базовые конфиги A9 | **Medeo v1.1.0** (`MedeoSans` + `MedeoMono`), **Noto 3D Emoji**, **177 `keylayout` и 21 `idc` конфиг** (AOSP 17 + HyperOS TV) |
+| **Шрифты и геймпады** | Старый Roboto · базовые конфиги A9 | **Medeo v1.1.0**, Noto 3D Emoji, **177 `keylayout` и 21 `idc` конфиг** (AOSP 17 + HyperOS TV) |
 
 <details>
-<summary><b>Технические подробности: языки NinoHome 4.1, модули ядра и список удалённого</b></summary>
+<summary><b>Технические подробности — Тюнинг ядра, языки, декодеры и список удалённого</b></summary>
 
 <br />
 
-- **Локализация NinoHome 4.1 (11 языков):** интерфейс автоматически подстраивается под выбранный язык Android TV: русский, английский, украинский, французский, немецкий, испанский, итальянский, польский, турецкий, белорусский и казахский.
-- **Аппаратные декодеры 4K:** в `/tvconfig/config/HASHKEY_SIGN/` встроен родной ключ `hashKey_Merlin_RU.bin` для стабильной работы аппаратных декодеров AVC, HEVC, VP9 (4K60), AAC и AC3.
-- **Модули и утилиты:** `aes-ce-cipher.ko`, `ghash-ce.ko`, `sha1-ce.ko`, `crc32-arm64.ko` и статический BusyBox 1.37.0 в `/system/xbin` (67 апплетов).
-- **Удалённые пакеты и демоны:** `updateservice` (OTA), `MiTVBiAnalytics`, `MiTVStat`, `MNetflixObserver`, `MiChannel`, `mitvplus`, `PlayAutoInstallConfig`, `Netflix`, `Primevideo`, `PlayGamesPano`, `VideosPano`, `Backdrop`, `GoogleFeedback`, `TVMusic`, `TVLauncher`, `TVRecommendations`, `TvHome` (PatchWall), `FloatingFrame`, `TvLock`, `BackgroundDetectionService`, `MiTVGallery`, `MiTVDream`, `TVManager`, `CalendarProvider`, `ContactsProvider`, `SecureElement`, `RetailDisplay`, `DeskClock`, `iorapd`, `perfetto`, `traced`, `incidentd`, `k2logcat`, `mtk_dynamic_swappiness`, дубликат `/vendor/etc/recovery.img` (33 МБ).
+```diff
+- Linux 4.9.118 · Программное шифрование CPU · Стоковый GPU/ZRAM
++ Linux 4.9.243+ · ARMv8 CE (aes-ce-cipher, ghash-ce, sha1-ce, crc32-arm64)
++ Mali-470 @ 600 МГц · ZRAM 900 МБ LZ4 (swappiness=60, page-cluster=0)
++ Тюнинг SurfaceFlinger · Wi-Fi стек cubic + pfifo_fast · BusyBox 1.37.0 (67 апплетов)
+```
+
+<dl>
+  <dt>Локализация NinoHome 4.1 (11 языков)</dt>
+  <dd>Интерфейс автоматически подстраивается под выбранный язык Android TV: русский, английский, украинский, французский, немецкий, испанский, итальянский, польский, турецкий, белорусский и казахский.</dd>
+  <dt>Аппаратные декодеры 4K</dt>
+  <dd>В <code>/tvconfig/config/HASHKEY_SIGN/</code> встроен родной ключ <code>hashKey_Merlin_RU.bin</code> для стабильной работы аппаратных декодеров AVC, HEVC, VP9 (4K60), AAC и AC3.</dd>
+  <dt>Шрифты и утилиты</dt>
+  <dd><code>MedeoSans</code> + <code>MedeoMono</code> (Medeo v1.1.0), Google Noto 3D Emoji и статический BusyBox 1.37.0 (<code>armv7</code>) в <code>/system/xbin</code>.</dd>
+</dl>
+
+| Категория | Удалённые пакеты и демоны |
+| :--- | :--- |
+| **OTA, телеметрия и логи** | `updateservice`, `MiTVBiAnalytics`, `MiTVStat`, `MNetflixObserver`, `GoogleFeedback`, `BackgroundDetectionService`, `k2logcat` |
+| **Лаунчеры и службы Mi** | `TvHome` (PatchWall), `TVLauncher`, `TVRecommendations`, `MiChannel`, `mitvplus`, `MiTVGallery`, `MiTVDream`, `TVManager`, `TVMusic`, `FloatingFrame`, `TvLock` |
+| **Предустановленное и промо** | `PlayAutoInstallConfig`, `Netflix`, `Primevideo`, `PlayGamesPano`, `VideosPano`, `Backdrop`, `RetailDisplay` |
+| **Неиспользуемые службы** | `CalendarProvider`, `ContactsProvider`, `SecureElement`, `DeskClock`, `iorapd`, `perfetto`, `traced`, `incidentd`, `mtk_dynamic_swappiness` |
+| **Очистка памяти** | Дубликат `/vendor/etc/recovery.img` (освобождено 33 МБ) |
 
 </details>
 
-## Скриншоты
+---
+
+<a id="gallery"></a>
+
+## Галерея
 
 <table>
   <tr>
-    <td width="50%">
+    <td width="50%" align="center">
       <img src="screenshots/01_about_android11.png" alt="Об устройстве Android 11" width="100%" /><br />
-      <sub><b>О системе:</b> Android 11, ядро 4.9.243+, сборка RTT2.211214.001.1065</sub>
+      <sub><b>О системе</b> — Android 11 · ядро 4.9.243+ · сборка <code>RTT2.211214.001.1065</code></sub>
     </td>
-    <td width="50%">
+    <td width="50%" align="center">
       <img src="screenshots/02_home_ninohome4.png" alt="Главный экран NinoHome 4.1" width="100%" /><br />
-      <sub><b>NinoHome 4.1:</b> избранные приложения, «Продолжить просмотр» и полки сервисов</sub>
+      <sub><b>NinoHome 4.1</b> — избранные приложения, «Продолжить просмотр» и полки сервисов</sub>
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td width="50%" align="center">
       <img src="screenshots/03_movies_filters.png" alt="Вкладка Фильмы и фильтры" width="100%" /><br />
-      <sub><b>Вкладка «Фильмы»:</b> фильтры по кинотеатрам без повторяющихся карточек</sub>
+      <sub><b>Вкладка «Фильмы»</b> — фильтры по кинотеатрам без повторяющихся карточек</sub>
     </td>
-    <td width="50%">
+    <td width="50%" align="center">
       <img src="screenshots/04_home_apps_grid.png" alt="Сетка всех приложений" width="100%" /><br />
-      <sub><b>Режим без рекомендаций:</b> 6-колоночная сетка «Все приложения» под избранным</sub>
+      <sub><b>Режим без рекомендаций</b> — 6-колоночная сетка «Все приложения» под избранным</sub>
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td width="50%" align="center">
       <img src="screenshots/05_move_mode.png" alt="Режим перемещения приложений" width="100%" /><br />
-      <sub><b>Перемещение (OLED Black):</b> перестановка плиток стрелками пульта</sub>
+      <sub><b>Перемещение (OLED Black)</b> — перестановка плиток стрелками пульта</sub>
     </td>
-    <td width="50%">
+    <td width="50%" align="center">
       <img src="screenshots/06_themes_settings.png" alt="Темы оформления в настройках" width="100%" /><br />
-      <sub><b>Настройки:</b> 10 цветовых тем (Nino, HyperOS, Apple Glass, OLED Black и др.)</sub>
+      <sub><b>Настройки</b> — 10 цветовых тем (Nino, HyperOS, Apple Glass, OLED Black и др.)</sub>
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td width="50%" align="center">
       <img src="screenshots/07_weather.png" alt="Погода Open-Meteo" width="100%" /><br />
-      <sub><b>Погода:</b> 24-часовой график температуры Open-Meteo и прогноз на 5 дней</sub>
+      <sub><b>Погода</b> — 24-часовой график температуры Open-Meteo и прогноз на 5 дней</sub>
     </td>
-    <td width="50%">
+    <td width="50%" align="center">
       <img src="screenshots/08_screensaver.png" alt="Заставка NinoDream" width="100%" /><br />
-      <sub><b>Заставка NinoDream:</b> 16 встроенных 1080p пейзажей по времени суток + онлайн-галерея</sub>
+      <sub><b>Заставка NinoDream</b> — 16 встроенных 1080p пейзажей по времени суток + онлайн-галерея</sub>
     </td>
   </tr>
 </table>
 
+---
+
+<a id="specs"></a>
+
+## Протестированное железо
+
+> [!CAUTION]
+> Перед прошивкой убедитесь, что модель телевизора (`L43M5-5ARUM`) и код платы (`nino`) точно совпадают. Не устанавливайте этот образ на другие диагонали или платы, отличные от `V57Y`.
+
+| Компонент | Характеристики |
+| :--- | :--- |
+| **Модель** | Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM`, SKU `ELA4528RU`, сборка РФ) |
+| **Плата и код** | `nino` (`MiTV-MSSP1`), плата `MST148B_10ANQHT_18115` (`V57Y`, профиль `V57Y_28`) |
+| **Матрица** | Проверено на BOE 43" 4K UHD 3840×2160 (`UD_VB1_8LANE_BOE_H10_43.ini`)[^3] |
+| **Платформа и память** | MStar / MediaTek **M7322** (4× Cortex-A55), Mali-470 MP3, 2 ГБ ОЗУ |
+| **Беспроводные модули** | MediaTek MT7668 Wi-Fi / Bluetooth |
+
+---
+
+<a id="installation"></a>
+
 ## Установка с флешки
 
-1. Отформатируйте USB-флешку в **FAT32** с таблицей разделов **MBR** (рекомендуется объём до 32 ГБ).
-2. Скопируйте файл `MiTVUpgrade_6886.bin` (`wipedata` при переходе с Android 9 или `keepdata` при обновлении Android 11) в корень флешки, не меняя имя файла.
-3. **Выключите телевизор из розетки** и вставьте флешку в USB-порт телевизора.
-4. Найдите физическую кнопку снизу корпуса прямо **под логотипом `MI`**, рядом с белым индикатором и ИК-приёмником.
-5. **Зажмите и удерживайте эту кнопку**, после чего вставьте вилку телевизора обратно в розетку, не отпуская кнопку.
-6. Держите кнопку до появления синего экрана **`Upgrading…`**, затем отпустите.
-7. Дождитесь завершения прошивки (**5–7 минут**). **Не отключайте питание во время процесса.**
-8. После окончания прошивки **вытащите флешку** и дождитесь загрузки (первый запуск после `wipedata` занимает 3–5 минут).
-9. Magisk 31.1 установится автоматически при первом запуске. Если при открытии Magisk выскочит окно про дополнительную настройку и перезагрузку, просто нажмите **Отмена (Cancel)**.
+**Перед началом**
+- [ ] USB-флешка отформатирована в <kbd>FAT32</kbd> с таблицей разделов <kbd>MBR</kbd> (рекомендуется объём до 32 ГБ)
+- [ ] Скачан нужный файл `MiTVUpgrade_6886.bin` (`wipedata` при переходе с Android 9 или `keepdata` для обновления Android 11)
+- [ ] Контрольная сумма сверена в разделе [Проверка SHA-256](#checksums)
 
-Для отката на Android 9 достаточно записать стоковый `MiTVUpgrade_6886.bin` в корень FAT32-флешки и повторить ту же процедуру с удержанием кнопки.
+**Пошаговая установка**
+1. Скопируйте `MiTVUpgrade_6886.bin` в **корневой каталог** флешки, не меняя имя файла.
+2. **Выключите телевизор из розетки** и вставьте флешку в USB-порт телевизора.
+3. Найдите физическую кнопку снизу корпуса прямо **под логотипом <kbd>MI</kbd>**, рядом с белым индикатором и ИК-приёмником.
+4. **Зажмите и удерживайте эту кнопку**, после чего вставьте вилку обратно в розетку, не отпуская её.
+5. Держите кнопку до появления синего экрана <kbd>Upgrading…</kbd>, затем отпустите.
+6. Дождитесь завершения прошивки (**5–7 минут**).
+7. После окончания **извлеките флешку** и дождитесь загрузки Android 11.
+
+> [!WARNING]
+> **Не отключайте питание во время экрана <kbd>Upgrading…</kbd>.** Прерывание прошивки может повредить системные разделы.
+
+> [!TIP]
+> **Первый запуск и Magisk.** Magisk 31.1 установится автоматически при первом запуске. Если при открытии Magisk появится окно о дополнительной настройке и перезагрузке, просто нажмите <kbd>Отмена (Cancel)</kbd>.
+
+---
+
+<a id="checksums"></a>
 
 ## Проверка контрольных сумм
 
-Перед записью на флешку можно сверить SHA-256 скачанного файла:
+Сверьте полученный хэш с официальными значениями ниже (актуальные суммы также хранятся в [`SHA256SUMS.txt`](SHA256SUMS.txt)):
 
+```text
+# v1.2-wipedata (MiTVUpgrade_6886.bin)
+e3ba0985e20832ab2f28227f43d6d281d14bd2f96b2e4ca3a1774cee095a1e3f
+
+# v1.2-keepdata (MiTVUpgrade_6886.bin)
+70bfc0d9b985a00aceeb5606ece2801847d8818f94450fa74f1e00bf779ecad1
+```
+
+**Linux / macOS**
 ```bash
-# Linux / macOS
 sha256sum MiTVUpgrade_6886.bin
+```
 
-# Windows (PowerShell)
+**Windows (PowerShell)**
+```powershell
 Get-FileHash MiTVUpgrade_6886.bin -Algorithm SHA256
 ```
 
-Актуальные суммы также хранятся в файле [`SHA256SUMS.txt`](SHA256SUMS.txt).
+---
+
+<a id="faq"></a>
+
+## Вопросы и откат
+
+<details>
+<summary><b>Как откатиться обратно на стоковый Android 9?</b></summary>
+
+<br />
+
+Поскольку раздел `MBOOT` не затрагивается, откат выполняется точно так же:
+1. Подберите стоковый `MiTVUpgrade_6886.bin` для вашей точной модели и запишите его в корень флешки <kbd>FAT32</kbd> (<kbd>MBR</kbd>).
+2. Отключите телевизор от розетки, вставьте флешку, зажмите кнопку под логотипом <kbd>MI</kbd> и включите питание до появления экрана <kbd>Upgrading…</kbd>.
+
+</details>
+
+<details>
+<summary><b>Magisk просит выполнить дополнительную настройку и перезагрузиться — что нажимать?</b></summary>
+
+<br />
+
+Просто нажмите <kbd>Отмена (Cancel)</kbd>. Magisk 31.1 уже встроен в SAR ramdisk и работает из коробки без патчинга бинарника ядра.
+
+</details>
+
+<details>
+<summary><b>Поддерживаются ли матрицы CSOT и другие панели платы V57Y?</b></summary>
+
+<br />
+
+Да. Прошивка протестирована на BOE 43" 4K UHD (`UD_VB1_8LANE_BOE_H10_43.ini`), но профили CSOT 43" (`pq_F1A`) и остальные панели платы `V57Y` также включены в сборку.
+
+</details>
+
+---
+
+<a id="support"></a>
 
 ## Поддержать проект
 
-Если порт оказался полезным и вы хотите поддержать разработку:
+Если порт оказался полезным и вы хотите поддержать дальнейшую разработку:
 
 | Сеть | Адрес |
 | :--- | :--- |
@@ -158,11 +326,29 @@ Get-FileHash MiTVUpgrade_6886.bin -Algorithm SHA256
 | **Hyperliquid** | `0x9a1E4DBa47b5936b6800d4Ed747f13F36446C872` |
 | **TON** | `UQAXKr-WhuKkPcy4P0SUe3golvYKPbPJxuCNvMvcwffrkgLc` |
 
+---
+
 ## Используемые компоненты
 
-- Базовая прошивка: Xiaomi `machuca 1065` (Android TV 11, Linux `4.9.243+`)
-- Root: [Magisk](https://github.com/topjohnwu/Magisk) 31.1
-- Шрифты и эмодзи: Medeo v1.1.0, Google Noto 3D Emoji
-- Источники погоды и заставки: [Open-Meteo](https://open-meteo.com/), [Wikimedia Commons](https://commons.wikimedia.org/)
-- Консольные утилиты: Alpine BusyBox 1.37.0 (статическая сборка `armv7`)
+<dl>
+  <dt>Базовая прошивка</dt>
+  <dd>Xiaomi <code>machuca 1065</code> (Android TV 11 · Linux <code>4.9.243+</code>)</dd>
+  <dt>Root</dt>
+  <dd><a href="https://github.com/topjohnwu/Magisk">Magisk</a> 31.1</dd>
+  <dt>Шрифты и эмодзи</dt>
+  <dd>Medeo v1.1.0 · Google Noto 3D Emoji</dd>
+  <dt>Источники погоды и заставки</dt>
+  <dd><a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://commons.wikimedia.org/">Wikimedia Commons</a></dd>
+  <dt>Консольные утилиты</dt>
+  <dd>Alpine BusyBox 1.37.0 (статическая сборка <code>armv7</code>)</dd>
+</dl>
 
+---
+
+[^1]: Разделы `MBOOT` и `mmcblk0boot0` исключены из скрипта прошивки — заводской загрузчик остаётся нетронутым.
+[^2]: Первый запуск после установки `wipedata` занимает 3–5 минут на инициализацию системных кэшей.
+[^3]: Профили CSOT 43" (`pq_F1A`) и остальных панелей платы `V57Y` включены в сборку наряду с BOE 43".
+
+<div align="center">
+  <sub>Xiaomi Mi TV 4S 43" (<code>nino</code>) · <a href="#top">Наверх</a></sub>
+</div>
