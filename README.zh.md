@@ -62,11 +62,8 @@
 | 项目 | 变更 |
 | :--- | :--- |
 | **WebView** | `139.0.7258.158` → `158.0.8127.92`；系统 APK，armeabi-v7a；已在 43″ nino 的浏览器中验证。 |
-| **字体** | Medeo 1.1.0 为最新版；Noto Color Emoji 3.054 移至 `/product/fonts`（从 `/system/fonts` 建立符号链接）；修复 `fonts.xml`：Javanese 使用 `.otf`，移除失效的 `SourceSansPro` 引用。 |
-| **证书** | 189 个 CA，当前 Mozilla 的 113 个根证书均已包含；无需更新。 |
-| **tzdata** | `2024a`；未找到兼容的新 APEX——未更新。 |
-| **安全补丁** | `2023-12-05`；A11 基础未变。 |
-| **验证** | 43″ nino：启动、WebView 158、字体。5ARU/55″ 仍待测试。 |
+| **字体** | Noto Color Emoji 3.054 移至 `/product/fonts`（从 `/system/fonts` 建立符号链接）；修复 `fonts.xml`：Javanese 使用 `.otf`，移除失效的 `SourceSansPro` 引用。 |
+| **验证** | 43″ nino：启动、WebView 158、字体。 |
 
 ## v1.2 更新内容
 

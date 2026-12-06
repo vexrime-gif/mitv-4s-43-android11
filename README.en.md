@@ -62,11 +62,8 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 | Area | Change |
 | :--- | :--- |
 | **WebView** | `139.0.7258.158` → `158.0.8127.92`; system APK, armeabi-v7a; verified in the browser on 43″ nino. |
-| **Fonts** | Medeo 1.1.0 is current; Noto Color Emoji 3.054 moved to `/product/fonts` (symlink from `/system/fonts`); `fonts.xml` fixed: Javanese `.otf`, dead `SourceSansPro` refs removed. |
-| **Certificates** | 189 CAs; all 113 current Mozilla roots present; no update needed. |
-| **tzdata** | `2024a`; no compatible newer APEX found — unchanged. |
-| **Security patch** | `2023-12-05`; A11 base unchanged. |
-| **Validation** | 43″ nino: boot, WebView 158, fonts. 5ARU/55″ still pending. |
+| **Fonts** | Noto Color Emoji 3.054 moved to `/product/fonts` (symlink from `/system/fonts`); `fonts.xml` fixed: Javanese `.otf`, dead `SourceSansPro` refs removed. |
+| **Validation** | 43″ nino: boot, WebView 158, fonts. |
 
 ## What changed in v1.2
 
