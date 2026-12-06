@@ -7,7 +7,7 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.1 · Xiaomi Mi TV 4S 43" Russia（`L43M5-5ARUM` / `nino`）
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.2%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.2 下载量" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.2%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.3%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.3 下载量" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.3%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E5%86%85%E6%A0%B8-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/%E5%86%85%E6%A0%B8-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
@@ -50,12 +50,23 @@
 
 | 版本 | 适用场景 | 大小 | Release |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 1.71 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.2 wipedata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-wipedata) |
-| **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 1.71 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.2 keepdata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-keepdata) |
+| **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 1.80 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.3%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.3 wipedata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.3%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.3-wipedata) |
+| **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 1.80 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.3%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.3 keepdata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.3%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.3-keepdata) |
 
 ---
 
 <a id="changes"></a>
+
+## v1.3 更新内容
+
+| 项目 | 变更 |
+| :--- | :--- |
+| **WebView** | `139.0.7258.158` → `158.0.8127.92`；系统 APK，armeabi-v7a；已在 43″ nino 的浏览器中验证。 |
+| **字体** | Medeo 1.1.0 为最新版；Noto Color Emoji 3.054 移至 `/product/fonts`（从 `/system/fonts` 建立符号链接）；修复 `fonts.xml`：Javanese 使用 `.otf`，移除失效的 `SourceSansPro` 引用。 |
+| **证书** | 189 个 CA，当前 Mozilla 的 113 个根证书均已包含；无需更新。 |
+| **tzdata** | `2024a`；未找到兼容的新 APEX——未更新。 |
+| **安全补丁** | `2023-12-05`；A11 基础未变。 |
+| **验证** | 43″ nino：启动、WebView 158、字体。5ARU/55″ 仍待测试。 |
 
 ## v1.2 更新内容
 
@@ -285,11 +296,11 @@ flowchart LR
 将计算出的哈希与下方官方值比对（最新校验值也保存在 [`SHA256SUMS.txt`](SHA256SUMS.txt) 中）：
 
 ```text
-# v1.2-wipedata (MiTVUpgrade_6886.bin)
-e3ba0985e20832ab2f28227f43d6d281d14bd2f96b2e4ca3a1774cee095a1e3f
+# v1.3-wipedata (MiTVUpgrade_6886.bin)
+06a0b3e36d77de38c94e4edcb81829f7520f6804e9199d552566bc5c86598f39
 
-# v1.2-keepdata (MiTVUpgrade_6886.bin)
-70bfc0d9b985a00aceeb5606ece2801847d8818f94450fa74f1e00bf779ecad1
+# v1.3-keepdata (MiTVUpgrade_6886.bin)
+6c25d391d3248eafd25a186a50c3c9b82c2507de1466093d38e9af0ed3d73fe2
 ```
 
 **Linux / macOS**
