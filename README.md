@@ -15,8 +15,9 @@
 </p>
 
 <p>
-  <a href="#downloads"><kbd> Скачать </kbd></a>
-  <a href="#architecture"><kbd> Схема </kbd></a>
+  <a href="#downloads"><kbd> Скачать </kbd></a>
+  <a href="#changes"><kbd> Изменения </kbd></a>
+  <a href="#architecture"><kbd> Схема </kbd></a>
   <a href="#comparison"><kbd> A9 и A11 </kbd></a>
   <a href="#gallery"><kbd> Галерея </kbd></a>
   <a href="#specs"><kbd> Железо </kbd></a>
@@ -51,6 +52,20 @@
 | :--- | :--- | :---: | :---: |
 | **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 1.71 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.2 wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-wipedata) |
 | **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 1.71 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.2 keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-keepdata) |
+
+---
+
+<a id="changes"></a>
+
+## Что изменено в v1.2
+
+| Область | Что сделано |
+| :--- | :--- |
+| **system** | Уменьшен с 1700 до 1500 МиБ — образ влезает в раздел system 1500 МиБ. |
+| **Установка** | Перед записью добавлен `wdt_enable 0` — снижает риск сброса MBoot по watchdog на 34–35%. |
+| **Панель** | Возвращён профиль `[V53Y_0D]` (55″, CSOT, `Customer_26`/`sys_26`). |
+| **Разделы** | Добавлены `cache` и `misc`; `MBOOT`, `MBOOTB` и `mmcblk0boot0` не пишутся. |
+| **Проверка** | 43″ nino: загрузка, root, NinoHome, YouTube 1080p, Wi-Fi. 5ARU/55″ — ещё ожидает теста. |
 
 ---
 
@@ -115,21 +130,33 @@ flowchart LR
 
 | Параметр | Стоковый Android 9 (`nino 4768`) | Порт Android 11 (`machuca 1065`) |
 | :--- | :--- | :--- |
-| **ОС и ядро** | Android 9 (API 28) · Linux `4.9.118` | **Android 11 (API 30) · Linux `4.9.243+`** |
+| **ОС и ядро** | Android 9 (API 28), Linux `4.9.118` | **Android 11 (API 30), Linux `4.9.243+`** |
 | **Root** | Нет | **Magisk 31.1** в SAR ramdisk (бинарник ядра не патчен) |
-| **Аппаратное шифрование** | Только программно на CPU | **4 модуля ARMv8 CE** для ускорения VPN и HTTPS |
-| **Лаунчер** | Тяжёлый PatchWall + Google TV с рекламой | **NinoHome 4.1** (`priv-app`): 11 авто-языков, 4 темы с разной геометрией, дедупликация рекомендаций, фильтры кинотеатров, сортировка пультом, погода и заставка 1080p |
-| **Мусор и ОЗУ** | 40+ рекламных и фоновых служб | **Удалено >40 пакетов** (~415 МБ ОЗУ, >250 МБ в системе) + системный `hosts`-блокер |
-| **4K-видео и настройка** | Просадки кадров и нехватка памяти в 4K | **Mali-470 @ 600 МГц**, ZRAM 900 МБ LZ4, ключ `hashKey_Merlin_RU.bin` (4K60), тюнинг SurfaceFlinger и Wi-Fi |
-| **Экран и HDMI 2.0** | Расширенный режим HDMI скрыт | **HDMI 2.0 Enhanced Mode** (4K 60Hz HDR / 10-bit) + цветовые матрицы BOE 43" на таблицах MIU от A11 |
+| **Аппаратное шифрование** | Только программно на CPU | **4 модуля ARMv8 CE** (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) ускоряют VPN и HTTPS |
+| **Лаунчер** | Тяжёлый PatchWall + Google TV с рекламой | **NinoHome 4.1** (`priv-app`): автоматический язык системы (11 языков), четыре темы с разной геометрией, дедупликация рекомендаций, фильтры кинотеатров, сортировка приложений пультом, погода Open-Meteo, заставка 1080p |
+| **Мусор и ОЗУ** | 40+ рекламных и фоновых служб (`TVManager`, `MiTVGallery`, `PatchWall` и др.) | **Удалено >40 пакетов и демонов** (~415 МБ ОЗУ свободно, >250 МБ в системе) + системный `hosts`-блокер рекламы |
+| **4K-видео и настройка** | Просадки кадров и нехватка памяти в 4K | **Mali-470 зафиксирован на 600 МГц**, ZRAM 900 МБ LZ4 (`swappiness=60`, `page-cluster=0`), тюнинг SurfaceFlinger, ключ `hashKey_Merlin_RU.bin` (4K60 VP9/HEVC/AVC), стек Wi-Fi `cubic` + `pfifo_fast` |
+| **Экран и HDMI 2.0** | Расширенный режим HDMI скрыт | **Разблокирован HDMI 2.0 Enhanced Mode** (4K 60Hz HDR / 10-bit) + цветовые матрицы BOE 43" на таблицах MIU от A11 |
 | **Google и WebView** | Сборки 2020 года | **WebView 139** (`speed` AOT), Google-подписанные Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS и компоненты HyperOS TV |
 | **Сертификаты HTTPS** | Устаревшая база 2020 года | **189 актуальных корневых CA** (Mozilla CA Bundle + AOSP 17 + действующие корни A11) в `/system` и `/tvconfig` |
-| **Шрифты и геймпады** | Старый Roboto · базовые конфиги A9 | **Medeo v1.1.0**, Noto 3D Emoji, **177 `keylayout` и 21 `idc` конфиг** (AOSP 17 + HyperOS TV) |
+| **Шрифты и геймпады** | Старый Roboto, базовые конфиги A9 | **Medeo v1.1.0** (`MedeoSans` + `MedeoMono`), **Noto 3D Emoji**, **177 `keylayout` и 21 `idc` конфиг** (AOSP 17 + HyperOS TV) |
 
 <details>
 <summary><b>Технические подробности — Тюнинг ядра, языки, декодеры и список удалённого</b></summary>
 
 <br />
+
+**Что добавлено и изменено:**
+- **Root:** Magisk 31.1 в SAR ramdisk, бинарник ядра не патчен.
+- **Шифрование:** 4 модуля ARMv8 CE (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) для VPN и HTTPS.
+- **Лаунчер:** NinoHome 4.1 (`priv-app`) — 11 языков, 4 темы, дедупликация рекомендаций, фильтры кинотеатров, сортировка пультом, погода Open-Meteo, заставка 1080p.
+- **Память и GPU:** Mali-470 на 600 МГц, ZRAM 900 МБ LZ4 (`swappiness=60`, `page-cluster=0`), тюнинг SurfaceFlinger.
+- **Сеть:** Wi-Fi стек `cubic` + `pfifo_fast`.
+- **Экран:** HDMI 2.0 Enhanced Mode (4K 60Hz HDR / 10-bit), цветовые матрицы BOE 43" на таблицах MIU от A11.
+- **Google:** WebView 139 (`speed` AOT), Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, компоненты HyperOS TV.
+- **Сертификаты:** 189 корневых CA (Mozilla CA Bundle + AOSP 17 + A11) в `/system` и `/tvconfig`.
+- **Шрифты и ввод:** Medeo v1.1.0, Noto 3D Emoji, 177 `keylayout` и 21 `idc`-конфиг.
+- **4K-декодеры:** `hashKey_Merlin_RU.bin` в `/tvconfig/config/HASHKEY_SIGN/`.
 
 ```diff
 - Linux 4.9.118 · Программное шифрование CPU · Стоковый GPU/ZRAM
@@ -147,13 +174,15 @@ flowchart LR
   <dd><code>MedeoSans</code> + <code>MedeoMono</code> (Medeo v1.1.0), Google Noto 3D Emoji и статический BusyBox 1.37.0 (<code>armv7</code>) в <code>/system/xbin</code>.</dd>
 </dl>
 
+**Что удалено (40+ пакетов и демонов):**
+
 | Категория | Удалённые пакеты и демоны |
 | :--- | :--- |
-| **OTA, телеметрия и логи** | `updateservice`, `MiTVBiAnalytics`, `MiTVStat`, `MNetflixObserver`, `GoogleFeedback`, `BackgroundDetectionService`, `k2logcat` |
-| **Лаунчеры и службы Mi** | `TvHome` (PatchWall), `TVLauncher`, `TVRecommendations`, `MiChannel`, `mitvplus`, `MiTVGallery`, `MiTVDream`, `TVManager`, `TVMusic`, `FloatingFrame`, `TvLock` |
-| **Предустановленное и промо** | `PlayAutoInstallConfig`, `Netflix`, `Primevideo`, `PlayGamesPano`, `VideosPano`, `Backdrop`, `RetailDisplay` |
-| **Неиспользуемые службы** | `CalendarProvider`, `ContactsProvider`, `SecureElement`, `DeskClock`, `iorapd`, `perfetto`, `traced`, `incidentd`, `mtk_dynamic_swappiness` |
-| **Очистка памяти** | Дубликат `/vendor/etc/recovery.img` (освобождено 33 МБ) |
+| **OTA, телеметрия и логи** | `updateservice`, `MiTVBiAnalytics`, `MiTVStat`, `MNetflixObserver`, `GoogleFeedback`, `BackgroundDetectionService`, `k2logcat` — отключают OTA, аналитику и фоновые логи. |
+| **Лаунчеры и службы Mi** | `TvHome` (PatchWall), `TVLauncher`, `TVRecommendations`, `MiChannel`, `mitvplus`, `MiTVGallery`, `MiTVDream`, `TVManager`, `TVMusic`, `FloatingFrame`, `TvLock` — убирают PatchWall, рекламные рекомендации и неиспользуемые службы Mi. |
+| **Предустановленное и промо** | `PlayAutoInstallConfig`, `Netflix`, `Primevideo`, `PlayGamesPano`, `VideosPano`, `Backdrop`, `RetailDisplay` — убирают предустановленные кинотеатры, промо и автоустановку. |
+| **Неиспользуемые службы** | `CalendarProvider`, `ContactsProvider`, `SecureElement`, `DeskClock`, `iorapd`, `perfetto`, `traced`, `incidentd`, `mtk_dynamic_swappiness` — снижают фоновую нагрузку и потребление ОЗУ. |
+| **Очистка памяти** | Дубликат `/vendor/etc/recovery.img` (освобождено 33 МБ) — освобождает место в `/vendor`. |
 
 </details>
 
@@ -241,13 +270,11 @@ flowchart LR
 4. **Зажмите и удерживайте эту кнопку**, после чего вставьте вилку обратно в розетку, не отпуская её.
 5. Держите кнопку до появления синего экрана <kbd>Upgrading…</kbd>, затем отпустите.
 6. Дождитесь завершения прошивки (**5–7 минут**).
-7. После окончания **извлеките флешку** и дождитесь загрузки Android 11.
+7. После окончания **извлеките флешку** и дождитесь загрузки Android 11. Первый запуск после `wipedata` занимает **3–5 минут**.
+8. Magisk 31.1 установится автоматически при первом запуске. Если появится окно о дополнительной настройке и перезагрузке, нажмите <kbd>Отмена (Cancel)</kbd>.
 
 > [!WARNING]
 > **Не отключайте питание во время экрана <kbd>Upgrading…</kbd>.** Прерывание прошивки может повредить системные разделы.
-
-> [!TIP]
-> **Первый запуск и Magisk.** Magisk 31.1 установится автоматически при первом запуске. Если при открытии Magisk появится окно о дополнительной настройке и перезагрузке, просто нажмите <kbd>Отмена (Cancel)</kbd>.
 
 ---
 

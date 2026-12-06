@@ -16,6 +16,7 @@
 
 <p>
   <a href="#downloads"><kbd> 下载 </kbd></a>
+  <a href="#changes"><kbd> 变更 </kbd></a>
   <a href="#architecture"><kbd> 升级流程 </kbd></a>
   <a href="#comparison"><kbd> A9 与 A11 </kbd></a>
   <a href="#gallery"><kbd> 图库 </kbd></a>
@@ -51,6 +52,20 @@
 | :--- | :--- | :---: | :---: |
 | **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 1.71 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.2 wipedata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-wipedata) |
 | **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 1.71 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.2 keepdata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-keepdata) |
+
+---
+
+<a id="changes"></a>
+
+## v1.2 更新内容
+
+| 项目 | 变更 |
+| :--- | :--- |
+| **system** | 从 1700 MiB 缩小到 1500 MiB——可写入 system 分区为 1500 MiB 的电视。 |
+| **刷机** | 写入前加入 `wdt_enable 0`，降低 34–35% 处 MBoot 被 watchdog 复位的风险。 |
+| **面板** | 恢复 `[V53Y_0D]` 配置（55″、CSOT、`Customer_26`/`sys_26`）。 |
+| **分区** | 加入 `cache` 和 `misc`；不写入 `MBOOT`、`MBOOTB` 和 `mmcblk0boot0`。 |
+| **验证** | 43″ nino：启动、root、NinoHome、YouTube 1080p、Wi-Fi。5ARU/55″ 仍待测试。 |
 
 ---
 
@@ -115,21 +130,33 @@ flowchart LR
 
 | 项目 | 原厂 Android 9（`nino 4768`） | Android 11 移植版（`machuca 1065`） |
 | :--- | :--- | :--- |
-| **系统与内核** | Android 9（API 28） · Linux `4.9.118` | **Android 11（API 30） · Linux `4.9.243+`** |
+| **系统与内核** | Android 9（API 28），Linux `4.9.118` | **Android 11（API 30），Linux `4.9.243+`** |
 | **Root** | 无 | **Magisk 31.1** 位于 SAR ramdisk（未修改内核二进制） |
-| **硬件加密** | 仅由 CPU 软件实现 | **4 个 ARMv8 CE 模块**，加速 VPN 与 HTTPS |
-| **启动器** | 臃肿的 PatchWall + 带广告的 Google TV | **NinoHome 4.1**（`priv-app`）：11 种自动语言、4 种布局主题、推荐去重、影院筛选、遥控器排序、天气与 1080p 屏保 |
-| **预装与内存** | 40+ 个广告与后台服务 | **移除 40+ 个应用包**（约 415 MB 内存，系统分区 >250 MB）+ 系统级 `hosts` 广告拦截 |
-| **4K 视频与调优** | 4K 下掉帧、内存不足 | **Mali-470 @ 600 MHz**、ZRAM 900 MB LZ4、`hashKey_Merlin_RU.bin`（4K60）、SurfaceFlinger 与 Wi-Fi 调优 |
-| **屏幕与 HDMI 2.0** | HDMI 增强模式被隐藏 | **HDMI 2.0 增强模式**（4K 60Hz HDR / 10-bit）+ 基于 A11 MIU 表的 BOE 43" 色彩矩阵 |
+| **硬件加密** | 仅由 CPU 软件实现 | **4 个 ARMv8 CE 模块**（`aes-ce-cipher`、`ghash-ce`、`sha1-ce`、`crc32-arm64`）加速 VPN 与 HTTPS |
+| **启动器** | 臃肿的 PatchWall + 带广告的 Google TV | **NinoHome 4.1**（`priv-app`）：自动跟随系统语言（11 种语言）、四种不同布局主题、推荐去重、影院筛选、遥控器排序应用、Open-Meteo 天气、1080p 屏保 |
+| **预装与内存** | 40+ 个广告与后台服务（`TVManager`、`MiTVGallery`、`PatchWall` 等） | **移除 40+ 个应用包与守护进程**（约 415 MB 可用内存，系统分区节省 >250 MB）+ 系统级 `hosts` 广告拦截 |
+| **4K 视频与调优** | 4K 下掉帧、内存不足 | **Mali-470 锁定 600 MHz**，ZRAM 900 MB LZ4（`swappiness=60`、`page-cluster=0`），SurfaceFlinger 调优，`hashKey_Merlin_RU.bin` 密钥（4K60 VP9/HEVC/AVC），Wi-Fi 拥塞控制 `cubic` + `pfifo_fast` |
+| **屏幕与 HDMI 2.0** | HDMI 增强模式被隐藏 | **解锁 HDMI 2.0 增强模式**（4K 60Hz HDR / 10-bit）+ 基于 A11 MIU 表的 BOE 43" 色彩矩阵 |
 | **Google 与 WebView** | 2020 年版本 | **WebView 139**（`speed` AOT）、Google 签名的 Play Store、YouTube、GMS、Gboard TV、Katniss、GoogleTTS 及 HyperOS TV 组件 |
 | **HTTPS 证书** | 过时的 2020 年证书库 | **189 个有效根 CA**（Mozilla CA Bundle + AOSP 17 + A11 有效根证书），位于 `/system` 和 `/tvconfig` |
-| **字体与手柄** | 旧版 Roboto · 基础 A9 配置 | **Medeo v1.1.0**、Noto 3D Emoji、**177 个 `keylayout` 和 21 个 `idc` 配置**（AOSP 17 + HyperOS TV） |
+| **字体与手柄** | 旧版 Roboto，基础 A9 配置 | **Medeo v1.1.0**（`MedeoSans` + `MedeoMono`）、**Noto 3D Emoji**、**177 个 `keylayout` 和 21 个 `idc` 配置**（AOSP 17 + HyperOS TV） |
 
 <details>
 <summary><b>技术细节 — 内核调优、语言、解码器与移除列表</b></summary>
 
 <br />
+
+**新增与变更：**
+- **Root：** Magisk 31.1 位于 SAR ramdisk，未修改内核二进制。
+- **加密：** 4 个 ARMv8 CE 模块（`aes-ce-cipher`、`ghash-ce`、`sha1-ce`、`crc32-arm64`），加速 VPN 与 HTTPS。
+- **启动器：** NinoHome 4.1（`priv-app`）——11 种语言、4 种主题、推荐去重、影院筛选、遥控器排序、Open-Meteo 天气、1080p 屏保。
+- **内存与 GPU：** Mali-470 锁定 600 MHz；ZRAM 900 MB LZ4（`swappiness=60`、`page-cluster=0`）；SurfaceFlinger 调优。
+- **网络：** Wi-Fi 栈 `cubic` + `pfifo_fast`。
+- **屏幕：** HDMI 2.0 增强模式（4K 60Hz HDR / 10-bit）；基于 A11 MIU 表的 BOE 43" 色彩矩阵。
+- **Google：** WebView 139（`speed` AOT）、Play Store、YouTube、GMS、Gboard TV、Katniss、GoogleTTS、HyperOS TV 组件。
+- **证书：** 189 个根 CA（Mozilla CA Bundle + AOSP 17 + A11），位于 `/system` 和 `/tvconfig`。
+- **字体与输入：** Medeo v1.1.0、Noto 3D Emoji、177 个 `keylayout` 和 21 个 `idc` 配置。
+- **4K 解码器：** `/tvconfig/config/HASHKEY_SIGN/` 中的 `hashKey_Merlin_RU.bin`。
 
 ```diff
 - Linux 4.9.118 · CPU 软件加密 · 原厂 GPU/ZRAM 策略
@@ -147,13 +174,15 @@ flowchart LR
   <dd><code>MedeoSans</code> + <code>MedeoMono</code>（Medeo v1.1.0）、Google Noto 3D Emoji，以及 <code>/system/xbin</code> 中的静态 BusyBox 1.37.0（<code>armv7</code>）。</dd>
 </dl>
 
+**已移除（40+ 个应用包与守护进程）：**
+
 | 类别 | 移除的应用包与守护进程 |
 | :--- | :--- |
-| **OTA、遥测与日志** | `updateservice`、`MiTVBiAnalytics`、`MiTVStat`、`MNetflixObserver`、`GoogleFeedback`、`BackgroundDetectionService`、`k2logcat` |
-| **启动器与小米服务** | `TvHome`（PatchWall）、`TVLauncher`、`TVRecommendations`、`MiChannel`、`mitvplus`、`MiTVGallery`、`MiTVDream`、`TVManager`、`TVMusic`、`FloatingFrame`、`TvLock` |
-| **预装与推广** | `PlayAutoInstallConfig`、`Netflix`、`Primevideo`、`PlayGamesPano`、`VideosPano`、`Backdrop`、`RetailDisplay` |
-| **未使用的系统服务** | `CalendarProvider`、`ContactsProvider`、`SecureElement`、`DeskClock`、`iorapd`、`perfetto`、`traced`、`incidentd`、`mtk_dynamic_swappiness` |
-| **存储清理** | 重复的 `/vendor/etc/recovery.img`（释放 33 MB） |
+| **OTA、遥测与日志** | `updateservice`、`MiTVBiAnalytics`、`MiTVStat`、`MNetflixObserver`、`GoogleFeedback`、`BackgroundDetectionService`、`k2logcat`——关闭 OTA、遥测与后台日志。 |
+| **启动器与小米服务** | `TvHome`（PatchWall）、`TVLauncher`、`TVRecommendations`、`MiChannel`、`mitvplus`、`MiTVGallery`、`MiTVDream`、`TVManager`、`TVMusic`、`FloatingFrame`、`TvLock`——移除 PatchWall、推广推荐和未使用的小米服务。 |
+| **预装与推广** | `PlayAutoInstallConfig`、`Netflix`、`Primevideo`、`PlayGamesPano`、`VideosPano`、`Backdrop`、`RetailDisplay`——移除预装流媒体、推广和自动安装。 |
+| **未使用的系统服务** | `CalendarProvider`、`ContactsProvider`、`SecureElement`、`DeskClock`、`iorapd`、`perfetto`、`traced`、`incidentd`、`mtk_dynamic_swappiness`——降低后台负载与内存占用。 |
+| **存储清理** | 重复的 `/vendor/etc/recovery.img`（释放 33 MB）——释放 `/vendor` 空间。 |
 
 </details>
 
@@ -241,13 +270,11 @@ flowchart LR
 4. **按住该按键**，然后将电源插头重新插入插座，过程中不要松手。
 5. 一直按住，直到出现蓝色 <kbd>Upgrading…</kbd> 界面，再松开。
 6. 等待刷机完成（**5–7 分钟**）。
-7. 刷机完成后 **拔出 U 盘**，等待 Android 11 启动。
+7. 刷机完成后 **拔出 U 盘**，等待 Android 11 启动。`wipedata` 首次启动需要 **3–5 分钟**。
+8. Magisk 31.1 会在首次启动时自动安装。如果弹出“需要额外设置并重启”的提示，请点 <kbd>取消（Cancel）</kbd>。
 
 > [!WARNING]
 > **<kbd>Upgrading…</kbd> 界面显示期间不要断电。** 中断刷机可能损坏系统分区。
-
-> [!TIP]
-> **首次启动与 Magisk。** Magisk 31.1 会在首次启动时自动安装。如果打开 Magisk 时弹出“需要额外设置并重启”的提示，直接点 <kbd>取消（Cancel）</kbd>。
 
 ---
 

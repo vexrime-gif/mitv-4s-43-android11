@@ -15,8 +15,9 @@
 </p>
 
 <p>
-  <a href="#downloads"><kbd> Downloads </kbd></a>
-  <a href="#architecture"><kbd> Upgrade Flow </kbd></a>
+  <a href="#downloads"><kbd> Downloads </kbd></a>
+  <a href="#changes"><kbd> Changes </kbd></a>
+  <a href="#architecture"><kbd> Upgrade Flow </kbd></a>
   <a href="#comparison"><kbd> A9 vs. A11 </kbd></a>
   <a href="#gallery"><kbd> Gallery </kbd></a>
   <a href="#specs"><kbd> Tech Specs </kbd></a>
@@ -51,6 +52,20 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 | :--- | :--- | :---: | :---: |
 | **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.71 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.2 wipedata" src="https://img.shields.io/badge/Download-v1.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-wipedata) |
 | **`keepdata`** | **Updating an existing Android 11 port.** Preserves apps, accounts, and settings. | 1.71 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.2 keepdata" src="https://img.shields.io/badge/Download-v1.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.2-keepdata) |
+
+---
+
+<a id="changes"></a>
+
+## What changed in v1.2
+
+| Area | Change |
+| :--- | :--- |
+| **system** | Reduced from 1700 to 1500 MiB — fits a 1500 MiB system partition. |
+| **Flashing** | `wdt_enable 0` added before writing — lowers the risk of an MBoot watchdog reset at 34–35%. |
+| **Panel** | Restored the `[V53Y_0D]` profile (55″, CSOT, `Customer_26`/`sys_26`). |
+| **Partitions** | Added `cache` and `misc`; `MBOOT`, `MBOOTB`, and `mmcblk0boot0` are not written. |
+| **Validation** | 43″ nino: boot, root, NinoHome, YouTube 1080p, Wi-Fi. 5ARU/55″ is still awaiting testing. |
 
 ---
 
@@ -115,21 +130,33 @@ flowchart LR
 
 | Area | Stock Android 9 (`nino 4768`) | Android 11 Port (`machuca 1065`) |
 | :--- | :--- | :--- |
-| **OS & Kernel** | Android 9 (API 28) · Linux `4.9.118` | **Android 11 (API 30) · Linux `4.9.243+`** |
+| **OS & Kernel** | Android 9 (API 28), Linux `4.9.118` | **Android 11 (API 30), Linux `4.9.243+`** |
 | **Root** | None | **Magisk 31.1** in SAR ramdisk (stock kernel binary untouched) |
-| **Hardware Crypto** | Software CPU crypto only | **4 ARMv8 CE modules** for faster VPN and HTTPS |
-| **Launcher** | PatchWall + ad-heavy Google TV | **NinoHome 4.1** (`priv-app`): 11 auto-languages, 4 layout themes, deduplicated Watch Next, filters, D-pad reordering, weather & 1080p screensaver |
-| **Bloatware & RAM** | 40+ telemetry, ad & background services | **40+ packages removed** (~415 MB RAM, >250 MB storage) + system `hosts` adblock |
-| **4K & Performance** | 4K frame drops and memory stalls | **Mali-470 @ 600 MHz**, 900 MB LZ4 ZRAM, `hashKey_Merlin_RU.bin` 4K60 decoders, tuned SurfaceFlinger & Wi-Fi |
-| **Display & HDMI 2.0** | HDMI Enhanced Mode hidden | **HDMI 2.0 Enhanced Mode** (4K 60Hz HDR / 10-bit) + BOE 43" A11 color matrices |
-| **Google Apps & WebView** | Legacy 2020 system builds | **WebView 139** (`speed` AOT), Google-signed Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS & HyperOS TV components |
+| **Hardware Crypto** | Software CPU crypto only | **4 ARMv8 CE modules** (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) for faster VPN and HTTPS |
+| **Launcher** | PatchWall + ad-heavy Google TV | **NinoHome 4.1** (`priv-app`): follows Android TV system language (11 languages), four themes with distinct layouts, deduplicated Watch Next, service filters, D-pad app reordering, Open-Meteo weather, 1080p screensaver |
+| **System Bloat & RAM** | 40+ telemetry, ad, and background services (`TVManager`, `MiTVGallery`, `PatchWall`, etc.) | **40+ packages and daemons removed** (~415 MB RAM freed, >250 MB storage reclaimed) plus system `hosts` ad/telemetry blocklist |
+| **4K Playback & Tuning** | 4K frame drops and memory stalls | **Mali-470 locked at 600 MHz**, ZRAM 900 MB LZ4 (`swappiness=60`, `page-cluster=0`), SurfaceFlinger tuning, `hashKey_Merlin_RU.bin` HW decoders (4K60 VP9/HEVC/AVC), `cubic` + `pfifo_fast` Wi-Fi stack |
+| **Display & HDMI 2.0** | HDMI Enhanced Mode hidden | **HDMI 2.0 Enhanced Mode unlocked** (4K 60Hz HDR / 10-bit) + BOE 43" color matrices on A11 MIU tables |
+| **Google Apps & WebView** | 2020 system builds | **WebView 139** (`speed` AOT), Google-signed Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, and HyperOS TV components |
 | **Root CA Store** | Outdated 2020 certificates | **189 current root CAs** (Mozilla CA Bundle + AOSP 17 + valid A11 roots) in `/system` and `/tvconfig` |
-| **Fonts & Input** | Legacy Roboto · basic A9 keylayouts | **Medeo v1.1.0**, Noto 3D Emoji, **177 keylayouts + 21 IDC configs** (AOSP 17 + HyperOS TV) |
+| **Fonts & Controllers** | Legacy Roboto, basic A9 keylayouts | **Medeo v1.1.0** (`MedeoSans` + `MedeoMono`), **Noto 3D Emoji**, and **177 keylayouts + 21 IDC configs** (AOSP 17 + HyperOS TV) |
 
 <details>
 <summary><b>Technical details — Kernel tuning, localization, decoders & removed packages</b></summary>
 
 <br />
+
+**What was added and changed:**
+- **Root:** Magisk 31.1 in SAR ramdisk; the stock kernel binary is untouched.
+- **Crypto:** 4 ARMv8 CE modules (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) for VPN and HTTPS.
+- **Launcher:** NinoHome 4.1 (`priv-app`) — 11 languages, 4 themes, deduplicated Watch Next, service filters, D-pad reordering, Open-Meteo weather, 1080p screensaver.
+- **Memory & GPU:** Mali-470 locked at 600 MHz; 900 MB LZ4 ZRAM (`swappiness=60`, `page-cluster=0`); SurfaceFlinger tuning.
+- **Network:** `cubic` + `pfifo_fast` Wi-Fi stack.
+- **Display:** HDMI 2.0 Enhanced Mode (4K 60Hz HDR / 10-bit); BOE 43" color matrices on A11 MIU tables.
+- **Google:** WebView 139 (`speed` AOT), Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, HyperOS TV components.
+- **Certificates:** 189 root CAs (Mozilla CA Bundle + AOSP 17 + A11) in `/system` and `/tvconfig`.
+- **Fonts & input:** Medeo v1.1.0, Noto 3D Emoji, 177 keylayouts and 21 IDC configs.
+- **4K decoders:** `hashKey_Merlin_RU.bin` in `/tvconfig/config/HASHKEY_SIGN/`.
 
 ```diff
 - Kernel 4.9.118 · Software CPU crypto · Stock dynamic GPU/ZRAM
@@ -147,13 +174,15 @@ flowchart LR
   <dd><code>MedeoSans</code> + <code>MedeoMono</code> (Medeo v1.1.0), Google Noto 3D Emoji, and static <code>armv7</code> BusyBox 1.37.0 in <code>/system/xbin</code>.</dd>
 </dl>
 
+**What was removed (40+ packages and daemons):**
+
 | Category | Removed Packages & Daemons |
 | :--- | :--- |
-| **OTA, Telemetry & Logs** | `updateservice`, `MiTVBiAnalytics`, `MiTVStat`, `MNetflixObserver`, `GoogleFeedback`, `BackgroundDetectionService`, `k2logcat` |
-| **Launchers & Mi Services** | `TvHome` (PatchWall), `TVLauncher`, `TVRecommendations`, `MiChannel`, `mitvplus`, `MiTVGallery`, `MiTVDream`, `TVManager`, `TVMusic`, `FloatingFrame`, `TvLock` |
-| **Preinstalled & Promo** | `PlayAutoInstallConfig`, `Netflix`, `Primevideo`, `PlayGamesPano`, `VideosPano`, `Backdrop`, `RetailDisplay` |
-| **Unused System Daemons** | `CalendarProvider`, `ContactsProvider`, `SecureElement`, `DeskClock`, `iorapd`, `perfetto`, `traced`, `incidentd`, `mtk_dynamic_swappiness` |
-| **Storage Cleanup** | Duplicate `/vendor/etc/recovery.img` (33 MB reclaimed) |
+| **OTA, Telemetry & Logs** | `updateservice`, `MiTVBiAnalytics`, `MiTVStat`, `MNetflixObserver`, `GoogleFeedback`, `BackgroundDetectionService`, `k2logcat` — disable OTA, analytics, and background logs. |
+| **Launchers & Mi Services** | `TvHome` (PatchWall), `TVLauncher`, `TVRecommendations`, `MiChannel`, `mitvplus`, `MiTVGallery`, `MiTVDream`, `TVManager`, `TVMusic`, `FloatingFrame`, `TvLock` — remove PatchWall, promo recommendations, and unused Mi services. |
+| **Preinstalled & Promo** | `PlayAutoInstallConfig`, `Netflix`, `Primevideo`, `PlayGamesPano`, `VideosPano`, `Backdrop`, `RetailDisplay` — remove bundled streaming apps, promos, and auto-install. |
+| **Unused System Daemons** | `CalendarProvider`, `ContactsProvider`, `SecureElement`, `DeskClock`, `iorapd`, `perfetto`, `traced`, `incidentd`, `mtk_dynamic_swappiness` — reduce background load and RAM use. |
+| **Storage Cleanup** | Duplicate `/vendor/etc/recovery.img` (33 MB reclaimed) — frees space in `/vendor`. |
 
 </details>
 
@@ -241,13 +270,11 @@ flowchart LR
 4. **Press and hold** that button, then reconnect the power cord without releasing it.
 5. Keep holding until the blue <kbd>Upgrading…</kbd> screen appears, then release.
 6. Wait **5–7 minutes** for flashing to complete.
-7. Once finished, **unplug the USB drive** and let Android 11 boot.
+7. Once finished, **unplug the USB drive** and let Android 11 boot. First boot after `wipedata` takes **3–5 minutes**.
+8. Magisk 31.1 installs automatically on first boot. If an *"Additional Setup"* / reboot dialog appears, press <kbd>Cancel</kbd>.
 
 > [!WARNING]
 > **Do not disconnect power while <kbd>Upgrading…</kbd> is active.** Power loss during flashing can leave system partitions incomplete.
-
-> [!TIP]
-> **First boot & Magisk.** Magisk 31.1 installs automatically on first boot. If it opens an *"Additional Setup"* / reboot dialog, simply press <kbd>Cancel</kbd>.
 
 ---
 
