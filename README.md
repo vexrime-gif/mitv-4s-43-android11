@@ -59,21 +59,52 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 ## Upgrade & Rollback Flow
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif",
+    "fontSize": "13px",
+    "lineColor": "#484F58",
+    "edgeLabelBackground": "#0D1117",
+    "textColor": "#C9D1D9"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 32,
+    "rankSpacing": 48,
+    "padding": 18
+  }
+}}%%
 flowchart LR
-    A9["Stock Android 9<br/>nino 4768"] -->|"Clean install"| WIPE["wipedata<br/>Formats /data"]
-    A11["Android 11 Port<br/>Existing build"] -->|"In-place update"| KEEP["keepdata<br/>Preserves /data"]
-    WIPE --> USB["FAT32 MBR USB<br/>MiTVUpgrade_6886.bin"]
-    KEEP --> USB
-    USB -->|"Hold MI button + power"| SYS["Android 11 · machuca 1065<br/>Magisk 31.1 · NinoHome 4.1"]
-    MBOOT["MBOOT / mmcblk0boot0<br/>Untouched · Factory safe"] -.->|"Flash stock USB anytime"| A9
+    A9("<b>Stock Android 9</b><br/>nino 4768"):::muted
+    A11("<b>Android 11 Port</b><br/>Existing build"):::muted
 
-    style A9 fill:#1C1C1E,stroke:#48484A,color:#F5F5F7
-    style A11 fill:#1C1C1E,stroke:#48484A,color:#F5F5F7
-    style WIPE fill:#0066CC,stroke:#3898FF,color:#FFFFFF
-    style KEEP fill:#4338CA,stroke:#818CF8,color:#FFFFFF
-    style USB fill:#1C1C1E,stroke:#8E8E93,color:#F5F5F7
-    style SYS fill:#15803D,stroke:#4ADE80,color:#FFFFFF
-    style MBOOT fill:#0F766E,stroke:#2DD4BF,color:#FFFFFF
+    WIPE(["<b>wipedata</b><br/>Clean install · wipes /data"]):::blue
+    KEEP(["<b>keepdata</b><br/>In-place update · keeps /data"]):::indigo
+
+    FLASH("<b>USB Flash · FAT32 MBR</b><br/>MiTVUpgrade_6886.bin<br/>Hold MI button + power"):::hub
+
+    SYS("<b>Android 11 · machuca 1065</b><br/>Magisk 31.1 · NinoHome 4.1"):::green
+    SAFE(["<b>MBOOT Untouched</b><br/>Revert to stock A9 anytime"]):::teal
+
+    A9 --> WIPE
+    A11 --> KEEP
+    WIPE --> FLASH
+    KEEP --> FLASH
+    FLASH --> SYS
+    FLASH -.->|"Bootloader skipped"| SAFE
+
+    classDef muted fill:#161B22,stroke:#30363D,stroke-width:1.5px,color:#E6EDF3
+    classDef blue fill:#0B2545,stroke:#0A84FF,stroke-width:1.5px,color:#FFFFFF
+    classDef indigo fill:#1D1B4B,stroke:#6366F1,stroke-width:1.5px,color:#FFFFFF
+    classDef hub fill:#1C2128,stroke:#8B949E,stroke-width:1.5px,color:#F0F6FC
+    classDef green fill:#0B2E1E,stroke:#30D158,stroke-width:2px,color:#FFFFFF
+    classDef teal fill:#0B2929,stroke:#2DD4BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E6EDF3
+
+    linkStyle 0,2 stroke:#0A84FF,stroke-width:1.5px
+    linkStyle 1,3 stroke:#6366F1,stroke-width:1.5px
+    linkStyle 4 stroke:#30D158,stroke-width:2px
+    linkStyle 5 stroke:#2DD4BF,stroke-width:1.5px
 ```
 
 ---
