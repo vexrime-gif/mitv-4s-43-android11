@@ -4,14 +4,14 @@
 
 # Xiaomi Mi TV 4S 43" · Android 11
 
-**`machuca 1065`** · Magisk 31.1 · NinoHome 4.1 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
+**`machuca 1065`** · Magisk 31.1 · NinoHome 4.1.1 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.2%20Downloads&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.5.2 Downloads" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.2%20Downloads&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.3%20Downloads&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.5.3 Downloads" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.3%20Downloads&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
-  <a href="#gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NinoHome-4.1-6D28D9?style=for-the-badge&labelColor=24292F" /><img alt="NinoHome 4.1" src="https://img.shields.io/badge/NinoHome-4.1-6D28D9?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
+  <a href="#gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NinoHome-4.1.1-6D28D9?style=for-the-badge&labelColor=24292F" /><img alt="NinoHome 4.1.1" src="https://img.shields.io/badge/NinoHome-4.1.1-6D28D9?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
 </p>
 
 <p>
@@ -29,7 +29,7 @@
   <a href="README.md">RU</a> / <b>EN</b> / <a href="README.zh.md">ZH</a> / <a href="README.fi.md">FI</a>
 </p>
 
-<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1 on Xiaomi Mi TV 4S 43" width="100%" />
+<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1.1 on Xiaomi Mi TV 4S 43" width="100%" />
 
 </div>
 
@@ -50,8 +50,8 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 
 | Build | Recommended For | Size | Release |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.5.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.5.2 wipedata" src="https://img.shields.io/badge/Download-v1.5.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.2-wipedata) |
-| **`keepdata`** | **Updating an existing Android 11 port.** Preserves apps, accounts, and settings. | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.5.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.5.2 keepdata" src="https://img.shields.io/badge/Download-v1.5.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.2-keepdata) |
+| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.5.3%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.5.3 wipedata" src="https://img.shields.io/badge/Download-v1.5.3%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.3-wipedata) |
+| **`keepdata`** | **Updating an existing Android 11 port.** Preserves apps, accounts, and settings. | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.5.3%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.5.3 keepdata" src="https://img.shields.io/badge/Download-v1.5.3%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.3-keepdata) |
 
 ---
 
@@ -61,10 +61,10 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 
 | Area | Change |
 | :--- | :--- |
-| **System** | Android 11 (`machuca 1065`), Magisk 31.1, NinoHome 4.1; ads and 40+ Xiaomi/Google services removed. |
+| **System** | Android 11 (`machuca 1065`), Magisk 31.1, NinoHome 4.1.1; ads and 40+ Xiaomi/Google services removed. |
 | **WebView** | `158.0.8127.92` as a system APK instead of 139 and TrichromeLibrary. |
 | **Fonts** | Noto Color Emoji 3.054 in `/product/fonts`, fixed `fonts.xml`, Medeo 1.1.0. |
-| **Time** | tzdata `2025c` (597 zones), default zone `Europe/Moscow`; the selected zone is kept. |
+| **Time** | tzdata `2025c` (597 zones), default zone `Europe/Moscow`; the selected zone is kept, and the launcher clock follows a zone change immediately. |
 | **Install** | `wdt_enable 0` before writing; `MBOOT`, `MBOOTB` and `mmcblk0boot0` are never touched. |
 | **Compatibility** | 43″ nino; 5ARU/55″ as testing progresses. |
 
@@ -100,7 +100,7 @@ flowchart LR
 
     FLASH("<b>USB Flash · FAT32 MBR</b><br/>MiTVUpgrade_6886.bin<br/>Hold MI button + power"):::hub
 
-    SYS("<b>Android 11 · machuca 1065</b><br/>Magisk 31.1 · NinoHome 4.1"):::green
+    SYS("<b>Android 11 · machuca 1065</b><br/>Magisk 31.1 · NinoHome 4.1.1"):::green
     SAFE(["<b>MBOOT Untouched</b><br/>Revert to stock A9 anytime"]):::teal
 
     A9 --> WIPE
@@ -134,7 +134,7 @@ flowchart LR
 | **OS & Kernel** | Android 9 (API 28), Linux `4.9.118` | **Android 11 (API 30), Linux `4.9.243+`** |
 | **Root** | None | **Magisk 31.1** in SAR ramdisk (stock kernel binary untouched) |
 | **Hardware Crypto** | Software CPU crypto only | **4 ARMv8 CE modules** (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) for faster VPN and HTTPS |
-| **Launcher** | PatchWall + ad-heavy Google TV | **NinoHome 4.1** (`priv-app`): follows Android TV system language (11 languages), four themes with distinct layouts, deduplicated Watch Next, service filters, D-pad app reordering, Open-Meteo weather, 1080p screensaver |
+| **Launcher** | PatchWall + ad-heavy Google TV | **NinoHome 4.1.1** (`priv-app`): follows Android TV system language (11 languages), four themes with distinct layouts, deduplicated Watch Next, service filters, D-pad app reordering, Open-Meteo weather, 1080p screensaver |
 | **System Bloat & RAM** | 40+ telemetry, ad, and background services (`TVManager`, `MiTVGallery`, `PatchWall`, etc.) | **40+ packages and daemons removed** (~415 MB RAM freed, >250 MB storage reclaimed) plus system `hosts` ad/telemetry blocklist |
 | **4K Playback & Tuning** | 4K frame drops and memory stalls | **Mali-470 locked at 600 MHz**, ZRAM 900 MB LZ4 (`swappiness=60`, `page-cluster=0`), SurfaceFlinger tuning, `hashKey_Merlin_RU.bin` HW decoders (4K60 VP9/HEVC/AVC), `cubic` + `pfifo_fast` Wi-Fi stack |
 | **Display & HDMI 2.0** | HDMI Enhanced Mode hidden | **HDMI 2.0 Enhanced Mode unlocked** (4K 60Hz HDR / 10-bit) + BOE 43" color matrices on A11 MIU tables |
@@ -150,7 +150,7 @@ flowchart LR
 **What was added and changed:**
 - **Root:** Magisk 31.1 in SAR ramdisk; the stock kernel binary is untouched.
 - **Crypto:** 4 ARMv8 CE modules (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) for VPN and HTTPS.
-- **Launcher:** NinoHome 4.1 (`priv-app`) — 11 languages, 4 themes, deduplicated Watch Next, service filters, D-pad reordering, Open-Meteo weather, 1080p screensaver.
+- **Launcher:** NinoHome 4.1.1 (`priv-app`) — 11 languages, 4 themes, deduplicated Watch Next, service filters, D-pad reordering, Open-Meteo weather, 1080p screensaver.
 - **Memory & GPU:** Mali-470 locked at 600 MHz; 900 MB LZ4 ZRAM (`swappiness=60`, `page-cluster=0`); SurfaceFlinger tuning.
 - **Network:** `cubic` + `pfifo_fast` Wi-Fi stack.
 - **Display:** HDMI 2.0 Enhanced Mode (4K 60Hz HDR / 10-bit); BOE 43" color matrices on A11 MIU tables.
@@ -167,7 +167,7 @@ flowchart LR
 ```
 
 <dl>
-  <dt>NinoHome 4.1 Localization (11 Languages)</dt>
+  <dt>NinoHome 4.1.1 Localization (11 Languages)</dt>
   <dd>Switches automatically with Android TV system settings: English, Russian, Ukrainian, French, German, Spanish, Italian, Polish, Turkish, Belarusian, and Kazakh.</dd>
   <dt>Hardware 4K Decoders</dt>
   <dd>Ships the original <code>hashKey_Merlin_RU.bin</code> in <code>/tvconfig/config/HASHKEY_SIGN/</code> for stable hardware AVC, HEVC, VP9 (4K60), AAC, and AC3 decoding.</dd>
@@ -200,8 +200,8 @@ flowchart LR
       <sub><b>System Info</b> — Android 11 · Kernel 4.9.243+ · Build <code>RTT2.211214.001.1065</code></sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1 Home Screen" width="100%" /><br />
-      <sub><b>NinoHome 4.1</b> — Pinned apps, Continue Watching & cross-service shelves</sub>
+      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1.1 Home Screen" width="100%" /><br />
+      <sub><b>NinoHome 4.1.1</b> — Pinned apps, Continue Watching & cross-service shelves</sub>
     </td>
   </tr>
   <tr>
@@ -220,8 +220,8 @@ flowchart LR
       <sub><b>Move Mode (OLED Black)</b> — Reordering pinned apps with D-pad arrows</sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/06_themes_settings.png" alt="NinoHome 4.1 Theme Settings" width="100%" /><br />
-      <sub><b>Settings</b> — Theme selector in NinoHome 4.1</sub>
+      <img src="screenshots/06_themes_settings.png" alt="NinoHome 4.1.1 Theme Settings" width="100%" /><br />
+      <sub><b>Settings</b> — Theme selector in NinoHome 4.1.1</sub>
     </td>
   </tr>
   <tr>
@@ -286,11 +286,11 @@ flowchart LR
 Compare your hash output with the official values below (also stored in [`SHA256SUMS.txt`](SHA256SUMS.txt)):
 
 ```text
-# v1.5.2-wipedata (MiTVUpgrade_6886.bin)
-4644fc3a444667d47f82a580813034d5ced0a0edf436a2f3852c2e0ab8fb71cf
+# v1.5.3-wipedata (MiTVUpgrade_6886.bin)
+bfb933102e8b283688c3e82a6b207bfb857c7965a0c2d7ffebd3c546c00ff21e
 
-# v1.5.2-keepdata (MiTVUpgrade_6886.bin)
-d286f39f33b656129d39a539f7f4acb75e433d3f6761d90fbc6cd06a72531d32
+# v1.5.3-keepdata (MiTVUpgrade_6886.bin)
+d7c2c637fc90b01d0418f7b54656dcb432927d39d5752b67c6a84de73be5da9d
 ```
 
 **Linux / macOS**
