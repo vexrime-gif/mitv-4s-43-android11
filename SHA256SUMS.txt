@@ -1,9 +1,9 @@
 # SHA-256 Checksums for Xiaomi Mi TV 4S (nino / MStar M7322) Android 11 Port
 
-# v1.5.1-wipedata (Clean install — required when upgrading from stock Android 9)
+# v1.5.2-wipedata (Clean install — required when upgrading from stock Android 9)
 # Size: 1929879584 bytes (1.80 GiB)
-9dd0774d297351e870542ac42ecc84517e5a9f2d1e18ac0ccdab28a39af083a1  wipedata/MiTVUpgrade_6886.bin
+4644fc3a444667d47f82a580813034d5ced0a0edf436a2f3852c2e0ab8fb71cf  wipedata/MiTVUpgrade_6886.bin
 
-# v1.5.1-keepdata (Update over existing Android 11 port — preserves /data)
+# v1.5.2-keepdata (Update over existing Android 11 port — preserves /data)
 # Size: 1928826912 bytes (1.80 GiB)
-e0d68a38ead667c1b1ea8272cee36ff8a0951e0ed2f575b80f9120e49af32025  keepdata/MiTVUpgrade_6886.bin
+d286f39f33b656129d39a539f7f4acb75e433d3f6761d90fbc6cd06a72531d32  keepdata/MiTVUpgrade_6886.bin
