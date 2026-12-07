@@ -7,7 +7,7 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.1 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="Загрузки v1.5" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.1%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="Загрузки v1.5.1" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.1%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%AF%D0%B4%D1%80%D0%BE-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/%D0%AF%D0%B4%D1%80%D0%BE-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
@@ -50,12 +50,19 @@
 
 | Сборка | Назначение | Размер | Релиз |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 1.80 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.5 wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5-wipedata) |
-| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 1.80 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.5 keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5-keepdata) |
+| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 1.80 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5.1%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.5.1 wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5.1%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.1-wipedata) |
+| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 1.80 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5.1%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.5.1 keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5.1%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.1-keepdata) |
 
 ---
 
 <a id="changes"></a>
+
+## Что изменено в v1.5.1
+
+| Область | Что сделано |
+| :--- | :--- |
+| **Старт** | В `/vendor/build.prop` был `America/New_York`; заменено на `Europe/Moscow` — при включении больше нет скачка пояса и времени. |
+| **Проверка** | 43″ nino: сразу после загрузки `Europe/Moscow`, `date` = MSK; в журнале нет переопределения пояса. |
 
 ## Что изменено в v1.5
 
@@ -320,11 +327,11 @@ flowchart LR
 Сверьте полученный хэш с официальными значениями ниже (актуальные суммы также хранятся в [`SHA256SUMS.txt`](SHA256SUMS.txt)):
 
 ```text
-# v1.5-wipedata (MiTVUpgrade_6886.bin)
-3d9e1d384823f7b1185ed781984e823d00d1f199bde352f364b949063625057d
+# v1.5.1-wipedata (MiTVUpgrade_6886.bin)
+9dd0774d297351e870542ac42ecc84517e5a9f2d1e18ac0ccdab28a39af083a1
 
-# v1.5-keepdata (MiTVUpgrade_6886.bin)
-92f74420fc22150af1f708f12310705f1423ef147e0d845696064627d30d9faf
+# v1.5.1-keepdata (MiTVUpgrade_6886.bin)
+e0d68a38ead667c1b1ea8272cee36ff8a0951e0ed2f575b80f9120e49af32025
 ```
 
 **Linux / macOS**
