@@ -17,7 +17,7 @@
 <p>
   <a href="#downloads"><kbd> Lataukset </kbd></a>
   <a href="#changes"><kbd> Sisältö </kbd></a>
-  <a href="#architecture"><kbd> Päivitysvirta </kbd></a>
+  <a href="#architecture"><kbd> Päivitys ja palautus </kbd></a>
   <a href="#comparison"><kbd> A9 vs. A11 </kbd></a>
   <a href="#gallery"><kbd> Galleria </kbd></a>
   <a href="#specs"><kbd> Tekniset tiedot </kbd></a>
@@ -26,7 +26,7 @@
   <a href="#faq"><kbd> UKK </kbd></a>
   <a href="#support"><kbd> Tuki </kbd></a>
     ·  
-  <a href="README.md">RU</a> / <a href="README.en.md">EN</a> / <a href="README.zh.md">中文</a> / <b>FI</b>
+  <a href="README.md">RU</a> / <a href="README.en.md">EN</a> / <a href="README.zh.md">ZH</a> / <b>FI</b>
 </p>
 
 <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1 Xiaomi Mi TV 4S 43 -televisiossa" width="100%" />
@@ -50,7 +50,7 @@ Molemmat julkaisut sisältävät `MiTVUpgrade_6886.bin` -tiedoston. Tarkista SHA
 
 | Asennus | Suositeltu tilanne | Koko | Julkaisu |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Pakollinen siirryttäessä Android 9:stä.** Tyhjentää `/data`-osion puhtaaseen asennukseen.[^2] | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.5.1%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.5.1 wipedata" src="https://img.shields.io/badge/Lataa-v1.5.1%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.1-wipedata) |
+| **`wipedata`** | **Pakollinen siirryttäessä Android 9:stä.** Tyhjentää `/data`-osion puhdasta asennusta varten.[^2] | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.5.1%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.5.1 wipedata" src="https://img.shields.io/badge/Lataa-v1.5.1%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.1-wipedata) |
 | **`keepdata`** | **Jo asennetun Android 11 -portin päivitys.** Säilyttää sovellukset, tilit ja asetukset. | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.5.1%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.5.1 keepdata" src="https://img.shields.io/badge/Lataa-v1.5.1%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.1-keepdata) |
 
 ---
@@ -136,7 +136,7 @@ flowchart LR
 | **Laitteistosalaus** | Vain ohjelmistopohjainen CPU-salaus | **4 ARMv8 CE -moduulia** (`aes-ce-cipher`, `ghash-ce`, `sha1-ce`, `crc32-arm64`) nopeampaan VPN- ja HTTPS-käyttöön |
 | **Käynnistin** | PatchWall ja mainospainotteinen Google TV | **NinoHome 4.1** (`priv-app`): seuraa Android TV:n järjestelmäkieltä (11 kieltä), neljä teemaa eri asetteluilla, duplikaatit poistava Watch Next, palvelusuodattimet, sovellusten järjestely kaukosäätimellä, Open-Meteo-sää, 1080p-näytönsäästäjä |
 | **Turhat palvelut ja RAM** | Yli 40 telemetria-, mainos- ja taustapalvelua (`TVManager`, `MiTVGallery`, `PatchWall` ym.) | **Yli 40 pakettia ja taustaprosessia poistettu** (~415 MB RAM vapautettu, >250 MB tallennustilaa) sekä järjestelmän `hosts`-mainos- ja telemetriasuodatus |
-| **4K-toisto ja viritys** | 4K-kuvan pudotuksia ja muistijumituksia | **Mali-470 lukittu 600 MHz:iin**, ZRAM 900 MB LZ4 (`swappiness=60`, `page-cluster=0`), SurfaceFlinger-viritys, `hashKey_Merlin_RU.bin`-laitteistodekooderit (4K60 VP9/HEVC/AVC), `cubic` + `pfifo_fast` -Wi-Fi-pino |
+| **4K-toisto ja viritys** | 4K-kuvan nykimistä ja muistin jumittumista | **Mali-470 lukittu 600 MHz:iin**, ZRAM 900 MB LZ4 (`swappiness=60`, `page-cluster=0`), SurfaceFlinger-viritys, `hashKey_Merlin_RU.bin`-laitteistodekooderit (4K60 VP9/HEVC/AVC), `cubic` + `pfifo_fast` -Wi-Fi-pino |
 | **Näyttö ja HDMI 2.0** | HDMI Enhanced Mode piilotettu | **HDMI 2.0 Enhanced Mode avattu** (4K 60Hz HDR / 10-bit) + BOE 43" -värimatriisit A11 MIU -tauluilla |
 | **Google-sovellukset ja WebView** | Vuoden 2020 järjestelmäversiot | **WebView 139** (`speed` AOT), Google-allekirjoitettu Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS ja HyperOS TV -komponentit |
 | **Juurivarmenteet** | Vanhentuneet vuoden 2020 varmenteet | **189 ajantasaista juurivarmennetta** (Mozilla CA Bundle + AOSP 17 + kelvolliset A11-juuret) hakemistoissa `/system` ja `/tvconfig` |
@@ -170,7 +170,7 @@ flowchart LR
   <dt>NinoHome 4.1 -lokalisointi (11 kieltä)</dt>
   <dd>Vaihtuu automaattisesti Android TV:n järjestelmäasetusten mukana: englanti, venäjä, ukraina, ranska, saksa, espanja, italia, puola, turkki, valkovenäjä ja kazakki.</dd>
   <dt>Laitteistopohjaiset 4K-dekooderit</dt>
-  <dd>Sisältää alkuperäisen <code>hashKey_Merlin_RU.bin</code> -tiedoston hakemistossa <code>/tvconfig/config/HASHKEY_SIGN/</code> vakaaaseen laitteistopohjaiseen AVC-, HEVC-, VP9 (4K60)-, AAC- ja AC3-toistoon.</dd>
+  <dd>Sisältää alkuperäisen <code>hashKey_Merlin_RU.bin</code> -tiedoston hakemistossa <code>/tvconfig/config/HASHKEY_SIGN/</code> vakaaseen laitteistopohjaiseen AVC-, HEVC-, VP9 (4K60)-, AAC- ja AC3-toistoon.</dd>
   <dt>Typografia ja komentotulkki</dt>
   <dd><code>MedeoSans</code> + <code>MedeoMono</code> (Medeo v1.1.0), Google Noto 3D Emoji ja staattinen <code>armv7</code> BusyBox 1.37.0 hakemistossa <code>/system/xbin</code>.</dd>
 </dl>
@@ -367,7 +367,7 @@ Jos tästä portista on hyötyä ja haluat tukea sen kehitystä:
   <dd>Medeo v1.1.0 · Google Noto 3D Emoji</dd>
   <dt>Sää- ja näytönsäästäjäsyötteet</dt>
   <dd><a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://commons.wikimedia.org/">Wikimedia Commons</a></dd>
-  <dt>Komentotulkin työkalut</dt>
+  <dt>Shell-työkalut</dt>
   <dd>Alpine BusyBox 1.37.0 (staattinen <code>armv7</code>)</dd>
 </dl>
 

@@ -26,7 +26,7 @@
   <a href="#faq"><kbd> FAQ </kbd></a>
   <a href="#support"><kbd> Поддержать </kbd></a>
     ·  
-  <b>RU</b> / <a href="README.en.md">EN</a> / <a href="README.zh.md">中文</a> / <a href="README.fi.md">FI</a>
+  <b>RU</b> / <a href="README.en.md">EN</a> / <a href="README.zh.md">ZH</a> / <a href="README.fi.md">FI</a>
 </p>
 
 <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1 на Xiaomi Mi TV 4S 43" width="100%" />
