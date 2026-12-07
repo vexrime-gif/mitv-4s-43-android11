@@ -26,7 +26,7 @@
   <a href="#faq"><kbd> FAQ </kbd></a>
   <a href="#support"><kbd> 支持 </kbd></a>
   ·  
-  <a href="README.md">RU</a> / <a href="README.en.md">EN</a> / <b>中文</b>
+  <a href="README.md">RU</a> / <a href="README.en.md">EN</a> / <b>中文</b> / <a href="README.fi.md">FI</a>
 </p>
 
 <img src="screenshots/02_home_ninohome4.png" alt="Xiaomi Mi TV 4S 43 上的 NinoHome 4.1" width="100%" />
@@ -57,57 +57,16 @@
 
 <a id="changes"></a>
 
-## v1.5.1 更新内容
+## 包含内容
 
 | 方面 | 内容 |
 | :--- | :--- |
-| **启动** | `/vendor/build.prop` 中的 `America/New_York` 已改为 `Europe/Moscow`，开机时区不再跳变。 |
-| **验证** | 43″ nino：启动后立即为 `Europe/Moscow`，`date` 为 MSK；日志中无时区覆盖。 |
-
-## v1.5 更新内容
-
-| 方面 | 内容 |
-| :--- | :--- |
-| **tzdata** | `2024a` → `2025c`（AOSP 17，IANA 2025c）：597 个时区，新增 `America/Coyhaique`。 |
-| **时区** | 时区选择不再被厂商服务回滚：`tzfix` init 服务关闭与 TS 的时区同步。 |
-| **验证** | 43″ nino：莫斯科、叶卡捷琳堡和洛杉矶在重启后保持。 |
-
-## v1.4 更新内容
-
-| 方面 | 内容 |
-| :--- | :--- |
-| **时间** | `/system/build.prop` 中默认时区为 `Europe/Moscow`，网络自动校时显示莫斯科时间。 |
-| **升级** | init 规则会在旧版本升级时把继承的 `Etc/GMT+0` 切换为 `Europe/Moscow`。 |
-| **验证** | 43″ nino：时区在重启后保留，「日期和时间」显示 `GMT+03:00 莫斯科`。 |
-
-## v1.3.1 更新内容
-
-| 方面 | 内容 |
-| :--- | :--- |
-| **WebView** | 修正 `/system/app/WebViewGoogle` 的 SELinux 标签（`unlabeled` → `system_file`）：v1.3 中电视浏览器因 `MissingWebViewPackageException` 崩溃。 |
-| **字体** | 为存放 Noto Color Emoji 的 `/product/fonts` 设置相同标签。 |
-| **验证** | 43″ nino 重启后：浏览器可打开页面，emoji 与西里尔字母正常显示。 |
-
-> [!WARNING]
-> **v1.3** 缺少 SELinux 标签，电视浏览器无法启动。请使用 **v1.3.1**。
-
-## v1.3 更新内容
-
-| 项目 | 变更 |
-| :--- | :--- |
-| **WebView** | `139.0.7258.158` → `158.0.8127.92`；系统 APK，armeabi-v7a；已在 43″ nino 的浏览器中验证。 |
-| **字体** | Noto Color Emoji 3.054 移至 `/product/fonts`（从 `/system/fonts` 建立符号链接）；修复 `fonts.xml`：Javanese 使用 `.otf`，移除失效的 `SourceSansPro` 引用。 |
-| **验证** | 43″ nino：启动、WebView 158、字体。 |
-
-## v1.2 更新内容
-
-| 项目 | 变更 |
-| :--- | :--- |
-| **system** | 从 1700 MiB 缩小到 1500 MiB——可写入 system 分区为 1500 MiB 的电视。 |
-| **刷机** | 写入前加入 `wdt_enable 0`，降低 34–35% 处 MBoot 被 watchdog 复位的风险。 |
-| **面板** | 恢复 `[V53Y_0D]` 配置（55″、CSOT、`Customer_26`/`sys_26`）。 |
-| **分区** | 加入 `cache` 和 `misc`；不写入 `MBOOT`、`MBOOTB` 和 `mmcblk0boot0`。 |
-| **验证** | 43″ nino：启动、root、NinoHome、YouTube 1080p、Wi-Fi。5ARU/55″ 仍待测试。 |
+| **系统** | Android 11（`machuca 1065`）、Magisk 31.1、NinoHome 4.1；移除广告和 40+ 项小米/Google 服务。 |
+| **WebView** | 以系统 APK 形式使用 `158.0.8127.92`，替代 139 和 TrichromeLibrary。 |
+| **字体** | `/product/fonts` 中的 Noto Color Emoji 3.054，修复的 `fonts.xml`，Medeo 1.1.0。 |
+| **时间** | tzdata `2025c`（597 个时区），默认时区 `Europe/Moscow`；所选时区会保留。 |
+| **安装** | 写入前 `wdt_enable 0`；`MBOOT`、`MBOOTB` 和 `mmcblk0boot0` 不会被写入。 |
+| **兼容性** | 43″ nino；5ARU/55″ 随测试推进。 |
 
 ---
 

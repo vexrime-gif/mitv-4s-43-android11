@@ -26,7 +26,7 @@
   <a href="#faq"><kbd> FAQ </kbd></a>
   <a href="#support"><kbd> Support </kbd></a>
     ·  
-  <a href="README.md">RU</a> / <b>EN</b> / <a href="README.zh.md">中文</a>
+  <a href="README.md">RU</a> / <b>EN</b> / <a href="README.zh.md">中文</a> / <a href="README.fi.md">FI</a>
 </p>
 
 <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.1 on Xiaomi Mi TV 4S 43" width="100%" />
@@ -57,57 +57,16 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 
 <a id="changes"></a>
 
-## What changed in v1.5.1
+## What's inside
 
 | Area | Change |
 | :--- | :--- |
-| **Boot** | `/vendor/build.prop` had `America/New_York`; replaced with `Europe/Moscow`, so the time zone no longer jumps at startup. |
-| **Verification** | 43″ nino: `Europe/Moscow` right after boot, `date` = MSK; no time zone override in the log. |
-
-## What changed in v1.5
-
-| Area | Change |
-| :--- | :--- |
-| **tzdata** | `2024a` → `2025c` (AOSP 17, IANA 2025c): 597 zones, `America/Coyhaique` added. |
-| **Time zone** | The vendor agent no longer reverts the selected zone: the `tzfix` init service disables TS zone sync. |
-| **Verification** | 43″ nino: Moscow, Yekaterinburg and Los Angeles survive a reboot. |
-
-## What changed in v1.4
-
-| Area | Change |
-| :--- | :--- |
-| **Time** | Default time zone is `Europe/Moscow` in `/system/build.prop`; network time sync now shows Moscow time. |
-| **Update path** | An init rule switches the inherited `Etc/GMT+0` to `Europe/Moscow` when updating over earlier builds. |
-| **Verification** | 43″ nino: the zone survives a reboot and the Date & time screen shows `GMT+03:00 Moscow`. |
-
-## What changed in v1.3.1
-
-| Area | Change |
-| :--- | :--- |
-| **WebView** | Fixed the SELinux label of `/system/app/WebViewGoogle` (`unlabeled` → `system_file`): in v1.3 the TV browser crashed with `MissingWebViewPackageException`. |
-| **Fonts** | The same label is now set on `/product/fonts`, which holds Noto Color Emoji. |
-| **Verification** | 43″ nino after reboot: the browser opens the page, emoji and Cyrillic render. |
-
-> [!WARNING]
-> The **v1.3** builds had a missing SELinux label and the TV browser did not start. Use **v1.3.1**.
-
-## What changed in v1.3
-
-| Area | Change |
-| :--- | :--- |
-| **WebView** | `139.0.7258.158` → `158.0.8127.92`; system APK, armeabi-v7a; verified in the browser on 43″ nino. |
-| **Fonts** | Noto Color Emoji 3.054 moved to `/product/fonts` (symlink from `/system/fonts`); `fonts.xml` fixed: Javanese `.otf`, dead `SourceSansPro` refs removed. |
-| **Validation** | 43″ nino: boot, WebView 158, fonts. |
-
-## What changed in v1.2
-
-| Area | Change |
-| :--- | :--- |
-| **system** | Reduced from 1700 to 1500 MiB — fits a 1500 MiB system partition. |
-| **Flashing** | `wdt_enable 0` added before writing — lowers the risk of an MBoot watchdog reset at 34–35%. |
-| **Panel** | Restored the `[V53Y_0D]` profile (55″, CSOT, `Customer_26`/`sys_26`). |
-| **Partitions** | Added `cache` and `misc`; `MBOOT`, `MBOOTB`, and `mmcblk0boot0` are not written. |
-| **Validation** | 43″ nino: boot, root, NinoHome, YouTube 1080p, Wi-Fi. 5ARU/55″ is still awaiting testing. |
+| **System** | Android 11 (`machuca 1065`), Magisk 31.1, NinoHome 4.1; ads and 40+ Xiaomi/Google services removed. |
+| **WebView** | `158.0.8127.92` as a system APK instead of 139 and TrichromeLibrary. |
+| **Fonts** | Noto Color Emoji 3.054 in `/product/fonts`, fixed `fonts.xml`, Medeo 1.1.0. |
+| **Time** | tzdata `2025c` (597 zones), default zone `Europe/Moscow`; the selected zone is kept. |
+| **Install** | `wdt_enable 0` before writing; `MBOOT`, `MBOOTB` and `mmcblk0boot0` are never touched. |
+| **Compatibility** | 43″ nino; 5ARU/55″ as testing progresses. |
 
 ---
 
