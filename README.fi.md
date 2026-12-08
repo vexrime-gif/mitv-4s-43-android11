@@ -11,7 +11,7 @@
   <a href="#comparison"><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></a>
   <a href="#comparison"><img alt="4.9.243+" src="https://img.shields.io/badge/Ydin-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></a>
   <a href="#downloads"><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></a>
-  <a href="#gallery"><img alt="NinoHome 4.2.1" src="https://img.shields.io/badge/NinoHome-4.2.1-6D28D9?style=for-the-badge&labelColor=1D1D1F&logoColor=FFFFFF" /></a>
+  <a href="#gallery"><img alt="NinoHome 4.2.1" src="https://img.shields.io/badge/NinoHome%204.2.1-7C3AED?style=for-the-badge&labelColor=1D1D1F" /></a>
 </p>
 
 <p>
