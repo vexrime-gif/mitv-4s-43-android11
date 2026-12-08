@@ -110,7 +110,12 @@ COMMANDS = [
              "cat /sys/class/misc/mali0/device/gpuinfo 2>/dev/null; "
              "cat /sys/devices/platform/*mali*/utilisation 2>/dev/null"),
     # media stack
-    ("media_codec", "dumpsys media.codec"),
+    ("media_player_list", "dumpsys media.player"),
+    ("media_codec", "dumpsys media.codec 2>/dev/null | head -60"),
+    ("vendor_codecs", "ls -lZ /vendor/etc/media_codecs*.xml 2>/dev/null; echo '-- main'; "
+                      "head -30 /vendor/etc/media_codecs.xml 2>/dev/null; echo '-- c2'; "
+                      "head -20 /vendor/etc/media_codecs_c2.xml 2>/dev/null; "
+                      "ls -lZ /vendor/bin/hw/*omx* /vendor/lib/libOMX* 2>/dev/null"),
     ("media_extractor", "dumpsys media.extractor | head -100"),
     ("media_player", "dumpsys media.player | head -100"),
     ("media_drm", "dumpsys media.drm 2>/dev/null | head -40"),
@@ -158,7 +163,7 @@ COMMANDS = [
                       "tail -200 /cache/recovery/last_log 2>/dev/null; true"),
 ]
 
-HEAVY = {"codec_xml", "logcat", "media_codec", "gfxinfo", "vmstat", "ps"}
+HEAVY = {"codec_xml", "logcat", "media_player_list", "gfxinfo", "vmstat", "ps"}
 
 MAC = re.compile(r"\b([0-9a-fA-F]{2}[:.-]){5}[0-9a-fA-F]{2}\b")
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
@@ -347,6 +352,9 @@ def playback_probe(serial, seconds, out_dir, do_redact, auto):
     (pb / "media_codec_after.txt").write_text(redact(codec) if do_redact else codec, encoding="utf-8")
     _, tail = adb(serial, "shell", "logcat -d -v threadtime -t 400")
     (pb / "logcat_tail.txt").write_text(redact(tail) if do_redact else tail, encoding="utf-8")
+    _, codecs = adb(serial, "shell",
+                    "logcat -d -v brief | grep -i -E 'OMX|c2\\.|CCodec|MediaCodec|Codec2Client' | tail -400")
+    (pb / "codec_log.txt").write_text(redact(codecs) if do_redact else codecs, encoding="utf-8")
 
     gaps = [r["max_gap_ms"] for r in rows if "max_gap_ms" in r]
     print("  семплов: %d, замеров кадров: %d, макс. пауза: %s мс"
