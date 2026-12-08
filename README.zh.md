@@ -7,11 +7,11 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.2.1 · Xiaomi Mi TV 4S 43" Russia（`L43M5-5ARUM` / `nino`）
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.5%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.5.5 下载量" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.5%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
-  <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
-  <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E5%86%85%E6%A0%B8-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/%E5%86%85%E6%A0%B8-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
-  <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
-  <a href="#gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NinoHome-4.2.1-6D28D9?style=for-the-badge&labelColor=24292F" /><img alt="NinoHome 4.2.1" src="https://img.shields.io/badge/NinoHome-4.2.1-6D28D9?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><img alt="GitHub v1.5.5" src="badges/github-v155.svg" height="28"></a>
+  <a href="#comparison"><img alt="Android 11 (API 30)" src="badges/android-11.svg" height="28"></a>
+  <a href="#comparison"><img alt="内核 4.9.243+" src="badges/kernel-zh.svg" height="28"></a>
+  <a href="#downloads"><img alt="Magisk 31.1" src="badges/magisk-31.svg" height="28"></a>
+  <a href="#gallery"><img alt="NinoHome 4.2.1" src="badges/ninohome-421.svg" height="28"></a>
 </p>
 
 <p>
@@ -25,7 +25,9 @@
   <a href="#checksums"><kbd> SHA-256 </kbd></a>
   <a href="#faq"><kbd> FAQ </kbd></a>
   <a href="#support"><kbd> 支持 </kbd></a>
-  ·  
+</p>
+
+<p>
   <a href="README.md">RU</a> / <a href="README.en.md">EN</a> / <b>ZH</b> / <a href="README.fi.md">FI</a>
 </p>
 
@@ -50,8 +52,8 @@
 
 | 版本 | 适用场景 | 大小 | Release |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 1.80 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.5.5%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.5.5 wipedata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.5.5%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.5-wipedata) |
-| **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 1.80 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.5.5%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.5.5 keepdata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.5.5%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.5-keepdata) |
+| **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 1.80 GB | [<img src="badges/btn-wipedata-zh.svg" alt="下载 v1.5.5 wipedata" height="28">](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.5-wipedata) |
+| **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 1.80 GB | [<img src="badges/btn-keepdata-zh.svg" alt="下载 v1.5.5 keepdata" height="28">](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.5-keepdata) |
 
 ---
 
