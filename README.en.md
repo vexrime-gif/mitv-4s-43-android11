@@ -7,11 +7,11 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.2.1 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.5%20Downloads&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.5.5 Downloads" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.5%20Downloads&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
-  <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
-  <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
-  <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
-  <a href="#gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NinoHome-4.2.1-6D28D9?style=for-the-badge&labelColor=24292F" /><img alt="NinoHome 4.2.1" src="https://img.shields.io/badge/NinoHome-4.2.1-6D28D9?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><img alt="Загрузки v1.5.5" src="https://img.shields.io/badge/GitHub-v1.5.5-0066CC?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=1D1D1F" /></a>
+  <a href="#comparison"><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></a>
+  <a href="#comparison"><img alt="4.9.243+" src="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></a>
+  <a href="#downloads"><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></a>
+  <a href="#gallery"><img alt="NinoHome 4.2.1" src="https://img.shields.io/badge/NinoHome-4.2.1-6D28D9?style=for-the-badge&labelColor=1D1D1F" /></a>
 </p>
 
 <p>
@@ -25,7 +25,9 @@
   <a href="#checksums"><kbd> Checksums </kbd></a>
   <a href="#faq"><kbd> FAQ </kbd></a>
   <a href="#support"><kbd> Support </kbd></a>
-    ·  
+</p>
+
+<p>
   <a href="README.md">RU</a> / <b>EN</b> / <a href="README.zh.md">ZH</a> / <a href="README.fi.md">FI</a>
 </p>
 
@@ -50,8 +52,8 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 
 | Build | Recommended For | Size | Release |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.5.5%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.5.5 wipedata" src="https://img.shields.io/badge/Download-v1.5.5%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.5-wipedata) |
-| **`keepdata`** | **Updating an existing Android 11 port.** Preserves apps, accounts, and settings. | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.5.5%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.5.5 keepdata" src="https://img.shields.io/badge/Download-v1.5.5%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.5-keepdata) |
+| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.80 GiB | [<img alt="Download v1.5.5 wipedata" src="https://img.shields.io/badge/Download-v1.5.5%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" />](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.5-wipedata) |
+| **`keepdata`** | **Updating an existing Android 11 port.** Preserves apps, accounts, and settings. | 1.80 GiB | [<img alt="Download v1.5.5 keepdata" src="https://img.shields.io/badge/Download-v1.5.5%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" />](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.5-keepdata) |
 
 ---
 
