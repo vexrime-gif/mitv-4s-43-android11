@@ -1,25 +1,30 @@
 #!/usr/bin/env python3
-"""Deep diagnostic collector for the Android 11 TV port.
+"""One-shot deep diagnostic collector for the Android 11 TV port.
 
-Read-only. Standard library only. Collects the static system state, then (optionally)
-records a live playback window to catch video freezes and hangs.
+Read-only. Standard library only. Everything in one run: static system state,
+Bluetooth remote probing and a live playback recording for video freezes.
 
     adb connect <TV_IP>:5555
-    python tv_deep_report.py <TV_IP>:5555                    # static snapshot
-    python tv_deep_report.py <TV_IP>:5555 --playback 90      # + 90 s video recording
+    python tv_diag.py <TV_IP>:5555
 
+Interactive by default: it asks before every recording step.
 Options:
-    --playback N   record N seconds while a video is playing (asks when to start)
-    --no-redact    keep MAC/IP/SSID/serial values
-    --quick        skip the heaviest commands (media codec xml, full logcat buffer)
+    --playback N       record N seconds of video playback (default 90)
+    --remote-seconds N length of the remote capture (default 45)
+    --no-playback      skip the video recording
+    --no-remote        skip the remote capture
+    --auto             never wait for Enter (5 s pause, for scripted runs)
+    --quick            skip the heaviest static commands
+    --no-redact        keep MAC/IP/SSID/serial values
 
-Output: TV_Deep_<date>/raw/*.txt, playback/*.csv, report.txt and TV_Deep_<date>.zip
+Output: TV_Diag_<date>/ (raw/*.txt, remote/*, playback/*, report.txt) and a ZIP.
 """
 import csv
 import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import zipfile
 from datetime import datetime
@@ -29,14 +34,13 @@ ADB = shutil.which("adb")
 if not ADB:
     sys.exit("adb not found in PATH. Install Android SDK Platform Tools and reopen the terminal.")
 
-# Commands that need root: sysfs sizes, kernel ring buffer, /data internals.
 ROOT_ONLY = {
     "part_sizes", "emmc_stats", "dmesg", "anr", "tombstones", "dropbox",
-    "recovery_logs", "pstore", "mali_debug",
+    "recovery_logs", "pstore", "hid_devices", "keylayout_used",
 }
 
 COMMANDS = [
-    # ---- identity
+    # identity
     ("props", "getprop"),
     ("cmdline", "cat /proc/cmdline"),
     ("uname", "uname -a"),
@@ -47,7 +51,7 @@ COMMANDS = [
                    "getprop ro.boot.hardware_version"),
     ("boot_state", "getprop sys.boot_completed; getprop ro.boot.verifiedbootstate; "
                    "getprop ro.boot.bootreason; getprop persist.sys.boot.reason"),
-    # ---- storage and partitions
+    # storage
     ("partitions", "cat /proc/partitions"),
     ("by_name", "ls -l /dev/block/by-name"),
     ("part_sizes", "for p in /dev/block/by-name/*; do n=${p##*/}; d=$(readlink -f $p); b=${d##*/}; "
@@ -57,31 +61,31 @@ COMMANDS = [
     ("df", "df -h"),
     ("fstab", "cat /fstab.* 2>/dev/null; cat /vendor/etc/fstab.* 2>/dev/null"),
     ("diskstats", "cat /proc/diskstats; dumpsys diskstats 2>/dev/null | head -40"),
-    # ---- eMMC
+    # eMMC
     ("emmc_attrs", "for f in name manfid oemid serial cid csd fwrev hwrev date life_time pre_eol_info; "
                    "do echo -n \"$f: \"; cat /sys/block/mmcblk0/device/$f 2>/dev/null; done"),
     ("emmc_stats", "cat /sys/block/mmcblk0/size; cat /sys/block/mmcblk0/stat; "
                    "cat /sys/block/mmcblk0/queue/read_ahead_kb 2>/dev/null; "
                    "cat /sys/kernel/debug/mmc0/ios 2>/dev/null"),
-    # ---- time and locale
+    # time
     ("time_settings", "settings get global auto_time; settings get global auto_time_zone; "
                       "settings get global time_zone; getprop persist.sys.timezone; date"),
     ("timezone_state", "dumpsys time_zone_detector 2>/dev/null | head -40"),
-    # ---- port specifics
+    # port specifics
     ("nino_pkg", "dumpsys package org.nino.home | grep -E "
                  "'versionName|versionCode|codePath|firstInstallTime|lastUpdateTime'"),
     ("nino_files", "ls -lZ /system/priv-app/NinoHome 2>/dev/null; ls -l /system/etc/init/tzfix.rc "
                    "2>/dev/null; ls -l /system/etc/tzfix.dex 2>/dev/null"),
     ("tzfix_state", "getprop | grep -i tzfix; ps -A | grep -i -E 'tzfix|app_process'; "
                     "logcat -d -b all | grep -i -E 'TzFix|tzfix' | tail -40"),
-    # ---- root and magisk
+    # root
     ("su_check", "id; command -v su; ls -l /sbin/su /system/bin/su 2>/dev/null; "
                  "/sbin/su -c id 2>&1; su -c id 2>&1; true"),
     ("magisk", "ls -l /sbin/magisk /data/adb/magisk 2>/dev/null; "
                "grep -m2 -E 'MAGISK_VER=|MAGISK_VER_CODE=' /data/adb/magisk/util_functions.sh 2>/dev/null; "
                "ls /data/adb/modules 2>/dev/null; /sbin/magisk -v 2>&1"),
     ("selinux", "getenforce; ls -Z /system/priv-app/NinoHome/NinoHome.apk 2>/dev/null"),
-    # ---- processes and load
+    # processes
     ("init_services", "getprop | grep init.svc"),
     ("ps", "ps -A"),
     ("top_threads", "top -b -n 1 -H -m 25"),
@@ -95,7 +99,7 @@ COMMANDS = [
     ("thermal", "for z in /sys/class/thermal/thermal_zone*/temp; do echo -n \"$z \"; cat $z 2>/dev/null; done; "
                 "dumpsys thermalservice 2>/dev/null | head -60"),
     ("power", "dumpsys power | head -80; dumpsys battery | head -30"),
-    # ---- display and graphics
+    # display and graphics
     ("display", "wm size; wm density; getprop ro.sf.lcd_density; dumpsys display | head -120"),
     ("sf_list", "dumpsys SurfaceFlinger --list"),
     ("surfaceflinger", "dumpsys SurfaceFlinger | head -80"),
@@ -105,47 +109,53 @@ COMMANDS = [
     ("mali", "cat /sys/class/misc/mali0/device/utilization 2>/dev/null; "
              "cat /sys/class/misc/mali0/device/gpuinfo 2>/dev/null; "
              "cat /sys/devices/platform/*mali*/utilisation 2>/dev/null"),
-    ("mali_debug", "ls /sys/kernel/debug/mali 2>/dev/null; head -40 /sys/kernel/debug/mali/utilization 2>/dev/null"),
-    # ---- media stack (the usual suspect for freezes)
+    # media stack
     ("media_codec", "dumpsys media.codec"),
     ("media_extractor", "dumpsys media.extractor | head -100"),
     ("media_player", "dumpsys media.player | head -100"),
     ("media_drm", "dumpsys media.drm 2>/dev/null | head -40"),
     ("media_audio", "dumpsys audio | head -140"),
-    ("codec_xml", "for f in /vendor/etc/media_codecs*.xml /system/etc/media_codecs*.xml; do echo \"== $f\"; cat $f; done"),
+    ("codec_xml", "for f in /vendor/etc/media_codecs*.xml /system/etc/media_codecs*.xml; do "
+                  "echo \"== $f\"; cat $f; done"),
     ("codec_props", "getprop | grep -i -E 'codec|decoder|encoder|omx|c2\\.|media'"),
-    # ---- input
+    # input and Bluetooth remotes
     ("input_devices", "cat /proc/bus/input/devices"),
     ("getevent_pl", "getevent -pl"),
     ("dumpsys_input", "dumpsys input"),
-    # ---- network and bluetooth
+    ("keylayouts", "ls -l /system/usr/keylayout | head -80"),
+    ("keylayout_used", "dumpsys input | grep -A6 -i 'KeyLayoutFile' | head -100"),
+    ("hid_devices", "ls -l /sys/bus/hid/devices 2>/dev/null; "
+                    "for d in /sys/bus/hid/devices/*; do echo \"== $d\"; cat $d/uevent 2>/dev/null; "
+                    "echo '-- report descriptor'; od -An -tx1 $d/rdesc 2>/dev/null | head -20; done"),
+    ("bluetooth", "dumpsys bluetooth_manager | head -80; settings get secure bluetooth_address 2>/dev/null"),
+    # network
     ("network", "ip addr; ip route"),
     ("wifi_state", "dumpsys wifi | head -40; settings get global wifi_on"),
     ("connectivity", "dumpsys connectivity | head -40"),
-    ("bluetooth", "dumpsys bluetooth_manager | head -80; ls /sys/bus/hid/devices 2>/dev/null"),
-    # ---- packages
+    # packages
     ("packages_third", "pm list packages -3"),
     ("packages_system", "pm list packages -s"),
     ("packages_disabled", "pm list packages -d"),
     ("packages_files", "cmd package list packages -f | head -200"),
     ("home_app", "cmd package resolve-activity --brief -a android.intent.action.MAIN "
                  "-c android.intent.category.HOME"),
-    # ---- settings and exits
+    # settings and exits
     ("settings_global", "settings list global"),
     ("settings_secure", "settings list secure | head -120"),
     ("settings_system", "settings list system | head -160"),
     ("activity_exits", "dumpsys activity exit-info | head -200"),
     ("alarm", "dumpsys alarm | head -60"),
-    # ---- logs
+    # logs
     ("dmesg", "dmesg"),
     ("logcat", "logcat -b all -d -v threadtime"),
     ("logcat_crash", "logcat -b crash -d -v threadtime"),
     ("dropbox", "dumpsys dropbox --print"),
-    ("anr", "ls -l /data/anr 2>/dev/null; for f in /data/anr/*; do echo \"== $f\"; tail -300 $f; done"),
+    ("anr", "ls -l /data/anr 2>/dev/null; for f in /data/anr/*; do echo \"== $f\"; tail -300 $f; done; true"),
     ("tombstones", "ls -l /data/tombstones 2>/dev/null | tail -20"),
     ("pstore", "ls -l /sys/fs/pstore 2>/dev/null; for f in /sys/fs/pstore/*; do echo \"== $f\"; "
-               "head -120 $f; done"),
-    ("recovery_logs", "ls -l /cache/recovery 2>/dev/null; tail -200 /cache/recovery/last_log 2>/dev/null"),
+               "head -120 $f; done; true"),
+    ("recovery_logs", "ls -l /cache/recovery 2>/dev/null; tail -200 /cache/recovery/log 2>/dev/null; "
+                      "tail -200 /cache/recovery/last_log 2>/dev/null; true"),
 ]
 
 HEAVY = {"codec_xml", "logcat", "media_codec", "gfxinfo", "vmstat", "ps"}
@@ -181,7 +191,6 @@ def adb(serial, *args, timeout=180):
 
 
 def su_missing(out):
-    """True when the shell itself says the su binary is not there (not a denial from su)."""
     head = out[:400]
     return "su: inaccessible" in head or "su: not found" in head or "No such file or directory" in head
 
@@ -198,13 +207,62 @@ def shell(serial, cmd, root=False, timeout=180):
     return adb(serial, "shell", cmd, timeout=timeout)
 
 
-def sf_latency(serial, layer):
-    _, out = adb(serial, "shell", 'dumpsys SurfaceFlinger --latency "%s"' % layer.replace('"', '\\"'))
-    return out
+def pause(auto, message, seconds=5):
+    if auto or not sys.stdin.isatty():
+        print("  ... %s (старт через %d с)" % (message, seconds), flush=True)
+        time.sleep(seconds)
+    else:
+        input("  %s — нажмите Enter... " % message)
+
+
+BUTTONS = [
+    ("ВВЕРХ", "DPAD_UP"), ("ВНИЗ", "DPAD_DOWN"), ("ВЛЕВО", "DPAD_LEFT"),
+    ("ВПРАВО", "DPAD_RIGHT"), ("ОК", "ENTER/OK"), ("НАЗАД", "BACK"),
+    ("ДОМОЙ", "HOME"), ("МЕНЮ", "MENU"), ("ГРОМКОСТЬ +", "VOLUME_UP"),
+    ("ГРОМКОСТЬ −", "VOLUME_DOWN"), ("ВЫКЛ", "POWER"), ("ГОЛОС", "MIC"),
+]
+
+
+def remote_probe(serial, seconds, out_dir, do_redact, auto):
+    print("\n=== пульт ===")
+    print("Возьмите Bluetooth-пульт и приготовьтесь нажимать кнопки.")
+    pause(auto, "Начинаем запись нажатий (%d с)" % seconds)
+
+    proc = subprocess.Popen([ADB, "-s", serial, "shell", "getevent -lt"],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    chunks = []
+
+    def reader():
+        for line in proc.stdout:
+            chunks.append(line.decode("utf-8", "replace"))
+
+    t = threading.Thread(target=reader, daemon=True)
+    t.start()
+
+    per = max(2, seconds // len(BUTTONS))
+    for i, (ru, en) in enumerate(BUTTONS):
+        print("  [%2d/%d] %-12s (%s)" % (i + 1, len(BUTTONS), ru, en), flush=True)
+        time.sleep(per)
+    print("  ... подвигайте пультом в воздухе", flush=True)
+    time.sleep(2)
+    proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+    t.join(timeout=3)
+
+    capture = "".join(chunks)
+    if do_redact:
+        capture = redact(capture)
+    remote = out_dir / "remote"
+    remote.mkdir(exist_ok=True)
+    (remote / "getevent_capture.txt").write_text(capture, encoding="utf-8")
+    print("  событий в записи: %d" % capture.count("0001"))
+    return capture
 
 
 def parse_latency(text):
-    """Return (refresh_ns, [frame timestamps ns]) from a SurfaceFlinger --latency dump."""
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     if not lines:
         return 0, []
@@ -217,7 +275,7 @@ def parse_latency(text):
         parts = line.split()
         if len(parts) == 3:
             try:
-                a, b, c = (int(x) for x in parts)
+                _, b, _ = (int(x) for x in parts)
             except ValueError:
                 continue
             if b > 0:
@@ -225,14 +283,10 @@ def parse_latency(text):
     return refresh, frames
 
 
-def playback_probe(serial, seconds, raw, redact_text):
+def playback_probe(serial, seconds, out_dir, do_redact, auto):
     print("\n=== воспроизведение ===")
-    print("Откройте видео, на котором фризит (4K, HDR, тот же сервис), и не трогайте пульт.")
-    if sys.stdin.isatty():
-        input("Когда видео пошло — нажмите Enter... ")
-    else:
-        print("(не интерактивный запуск: старт через 5 секунд)")
-        time.sleep(5)
+    print("Откройте видео, на котором фризит (4K/HDR, тот же сервис), и не трогайте пульт.")
+    pause(auto, "Когда видео пошло, стартуем запись %d с" % seconds)
 
     _, out = adb(serial, "shell", "dumpsys SurfaceFlinger --list")
     layers = [l.strip() for l in out.splitlines() if l.strip()]
@@ -245,15 +299,15 @@ def playback_probe(serial, seconds, raw, redact_text):
     if not video_layer and pkg_hint:
         video_layer = next((l for l in layers if pkg_hint in l), "")
 
-    rows = []
-    latency_dumps = []
+    rows, latency_dumps = [], []
     start = time.time()
     tick = 0
     while time.time() - start < seconds:
         ts = datetime.now().strftime("%H:%M:%S")
         _, la = adb(serial, "shell", "cat /proc/loadavg")
         _, mem = adb(serial, "shell", "grep -E 'MemAvailable|SwapFree' /proc/meminfo")
-        _, th = adb(serial, "shell", "for z in /sys/class/thermal/thermal_zone*/temp; do echo -n \"$(cat $z) \"; done")
+        _, th = adb(serial, "shell",
+                    "for z in /sys/class/thermal/thermal_zone*/temp; do echo -n \"$(cat $z) \"; done")
         _, foc = adb(serial, "shell", "dumpsys window | grep -m1 mCurrentFocus")
         focus_line = foc.strip().splitlines()[0][:120] if foc.strip() else ""
         avail = re.search(r"MemAvailable:\s+(\d+)", mem)
@@ -266,8 +320,9 @@ def playback_probe(serial, seconds, raw, redact_text):
             "layer": video_layer,
         }
         if tick % 5 == 0 and video_layer:
-            text = sf_latency(serial, video_layer)
-            if redact_text:
+            text = adb(serial, "shell",
+                       'dumpsys SurfaceFlinger --latency "%s"' % video_layer.replace('"', '\\"'))[1]
+            if do_redact:
                 text = redact(text)
             latency_dumps.append("### %s %s\n%s" % (ts, video_layer, text))
             _, frames = parse_latency(text)
@@ -280,7 +335,7 @@ def playback_probe(serial, seconds, raw, redact_text):
         tick += 1
         time.sleep(2)
 
-    pb = raw.parent / "playback"
+    pb = out_dir / "playback"
     pb.mkdir(exist_ok=True)
     with open(pb / "timeline.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=sorted({k for r in rows for k in r}))
@@ -288,14 +343,13 @@ def playback_probe(serial, seconds, raw, redact_text):
         w.writerows(rows)
     (pb / "sf_latency.txt").write_text("\n\n".join(latency_dumps), encoding="utf-8")
 
-    # post-playback snapshots: stuck codecs and the tail of the log
     _, codec = adb(serial, "shell", "dumpsys media.codec | head -200")
-    (pb / "media_codec_after.txt").write_text(redact(codec) if redact_text else codec, encoding="utf-8")
+    (pb / "media_codec_after.txt").write_text(redact(codec) if do_redact else codec, encoding="utf-8")
     _, tail = adb(serial, "shell", "logcat -d -v threadtime -t 400")
-    (pb / "logcat_tail.txt").write_text(redact(tail) if redact_text else tail, encoding="utf-8")
+    (pb / "logcat_tail.txt").write_text(redact(tail) if do_redact else tail, encoding="utf-8")
 
     gaps = [r["max_gap_ms"] for r in rows if "max_gap_ms" in r]
-    print("  samples: %d, замеров кадров: %d, макс. пауза: %s мс"
+    print("  семплов: %d, замеров кадров: %d, макс. пауза: %s мс"
           % (len(rows), len(latency_dumps), max(gaps) if gaps else "n/a"))
     return rows
 
@@ -303,9 +357,14 @@ def playback_probe(serial, seconds, raw, redact_text):
 def main():
     argv = [a for a in sys.argv[1:] if not a.startswith("--")]
     serial = argv[0] if argv else ""
-    playback = int(sys.argv[sys.argv.index("--playback") + 1]) if "--playback" in sys.argv else 0
+    playback = int(sys.argv[sys.argv.index("--playback") + 1]) if "--playback" in sys.argv else 90
+    remote_seconds = int(sys.argv[sys.argv.index("--remote-seconds") + 1]) \
+        if "--remote-seconds" in sys.argv else 45
+    do_playback = "--no-playback" not in sys.argv
+    do_remote = "--no-remote" not in sys.argv
     do_redact = "--no-redact" not in sys.argv
     quick = "--quick" in sys.argv
+    auto = "--auto" in sys.argv
 
     if not serial:
         _, out = run([ADB, "devices"])
@@ -318,10 +377,11 @@ def main():
     print(out.strip())
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_dir = Path("TV_Deep_%s" % stamp)
+    out_dir = Path("TV_Diag_%s" % stamp)
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
 
+    print("\n=== система ===")
     for name, cmd in COMMANDS:
         if quick and name in HEAVY:
             continue
@@ -329,14 +389,16 @@ def main():
         if do_redact:
             text = redact(text)
         (raw / ("%s.txt" % name)).write_text("$ %s\n(rc=%s)\n%s" % (cmd, rc, text), encoding="utf-8")
-        print("  %-18s rc=%-3s %8d bytes" % (name, rc, len(text)), flush=True)
+        print("  %-18s rc=%-3s %8d" % (name, rc, len(text)), flush=True)
 
-    rows = playback_probe(serial, playback, raw, do_redact) if playback else []
+    if do_remote:
+        remote_probe(serial, remote_seconds, out_dir, do_redact, auto)
+    if do_playback and playback > 0:
+        playback_probe(serial, playback, out_dir, do_redact, auto)
 
     report = [
         "Deep diagnostics for the Android 11 TV port",
         "collected: %s" % stamp,
-        "playback window: %s s" % (playback or 0),
         "",
         "== build",
         (raw / "build_info.txt").read_text(encoding="utf-8", errors="replace").strip(),
@@ -349,13 +411,14 @@ def main():
         "",
         "== time",
         (raw / "time_settings.txt").read_text(encoding="utf-8", errors="replace").strip(),
+        "",
+        "== media",
+        (raw / "codec_props.txt").read_text(encoding="utf-8", errors="replace").strip()[:3000],
     ]
-    if rows:
-        gaps = [r["max_gap_ms"] for r in rows if "max_gap_ms" in r]
-        report += ["", "== playback",
-                   "samples: %d" % len(rows),
-                   "max frame gap: %s ms" % (max(gaps) if gaps else "n/a"),
-                   "see playback/timeline.csv and playback/sf_latency.txt"]
+    if (out_dir / "playback" / "timeline.csv").exists():
+        report += ["", "== playback", "see playback/timeline.csv and playback/sf_latency.txt"]
+    if (out_dir / "remote" / "getevent_capture.txt").exists():
+        report += ["", "== remote", "see remote/getevent_capture.txt"]
     (out_dir / "report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
 
     zip_path = out_dir.with_suffix(".zip")
