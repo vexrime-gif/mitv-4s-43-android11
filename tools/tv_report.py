@@ -16,6 +16,7 @@ What it does:
 Options:
     --playback N   seconds of playback recording (default 90, 0 disables)
     --remote       also record the remote buttons (45 s)
+    --after-boot   reboot first, then collect: logcat keeps the boot-time HAL messages
     --quick        skip the heaviest static commands
     --auto         no Enter prompts (5 s pauses)
     --no-redact    keep MAC/IP/SSID values
@@ -82,6 +83,9 @@ COMMANDS = [
                         "ls -lZ /vendor/etc/init/*omx* 2>/dev/null; "
                         "ls -lZ /vendor/etc/media_codecs*.xml 2>/dev/null; "
                         "ls -lZ /vendor/usr/keylayout/ 2>/dev/null | head -20"),
+    ("omx_init", "getprop init.svc.nino_codec_refresh; getprop init.svc.nino_media_refresh; "
+                 "getprop init.svc.vendor.media.omx; cat /vendor/etc/init/init.nino_omx.rc 2>/dev/null; "
+                 "ls -lZ /vendor/etc/init/init.nino_omx.rc 2>/dev/null"),
     ("media_player_list", "dumpsys media.player"),
     ("media_codec", "dumpsys media.codec 2>/dev/null | head -40"),
     ("codec_props", "getprop | grep -i -E 'codec|decoder|omx|c2\\.|vdec|media.codec'"),
@@ -378,6 +382,22 @@ def remote_probe(serial, seconds, out_dir, do_redact, auto):
     return cap
 
 
+def reboot_and_wait(serial, extra):
+    print("  перезагружаю ТВ и жду загрузку...", flush=True)
+    adb(serial, "reboot")
+    time.sleep(15)
+    deadline = time.time() + 300
+    while time.time() < deadline:
+        if ":" in serial:
+            run([ADB, "connect", serial], timeout=30)
+        rc, out = adb(serial, "shell", "getprop sys.boot_completed", timeout=20)
+        if out.strip() == "1":
+            break
+        time.sleep(5)
+    print("  система загрузилась, жду %d с до перезапуска кодеков" % extra, flush=True)
+    time.sleep(extra)
+
+
 def main():
     argv = [a for a in sys.argv[1:] if not a.startswith("--")]
     serial = argv[0] if argv else ""
@@ -396,6 +416,9 @@ def main():
             sys.exit("No device in 'adb devices'. Run: adb connect <TV_IP>:5555")
         serial = devs[0]
     print("device:", serial)
+
+    if "--after-boot" in sys.argv:
+        reboot_and_wait(serial, 40)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     out_dir = Path("TV_Report_%s" % stamp)
@@ -425,8 +448,16 @@ def main():
     omx_lines = [l for l in omx_state.splitlines() if "media.codec hw" in l or "media.omx" in l
                  or l.startswith("running") or l.startswith("stopped") or l.strip().isdigit()]
     lines += ["== OMX HAL", "\n".join(omx_lines).strip(), ""]
+    omx_init = (raw / "omx_init.txt").read_text(encoding="utf-8", errors="replace") \
+        if (raw / "omx_init.txt").exists() else ""
+    lines += ["== OMX init script", omx_init.strip(), ""]
 
-    lines += ["== video decoders (rank: lower = higher priority)"]
+    omx_ms = sum(1 for mime, decs in codecs.items() for d in decs
+                 if not d["enc"] and d["name"].startswith("OMX.MS."))
+    lines += ["== video decoders (rank: lower = higher priority)",
+              "  hardware OMX.MS decoders: %d" % omx_ms]
+    if omx_ms < 5:
+        lines.append("  WARNING: HAL did not register the video decoders, apps fall back to software")
     for mime in ("video/avc", "video/hevc", "video/x-vnd.on2.vp9", "video/av01", "video/x-vnd.on2.vp8"):
         decs = [d for d in codecs.get(mime, []) if not d["enc"]]
         if not decs:
