@@ -20,6 +20,7 @@ Options:
     --remote       also record the remote buttons (45 s)
     --after-boot   reboot first, then collect: logcat keeps the boot-time HAL messages
     --quick        skip the heaviest static commands
+    --full         also pull kernel log, VD driver nodes and HAL/MI3/utopia strings
     --auto         no Enter prompts (5 s pauses)
     --no-redact    keep MAC/IP/SSID values
 
@@ -145,6 +146,7 @@ COMMANDS = [
                "head -80 $f; done; true"),
 ]
 
+FULL_ONLY = {"kmsg", "codec_libs", "hal_live", "modules", "dma_heap", "kernel_cmdline", "vdec_nodes"}
 HEAVY = {"codec_xml", "logcat", "ps", "getevent_pl", "dumpsys_input",
          "kmsg", "dmesg_errors", "codec_libs", "hal_live", "modules"}
 
@@ -505,6 +507,8 @@ def main():
         serial = devs[0]
     print("device:", serial)
 
+    full = "--full" in sys.argv
+
     if "--after-boot" in sys.argv:
         reboot_and_wait(serial, 40)
 
@@ -513,9 +517,20 @@ def main():
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
 
+    if full:
+        libdir = raw / "libs"
+        libdir.mkdir(exist_ok=True)
+        for remote in ("/vendor/lib/libOMX.MStar.so", "/vendor/lib/libmi3.so",
+                       "/vendor/lib/libhashkey_ca.so"):
+            dest = libdir / Path(remote).name
+            rc, out = adb(serial, "pull", remote, str(dest), timeout=120)
+            print("  %-28s rc=%s" % ("pull " + Path(remote).name, rc), flush=True)
+
     print("\n=== система ===")
     for name, cmd in COMMANDS:
         if quick and name in HEAVY:
+            continue
+        if not full and name in FULL_ONLY:
             continue
         rc, text = shell(serial, cmd, root=name in ROOT_ONLY, timeout=240)
         if do_redact:
