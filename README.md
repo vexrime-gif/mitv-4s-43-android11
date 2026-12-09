@@ -7,7 +7,7 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.3.0 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.9%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="Загрузки v1.5.9" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.9%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.6.0%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="Загрузки v1.6.0" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.6.0%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%AF%D0%B4%D1%80%D0%BE-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/%D0%AF%D0%B4%D1%80%D0%BE-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
@@ -50,8 +50,8 @@
 
 | Сборка | Назначение | Размер | Релиз |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 1.80 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5.9%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.5.9 wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5.9%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.9-wipedata) |
-| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 1.80 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5.9%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.5.9 keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.5.9%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.9-keepdata) |
+| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 1.80 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.6.0%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.6.0 wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.6.0%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.6.0-wipedata) |
+| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 1.80 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.6.0%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.6.0 keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.6.0%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.6.0-keepdata) |
 
 ---
 
@@ -62,6 +62,7 @@
 | Область | Что сделано |
 | :--- | :--- |
 | **Система** | Android 11 (`machuca 1065`), Magisk 31.1, NinoHome 4.3.0; удалены реклама и 40+ служб Xiaomi/Google. |
+| **Oasis** | Системный менеджер Oasis 1.0.0: память, кэш, процессы, приложения и автозапуск; швейцарская типографика, тёмная тема по умолчанию, два баннера. |
 | **WebView** | `158.0.8127.92` системным APK вместо 139 и TrichromeLibrary. |
 | **Шрифты** | Noto Color Emoji 3.054 в `/product/fonts`, исправленный `fonts.xml`, Medeo 1.1.0. |
 | **Темы** | 20 тем: светлые, тёмные, чистый OLED, швейцарская сетка, моно, Баухаус, Графит, Лён, Полночь, Угли, Мох, Карбон, Океан и Фиалка; обои из Wikimedia не тонируются темой, заставка запускается после простоя; баннеры приложений остались прямоугольными. |
@@ -287,11 +288,11 @@ flowchart LR
 Сверьте полученный хэш с официальными значениями ниже (актуальные суммы также хранятся в [`SHA256SUMS.txt`](SHA256SUMS.txt)):
 
 ```text
-# v1.5.9-wipedata (MiTVUpgrade_6886.bin)
-67b708adc58e824062b459c3ab0a9731a270b1a8e5d4b4cd7fddbea3ec997a7a
+# v1.6.0-wipedata (MiTVUpgrade_6886.bin)
+f4ebb00c7deb37426d84c2eb278b81a60e059abb28528527a5632178709acbb4
 
-# v1.5.9-keepdata (MiTVUpgrade_6886.bin)
-1124a69357e6a562caf063c3b6b51286a16dc5b7d079674e9d3e7d642b903013
+# v1.6.0-keepdata (MiTVUpgrade_6886.bin)
+03e5b95b36329f24af5cf770a681e334dadb48014b3611da5e8b396d3f8a278f
 ```
 
 **Linux / macOS**
@@ -363,6 +364,8 @@ Get-FileHash MiTVUpgrade_6886.bin -Algorithm SHA256
   <dt>Базовая прошивка</dt>
   <dd>Xiaomi <code>machuca 1065</code> (Android TV 11 · Linux <code>4.9.243+</code>)</dd>
   <dt>Root</dt>
+  <dt>Менеджер системы</dt>
+  <dd>Oasis 1.0.0 (priv-app, швейцарская типографика)</dd>
   <dd><a href="https://github.com/topjohnwu/Magisk">Magisk</a> 31.1</dd>
   <dt>Шрифты и эмодзи</dt>
   <dd>Medeo v1.1.0 · Google Noto 3D Emoji</dd>

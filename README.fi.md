@@ -7,7 +7,7 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.3.0 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.9%20Lataukset&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.5.9 Lataukset" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.5.9%20Lataukset&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.6.0%20Lataukset&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.6.0 Lataukset" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.6.0%20Lataukset&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
@@ -50,8 +50,8 @@ Molemmat julkaisut sisältävät `MiTVUpgrade_6886.bin` -tiedoston. Tarkista SHA
 
 | Asennus | Suositeltu tilanne | Koko | Julkaisu |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Pakollinen siirryttäessä Android 9:stä.** Tyhjentää `/data`-osion puhdasta asennusta varten.[^2] | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.5.9%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.5.9 wipedata" src="https://img.shields.io/badge/Lataa-v1.5.9%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.9-wipedata) |
-| **`keepdata`** | **Jo asennetun Android 11 -portin päivitys.** Säilyttää sovellukset, tilit ja asetukset. | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.5.9%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.5.9 keepdata" src="https://img.shields.io/badge/Lataa-v1.5.9%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.5.9-keepdata) |
+| **`wipedata`** | **Pakollinen siirryttäessä Android 9:stä.** Tyhjentää `/data`-osion puhdasta asennusta varten.[^2] | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.6.0%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.6.0 wipedata" src="https://img.shields.io/badge/Lataa-v1.6.0%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.6.0-wipedata) |
+| **`keepdata`** | **Jo asennetun Android 11 -portin päivitys.** Säilyttää sovellukset, tilit ja asetukset. | 1.80 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.6.0%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.6.0 keepdata" src="https://img.shields.io/badge/Lataa-v1.6.0%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.6.0-keepdata) |
 
 ---
 
@@ -62,6 +62,7 @@ Molemmat julkaisut sisältävät `MiTVUpgrade_6886.bin` -tiedoston. Tarkista SHA
 | Alue | Sisältö |
 | :--- | :--- |
 | **Järjestelmä** | Android 11 (`machuca 1065`), Magisk 31.1, NinoHome 4.3.0; mainokset ja yli 40 Xiaomi/Google-palvelua poistettu. |
+| **Oasis** | Järjestelmänhallinta Oasis 1.0.0: muisti, välimuisti, prosessit, sovellukset ja autokäynnistys; sveitsiläinen typografia, tumma teema oletuksena. |
 | **WebView** | `158.0.8127.92` järjestelmä-APK:na 139:n ja TrichromeLibraryn sijaan. |
 | **Fontit** | Noto Color Emoji 3.054 hakemistossa `/product/fonts`, korjattu `fonts.xml`, Medeo 1.1.0. |
 | **Teemat** | 12 teemaa: vaaleat, tummat, puhdas OLED, sveitsiläinen ruudukko, Mono ja Bauhaus; taustakuvan tekijämerkintä on poistettu näytöltä; sovellusten bannerit pysyvät suorakaiteen muotoisina. |
@@ -287,11 +288,11 @@ flowchart LR
 Vertaa laskettua tiivistettä alla oleviin virallisiin arvoihin (myös tiedostossa [`SHA256SUMS.txt`](SHA256SUMS.txt)):
 
 ```text
-# v1.5.9-wipedata (MiTVUpgrade_6886.bin)
-67b708adc58e824062b459c3ab0a9731a270b1a8e5d4b4cd7fddbea3ec997a7a
+# v1.6.0-wipedata (MiTVUpgrade_6886.bin)
+f4ebb00c7deb37426d84c2eb278b81a60e059abb28528527a5632178709acbb4
 
-# v1.5.9-keepdata (MiTVUpgrade_6886.bin)
-1124a69357e6a562caf063c3b6b51286a16dc5b7d079674e9d3e7d642b903013
+# v1.6.0-keepdata (MiTVUpgrade_6886.bin)
+03e5b95b36329f24af5cf770a681e334dadb48014b3611da5e8b396d3f8a278f
 ```
 
 **Linux / macOS**
