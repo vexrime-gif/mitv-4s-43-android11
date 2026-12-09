@@ -9,7 +9,9 @@ One run, one archive. Read-only, standard library only.
 What it does:
   1. Static snapshot: build, partitions, eMMC, memory, thermal, media stack, packages, logs.
   2. Codec audit: full decoder list with hardware flags and ranks, OMX HAL state,
-     vendor codec XMLs, keylayouts and Bluetooth input devices.
+     vendor codec XMLs, keylayouts and Bluetooth input devices, plus the HAL -> VD
+     chain reconstructed from logcat and kernel log (published components, codec mask,
+     refused indexes, hashkey/TEE state).
   3. Playback probe: records 90 s while the failing video plays and answers why the
      decoder is hardware or software (HAL process, /dev/mma denials, frame gaps).
 
@@ -17,6 +19,7 @@ Options:
     --playback N   seconds of playback recording (default 90, 0 disables)
     --remote       also record the remote buttons (45 s)
     --after-boot   reboot first, then collect: logcat keeps the boot-time HAL messages
+    --full         also pull kernel messages, VD driver nodes and HAL/MI3/utopia strings
     --quick        skip the heaviest static commands
     --auto         no Enter prompts (5 s pauses)
     --no-redact    keep MAC/IP/SSID values
@@ -40,6 +43,8 @@ if not ADB:
 ROOT_ONLY = {
     "part_sizes", "emmc_stats", "dmesg", "dropbox", "anr", "tombstones", "pstore",
     "recovery_logs", "hid_devices", "omx_state", "codec_hal_check",
+    "kernel_cmdline", "kmsg", "vdec_nodes", "dma_heap", "modules", "dmesg_errors",
+    "codec_libs", "hal_live",
 }
 
 COMMANDS = [
@@ -91,6 +96,13 @@ COMMANDS = [
     ("codec_props", "getprop | grep -i -E 'codec|decoder|omx|c2\\.|vdec|media.codec'"),
     ("codec_xml", "for f in /vendor/etc/media_codecs*.xml /system/etc/media_codecs*.xml; do "
                   "echo \"== $f\"; cat $f; done"),
+    ("codec_libs", "for f in /vendor/lib/libOMX.MStar.so /vendor/lib/libmi3.so /vendor/lib/libutopia.so "
+                   "/vendor/lib/libhashkey_ca.so /vendor/lib64/libOMX.MStar.so /vendor/bin/hw/*media.omx*; do "
+                   "[ -f \"$f\" ] || continue; echo \"== $f\"; ls -lZ \"$f\"; sha256sum \"$f\" 2>/dev/null; "
+                   "strings -a \"$f\" | grep -E '^OMX\\.MS\\.|^video_decoder\\.|hashkey|Hashkey|Not Support vdec' "
+                   "| sort -u | head -120; done"),
+    ("hal_live", "dmesg 2>/dev/null | tail -600 | grep -i -E 'vdec|codec|MI_|mstar' ; "
+                 "logcat -d -b all | grep -E 'MS_OMX_CORE|OMX_WRAPPER_MI3|MSTAR_VDEC|Component List' | tail -120"),
     # display
     ("display", "wm size; wm density; dumpsys display | head -100"),
     ("surfaceflinger", "dumpsys SurfaceFlinger | head -60"),
@@ -111,6 +123,18 @@ COMMANDS = [
     ("home_app", "cmd package resolve-activity --brief -a android.intent.action.MAIN "
                  "-c android.intent.category.HOME"),
     ("settings_global", "settings list global"),
+    # kernel and drivers: what the VD reports to the HAL
+    ("kernel_cmdline", "cat /proc/cmdline; tr '\\0' '\\n' < /proc/device-tree/chosen/bootargs 2>/dev/null; "
+                       "for f in /proc/device-tree/*/mi_platform_id /proc/device-tree/*/hardware_version; do "
+                       "echo -n \"$f \"; tr '\\0' ' ' < $f; echo; done; true"),
+    ("kmsg", "cat /proc/kmsg 2>/dev/null | head -c 200000; dmesg 2>/dev/null; true"),
+    ("dmesg_errors", "dmesg 2>/dev/null | grep -i -E 'vdec|codec|hashkey|tee|optee|vdecomx|mma|MI_|mstar|error|fail' "
+                     "| head -400; true"),
+    ("vdec_nodes", "ls -lZ /dev/vdecomx /dev/mma /dev/mik 2>&1; ls /sys/module | grep -i -E 'vd|mi|mdrv|mik' | head -40; "
+                   "for f in /sys/module/mik/parameters/*; do echo -n \"$f=\"; cat $f 2>/dev/null; done; true"),
+    ("dma_heap", "ls -l /dev/dma_heap 2>/dev/null; for f in /proc/mi_modules/mi_vdec/*/info /proc/mi_modules/*/info; do "
+                 "echo \"== $f\"; head -60 $f 2>/dev/null; done; true"),
+    ("modules", "cat /proc/modules 2>/dev/null; lsmod 2>/dev/null; true"),
     # logs
     ("dmesg", "dmesg"),
     ("logcat", "logcat -b all -d -v threadtime"),
@@ -132,7 +156,10 @@ SERIAL_PROPS = re.compile(r"(ro\.serialno|ro\.boot\.serialno|net\.hostname|ro\.b
 SSID = re.compile(r'(SSID[=: ]+"?)([^",\n]+)')
 
 CODEC_HINTS = re.compile(r"(allocate\(|makeComponentInstance|OMXClient|ACodec|CCodec|Codec2Client|"
-                         r"MediaCodec|OMX\.MS|OMXMaster|starboard_media|ExoPlayer|/dev/mma|mstar_mma)", re.I)
+                         r"OMX\.MS|OMXMaster|starboard_media|ExoPlayer|/dev/mma|mstar_mma|"
+                         r"MS_OMX_CORE|OMX_WRAPPER|MSTAR_VDEC|MS_OMX_Plugin|Component List|"
+                         r"hashkey|Hashkey|HashKey|MI_VIDEO|mi_video|vdec|VDEC|VdecOpen|"
+                         r"GetFullDecodeCaps|CheckIpHashKey|ioctl_wrapper|MtkTvFApi)", re.I)
 
 
 def redact(text):
@@ -398,6 +425,66 @@ def reboot_and_wait(serial, extra):
     time.sleep(extra)
 
 
+VDEC_CODE = re.compile(r"(MS_OMX_CORE|OMX_WRAPPER_MI3|MSTAR_VDEC|Component List|hashkey|MI_VIDEO|"
+                       r"vdec|VdecOpen|GetFullDecodeCaps|CheckIpHashKey)", re.I)
+
+
+def codec_chain(raw):
+    """Reconstruct the HAL -> VD chain from logcat and dmesg: which components were published,
+    what mask the kernel returned and why the rest were rejected."""
+    logcat = read_text(raw / "logcat.txt")
+    kernel = read_text(raw / "kmsg.txt") + read_text(raw / "dmesg_errors.txt")
+    lines = logcat.splitlines() + kernel.splitlines()
+    out = {"list": [], "refused": [], "mask": None, "hashkey": [], "errors": []}
+    for l in lines:
+        if l.lstrip().startswith("$ ") or "(rc=" in l:
+            continue
+        if "MS OMX Component List Begin" in l:
+            out["list"] = []
+            out["_in_list"] = True
+            continue
+        if "MS OMX Component List End" in l:
+            out["_in_list"] = False
+            continue
+        if out.get("_in_list"):
+            m = re.search(r"\[(\d+)\](\w+):([A-Za-z0-9._]+):", l)
+            if m:
+                out["list"].append((m.group(2), m.group(3)))
+            continue
+        m = re.search(r"Codec\[(\d+)\] not support, 0x([0-9a-fA-F]+)", l)
+        if m:
+            out["refused"].append((int(m.group(1)), int(m.group(2), 16)))
+        m = re.search(r"(?:mask|Mask)\D{0,12}(0x[0-9a-fA-F]+)", l)
+        if m and out["mask"] is None:
+            out["mask"] = m.group(1)
+        if re.search(r"hash.?key", l, re.I) and ("fail" in l.lower() or "error" in l.lower()
+                                                 or "not init" in l.lower() or "v1.0" in l or "v2.0" in l):
+            out["hashkey"].append(l.strip())
+        if "Codec[" in l and "not support" in l:
+            continue
+        if "CCodecConfig" in l or "BAD_INDEX" in l:
+            continue
+        if re.search(r"(vdec|codec|hashkey).{0,60}(error|fail|unsupport|not support|not init)", l, re.I) \
+                and "libminijail" not in l and "chatty" not in l:
+            out["errors"].append(l.strip())
+    out.pop("_in_list", None)
+    if out["refused"]:
+        counts = {}
+        for _, v in out["refused"]:
+            counts[v] = counts.get(v, 0) + 1
+        mask = max(counts, key=counts.get)
+        out["mask"] = "0x%x" % mask
+        out["mask_bits"] = [i for i in range(32) if mask >> i & 1]
+    return out
+
+
+def read_text(path):
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
 def main():
     argv = [a for a in sys.argv[1:] if not a.startswith("--")]
     serial = argv[0] if argv else ""
@@ -411,7 +498,8 @@ def main():
 
     if not serial:
         _, out = run([ADB, "devices"])
-        devs = [l.split()[0] for l in out.splitlines()[1:] if l.strip().endswith("\tdevice")]
+        devs = [l.split()[0] for l in out.splitlines()[1:] if l.strip().endswith("\tdevice")
+            and not l.split()[0].startswith("0.0.0.0:")]
         if not devs:
             sys.exit("No device in 'adb devices'. Run: adb connect <TV_IP>:5555")
         serial = devs[0]
@@ -452,12 +540,16 @@ def main():
         if (raw / "omx_init.txt").exists() else ""
     lines += ["== OMX init script", omx_init.strip(), ""]
 
+    chain = codec_chain(raw)
     omx_ms = sum(1 for mime, decs in codecs.items() for d in decs
                  if not d["enc"] and d["name"].startswith("OMX.MS."))
     lines += ["== video decoders (rank: lower = higher priority)",
               "  hardware OMX.MS decoders: %d" % omx_ms]
     if omx_ms < 5:
         lines.append("  WARNING: HAL did not register the video decoders, apps fall back to software")
+        if chain["list"]:
+            lines.append("  cause: HAL enumerated only %d components, the video ones were rejected by VD"
+                         % len(chain["list"]))
     for mime in ("video/avc", "video/hevc", "video/x-vnd.on2.vp9", "video/av01", "video/x-vnd.on2.vp8"):
         decs = [d for d in codecs.get(mime, []) if not d["enc"]]
         if not decs:
@@ -467,6 +559,29 @@ def main():
             lines.append("    %-28s hw=%s rank=%s" % (d["name"], d.get("hw"), d.get("rank")))
     lines.append("")
 
+
+    lines += ["== codec chain (HAL -> VD)"]
+    if chain["list"]:
+        lines.append("  HAL published %d components:" % len(chain["list"]))
+        for kind, name in chain["list"]:
+            lines.append("    %-6s %s" % (kind, name))
+    else:
+        lines.append("  HAL component list not found in logcat/kmsg")
+    if chain["mask"]:
+        bits = chain.get("mask_bits") or []
+        lines.append("  VD codec mask: %s (bits %s)" % (chain["mask"], ", ".join(map(str, bits)) or "-"))
+    if chain["refused"]:
+        idx = sorted({i for i, _ in chain["refused"]})
+        lines.append("  refused codec indexes: %s" % ", ".join(map(str, idx)))
+    for l in dict.fromkeys(chain["hashkey"])[:5]:
+        lines.append("  hashkey: " + l[-160:])
+    for l in dict.fromkeys(chain["errors"][:8]):
+        lines.append("  kernel: " + l[-160:])
+    lines.append("")
+
+    vdec = [l for l in read_text(raw / "vdec_nodes.txt").splitlines() if l.strip()][:12]
+    if vdec:
+        lines += ["== VD nodes / drivers"] + ["  " + l for l in vdec] + [""]
     if result:
         lines += ["== playback"]
         if result["hal"]:
