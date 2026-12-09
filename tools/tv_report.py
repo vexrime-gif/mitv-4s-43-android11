@@ -19,7 +19,6 @@ Options:
     --playback N   seconds of playback recording (default 90, 0 disables)
     --remote       also record the remote buttons (45 s)
     --after-boot   reboot first, then collect: logcat keeps the boot-time HAL messages
-    --full         also pull kernel messages, VD driver nodes and HAL/MI3/utopia strings
     --quick        skip the heaviest static commands
     --auto         no Enter prompts (5 s pauses)
     --no-redact    keep MAC/IP/SSID values
@@ -146,7 +145,8 @@ COMMANDS = [
                "head -80 $f; done; true"),
 ]
 
-HEAVY = {"codec_xml", "logcat", "ps", "getevent_pl", "dumpsys_input"}
+HEAVY = {"codec_xml", "logcat", "ps", "getevent_pl", "dumpsys_input",
+         "kmsg", "dmesg_errors", "codec_libs", "hal_live", "modules"}
 
 MAC = re.compile(r"\b([0-9a-fA-F]{2}[:.-]){5}[0-9a-fA-F]{2}\b")
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
