@@ -4,14 +4,14 @@
 
 # 小米电视 4S 43" · Android 11
 
-**`machuca 1065`** · Magisk 31.1 · NinoHome 4.3.0 · Xiaomi Mi TV 4S 43" Russia（`L43M5-5ARUM` / `nino`）
+**`machuca 1065`** · Magisk 31.1 · NinoHome 4.3.2 · Xiaomi Mi TV 4S 43" Russia（`L43M5-5ARUM` / `nino`）
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.6.0%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.6.0 下载量" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.6.0%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.6.1%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.6.1 下载量" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.6.1%20%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E5%86%85%E6%A0%B8-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/%E5%86%85%E6%A0%B8-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
-  <a href="#gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NinoHome-4.3.0-6D28D9?style=for-the-badge&labelColor=24292F" /><img alt="NinoHome 4.3.0" src="https://img.shields.io/badge/NinoHome-4.3.0-6D28D9?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
+  <a href="#gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/NinoHome-4.3.2-6D28D9?style=for-the-badge&labelColor=24292F" /><img alt="NinoHome 4.3.2" src="https://img.shields.io/badge/NinoHome-4.3.2-6D28D9?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
 </p>
 
 <p>
@@ -50,8 +50,8 @@
 
 | 版本 | 适用场景 | 大小 | Release |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 1.80 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.6.0%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.6.0 wipedata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.6.0%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.6.0-wipedata) |
-| **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 1.80 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.6.0%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.6.0 keepdata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.6.0%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.6.0-keepdata) |
+| **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 1.93 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.6.1%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.6.1 wipedata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.6.1%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.6.1-wipedata) |
+| **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 1.93 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.6.1%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.6.1 keepdata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.6.1%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.6.1-keepdata) |
 
 ---
 
@@ -61,7 +61,7 @@
 
 | 方面 | 内容 |
 | :--- | :--- |
-| **系统** | Android 11（`machuca 1065`）、Magisk 31.1、NinoHome 4.3.0；移除广告和 40+ 项小米/Google 服务。 |
+| **系统** | Android 11（`machuca 1065`）、Magisk 31.1、NinoHome 4.3.2；移除广告和 40+ 项小米/Google 服务。 |
 | **Oasis** | 系统管理器 Oasis 1.0.0：内存、缓存、进程、应用与自启动；瑞士排版，默认深色主题，两个横幅。 |
 | **WebView** | 以系统 APK 形式使用 `158.0.8127.92`，替代 139 和 TrichromeLibrary。 |
 | **字体** | `/product/fonts` 中的 Noto Color Emoji 3.054，修复的 `fonts.xml`，Medeo 1.1.0。 |
@@ -102,7 +102,7 @@ flowchart LR
 
     FLASH("<b>U 盘刷机 · FAT32 MBR</b><br/>MiTVUpgrade_6886.bin<br/>按住 MI 键 + 通电"):::hub
 
-    SYS("<b>Android 11 · machuca 1065</b><br/>Magisk 31.1 · NinoHome 4.3.0"):::green
+    SYS("<b>Android 11 · machuca 1065</b><br/>Magisk 31.1 · NinoHome 4.3.2"):::green
     SAFE(["<b>MBOOT 未改动</b><br/>可随时回退原厂 A9"]):::teal
 
     A9 --> WIPE
@@ -136,7 +136,7 @@ flowchart LR
 | **系统与内核** | Android 9（API 28），Linux `4.9.118` | **Android 11（API 30），Linux `4.9.243+`** |
 | **Root** | 无 | **Magisk 31.1** 位于 SAR ramdisk（未修改内核二进制） |
 | **硬件加密** | 仅由 CPU 软件实现 | **4 个 ARMv8 CE 模块**（`aes-ce-cipher`、`ghash-ce`、`sha1-ce`、`crc32-arm64`）加速 VPN 与 HTTPS |
-| **启动器** | 臃肿的 PatchWall + 带广告的 Google TV | **NinoHome 4.3.0**（`priv-app`）：自动跟随系统语言（11 种语言）、12 种主题、推荐去重、影院筛选、遥控器排序应用、Open-Meteo 天气、1080p 屏保 |
+| **启动器** | 臃肿的 PatchWall + 带广告的 Google TV | **NinoHome 4.3.2**（`priv-app`）：自动跟随系统语言（11 种语言）、12 种主题、推荐去重、影院筛选、遥控器排序应用、Open-Meteo 天气、1080p 屏保 |
 | **预装与内存** | 40+ 个广告与后台服务（`TVManager`、`MiTVGallery`、`PatchWall` 等） | **移除 40+ 个应用包与守护进程**（约 415 MB 可用内存，系统分区节省 >250 MB）+ 系统级 `hosts` 广告拦截 |
 | **4K 视频与调优** | 4K 下掉帧、内存不足 | **Mali-470 锁定 600 MHz**，ZRAM 900 MB LZ4（`swappiness=60`、`page-cluster=0`），SurfaceFlinger 调优，`hashKey_Merlin_RU.bin` 密钥（4K60 VP9/HEVC/AVC），Wi-Fi 拥塞控制 `cubic` + `pfifo_fast` |
 | **屏幕与 HDMI 2.0** | HDMI 增强模式被隐藏 | **解锁 HDMI 2.0 增强模式**（4K 60Hz HDR / 10-bit）+ 基于 A11 MIU 表的 BOE 43" 色彩矩阵 |
@@ -152,7 +152,7 @@ flowchart LR
 **新增与变更：**
 - **Root：** Magisk 31.1 位于 SAR ramdisk，未修改内核二进制。
 - **加密：** 4 个 ARMv8 CE 模块（`aes-ce-cipher`、`ghash-ce`、`sha1-ce`、`crc32-arm64`），加速 VPN 与 HTTPS。
-- **启动器：** NinoHome 4.3.0（`priv-app`）——11 种语言、12 种主题、推荐去重、影院筛选、遥控器排序、Open-Meteo 天气、1080p 屏保。
+- **启动器：** NinoHome 4.3.2（`priv-app`）——11 种语言、12 种主题、推荐去重、影院筛选、遥控器排序、Open-Meteo 天气、1080p 屏保。
 - **内存与 GPU：** Mali-470 锁定 600 MHz；ZRAM 900 MB LZ4（`swappiness=60`、`page-cluster=0`）；SurfaceFlinger 调优。
 - **网络：** Wi-Fi 栈 `cubic` + `pfifo_fast`。
 - **屏幕：** HDMI 2.0 增强模式（4K 60Hz HDR / 10-bit）；基于 A11 MIU 表的 BOE 43" 色彩矩阵。
@@ -169,7 +169,7 @@ flowchart LR
 ```
 
 <dl>
-  <dt>NinoHome 4.3.0 本地化（11 种语言）</dt>
+  <dt>NinoHome 4.3.2 本地化（11 种语言）</dt>
   <dd>界面会自动适配 Android TV 所选语言：俄语、英语、乌克兰语、法语、德语、西班牙语、意大利语、波兰语、土耳其语、白俄罗斯语和哈萨克语。</dd>
   <dt>4K 硬件解码器</dt>
   <dd>在 <code>/tvconfig/config/HASHKEY_SIGN/</code> 中内置原厂 <code>hashKey_Merlin_RU.bin</code> 密钥，用于稳定运行 AVC、HEVC、VP9（4K60）、AAC 和 AC3 硬件解码器。</dd>
@@ -288,11 +288,11 @@ flowchart LR
 将计算出的哈希与下方官方值比对（最新校验值也保存在 [`SHA256SUMS.txt`](SHA256SUMS.txt) 中）：
 
 ```text
-# v1.6.0-wipedata (MiTVUpgrade_6886.bin)
-f4ebb00c7deb37426d84c2eb278b81a60e059abb28528527a5632178709acbb4
+# v1.6.1-wipedata (MiTVUpgrade_6886.bin)
+cd37e0d8f5213eb6d4369327b2d520185cc3584d3af0a9fa97a9125ebfe949c0
 
-# v1.6.0-keepdata (MiTVUpgrade_6886.bin)
-03e5b95b36329f24af5cf770a681e334dadb48014b3611da5e8b396d3f8a278f
+# v1.6.1-keepdata (MiTVUpgrade_6886.bin)
+006281972f205d7be2069865dea647291e65374344f159903bbdf5d6ae09501b
 ```
 
 **Linux / macOS**
