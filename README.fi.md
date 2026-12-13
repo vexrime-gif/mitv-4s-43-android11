@@ -7,7 +7,7 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.5.1 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.1%20Lataukset&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.7.1 Lataukset" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.1%20Lataukset&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.2%20Lataukset&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.7.2 Lataukset" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.2%20Lataukset&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
@@ -50,8 +50,8 @@ Molemmat julkaisut sisältävät `MiTVUpgrade_6886.bin` -tiedoston. Tarkista SHA
 
 | Asennus | Suositeltu tilanne | Koko | Julkaisu |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Pakollinen siirryttäessä Android 9:stä.** Tyhjentää `/data`-osion puhdasta asennusta varten.[^2] | 1.85 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.7.1%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.7.1 wipedata" src="https://img.shields.io/badge/Lataa-v1.7.1%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.1-wipedata) |
-| **`keepdata`** | **Jo asennetun Android 11 -portin päivitys.** Säilyttää sovellukset, tilit ja asetukset. | 1.85 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.7.1%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.7.1 keepdata" src="https://img.shields.io/badge/Lataa-v1.7.1%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.1-keepdata) |
+| **`wipedata`** | **Pakollinen siirryttäessä Android 9:stä.** Tyhjentää `/data`-osion puhdasta asennusta varten.[^2] | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.7.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.7.2 wipedata" src="https://img.shields.io/badge/Lataa-v1.7.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.2-wipedata) |
+| **`keepdata`** | **Jo asennetun Android 11 -portin päivitys.** Säilyttää sovellukset, tilit ja asetukset. | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.7.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.7.2 keepdata" src="https://img.shields.io/badge/Lataa-v1.7.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.2-keepdata) |
 
 ---
 
@@ -63,7 +63,7 @@ Molemmat julkaisut sisältävät `MiTVUpgrade_6886.bin` -tiedoston. Tarkista SHA
 | :--- | :--- |
 | **Järjestelmä** | Android 11 (`machuca 1065`), Magisk 31.1, NinoHome 4.5.1; mainokset ja yli 40 Xiaomi/Google-palvelua poistettu. |
 | **Oasis** | Järjestelmänhallinta Oasis 1.1.0: muisti, välimuisti, prosessit, sovellukset ja autokäynnistys; sveitsiläinen typografia, tumma teema oletuksena. |
-| **WebView** | `158.0.8127.92` järjestelmä-APK:na 139:n ja TrichromeLibraryn sijaan. |
+| **WebView** | `141.0.7390.122` + `TrichromeLibrary` 141: ES2-varakatkaisu, GPU-renderöinti Mali-470:llä; 158/160 vaativat GLES3:n. |
 | **Fontit** | Noto Color Emoji 3.054 hakemistossa `/product/fonts`, korjattu `fonts.xml`, Medeo 1.1.0. |
 | **Teemat** | 12 teemaa: vaaleat, tummat, puhdas OLED, sveitsiläinen ruudukko, Mono ja Bauhaus; taustakuvan tekijämerkintä on poistettu näytöltä; sovellusten bannerit pysyvät suorakaiteen muotoisina. |
 | **Aika** | tzdata `2025c` (597 aikavyöhykettä), oletusvyöhyke `Europe/Moscow`; valittu vyöhyke säilyy ja kotinäytön kello päivittyy heti vyöhykkeen vaihdossa. |
@@ -140,7 +140,7 @@ flowchart LR
 | **Turhat palvelut ja RAM** | Yli 40 telemetria-, mainos- ja taustapalvelua (`TVManager`, `MiTVGallery`, `PatchWall` ym.) | **Yli 40 pakettia ja taustaprosessia poistettu** (~415 MB RAM vapautettu, >250 MB tallennustilaa) sekä järjestelmän `hosts`-mainos- ja telemetriasuodatus |
 | **4K-toisto ja viritys** | 4K-kuvan nykimistä ja muistin jumittumista | **Mali-470 lukittu 600 MHz:iin**, ZRAM 900 MB LZ4 (`swappiness=60`, `page-cluster=0`), SurfaceFlinger-viritys, `hashKey_Merlin_RU.bin`-laitteistodekooderit (4K60 VP9/HEVC/AVC), `cubic` + `pfifo_fast` -Wi-Fi-pino |
 | **Näyttö ja HDMI 2.0** | HDMI Enhanced Mode piilotettu | **HDMI 2.0 Enhanced Mode avattu** (4K 60Hz HDR / 10-bit) + BOE 43" -värimatriisit A11 MIU -tauluilla |
-| **Google-sovellukset ja WebView** | Vuoden 2020 järjestelmäversiot | **WebView 139** (`speed` AOT), Google-allekirjoitettu Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS ja HyperOS TV -komponentit |
+| **Google-sovellukset ja WebView** | Vuoden 2020 järjestelmäversiot | **WebView 141** + **TrichromeLibrary 141**, Google-allekirjoitettu Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS ja HyperOS TV -komponentit |
 | **Juurivarmenteet** | Vanhentuneet vuoden 2020 varmenteet | **189 ajantasaista juurivarmennetta** (Mozilla CA Bundle + AOSP 17 + kelvolliset A11-juuret) hakemistoissa `/system` ja `/tvconfig` |
 | **Fontit ja ohjaimet** | Vanha Roboto, perus-A9-näppäinasettelut | **Medeo v1.1.0** (`MedeoSans` + `MedeoMono`), **Noto 3D Emoji** ja **177 näppäinasettelua + 21 IDC-määritystä** (AOSP 17 + HyperOS TV) |
 
@@ -156,7 +156,7 @@ flowchart LR
 - **Muisti ja GPU:** Mali-470 lukittu 600 MHz:iin; 900 MB LZ4 ZRAM (`swappiness=60`, `page-cluster=0`); SurfaceFlinger-viritys.
 - **Verkko:** `cubic` + `pfifo_fast` -Wi-Fi-pino.
 - **Näyttö:** HDMI 2.0 Enhanced Mode (4K 60Hz HDR / 10-bit); BOE 43" -värimatriisit A11 MIU -tauluilla.
-- **Google:** WebView 139 (`speed` AOT), Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, HyperOS TV -komponentit.
+- **Google:** WebView 141 + TrichromeLibrary 141, Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, HyperOS TV -komponentit.
 - **Varmenteet:** 189 juurivarmennetta (Mozilla CA Bundle + AOSP 17 + A11) hakemistoissa `/system` ja `/tvconfig`.
 - **Fontit ja syöte:** Medeo v1.1.0, Noto 3D Emoji, 177 näppäinasettelua ja 21 IDC-määritystä.
 - **4K-dekooderit:** `hashKey_Merlin_RU.bin` hakemistossa `/tvconfig/config/HASHKEY_SIGN/`.
@@ -288,11 +288,11 @@ flowchart LR
 Vertaa laskettua tiivistettä alla oleviin virallisiin arvoihin (myös tiedostossa [`SHA256SUMS.txt`](SHA256SUMS.txt)):
 
 ```text
-# v1.7.1-wipedata (MiTVUpgrade_6886.bin)
-ffcc1168d85c85b7d664cec7d15ea74bed866fd82bd06d39670639a590a99f94
+# v1.7.2-wipedata (MiTVUpgrade_6886.bin)
+92b1f0d71d428f28389af6afaffea0d1ab232592f788d44e634541f21eac5d04
 
-# v1.7.1-keepdata (MiTVUpgrade_6886.bin)
-69fbdfd70bc1b16e21be7d3fec2682a94bd0ebcc1aaa5d2de115491bfd358a09
+# v1.7.2-keepdata (MiTVUpgrade_6886.bin)
+196f13a8dd977097edcc684159dace1bfad48af382a78a1c2f81ef66c563cc90
 ```
 
 **Linux / macOS**

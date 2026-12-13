@@ -7,7 +7,7 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.5.1 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.1%20Downloads&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.7.1 Downloads" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.1%20Downloads&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.2%20Downloads&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="v1.7.2 Downloads" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.2%20Downloads&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/Kernel-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
@@ -50,8 +50,8 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 
 | Build | Recommended For | Size | Release |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.85 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.7.1%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.7.1 wipedata" src="https://img.shields.io/badge/Download-v1.7.1%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.1-wipedata) |
-| **`keepdata`** | **Updating an existing Android 11 port.** Preserves apps, accounts, and settings. | 1.85 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.7.1%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.7.1 keepdata" src="https://img.shields.io/badge/Download-v1.7.1%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.1-keepdata) |
+| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.7.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.7.2 wipedata" src="https://img.shields.io/badge/Download-v1.7.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.2-wipedata) |
+| **`keepdata`** | **Updating an existing Android 11 port.** Preserves apps, accounts, and settings. | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.7.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.7.2 keepdata" src="https://img.shields.io/badge/Download-v1.7.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.2-keepdata) |
 
 ---
 
@@ -63,7 +63,7 @@ Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Check
 | :--- | :--- |
 | **System** | Android 11 (`machuca 1065`), Magisk 31.1, NinoHome 4.5.1; ads and 40+ Xiaomi/Google services removed. |
 | **Oasis** | System manager Oasis 1.1.0: memory, cache, processes, apps and autostart; Swiss typography, dark theme by default, two banners. |
-| **WebView** | `158.0.8127.92` as a system APK instead of 139 and TrichromeLibrary. |
+| **WebView** | `141.0.7390.122` + `TrichromeLibrary` 141: ES2 fallback, GPU rendering on Mali-470; 158/160 require GLES3. |
 | **Fonts** | Noto Color Emoji 3.054 in `/product/fonts`, fixed `fonts.xml`, Medeo 1.1.0. |
 | **Themes** | 20 themes: light, dark, true OLED, Swiss grid, Mono, Bauhaus, Graphite, Linen, Midnight, Ember, Moss, Carbon, Ocean and Violet; Wikimedia wallpapers keep their colour, the screensaver starts after idle; app banners stay rectangular. |
 | **Time** | tzdata `2025c` (597 zones), default zone `Europe/Moscow`; the selected zone is kept, and the launcher clock follows a zone change immediately. |
@@ -140,7 +140,7 @@ flowchart LR
 | **System Bloat & RAM** | 40+ telemetry, ad, and background services (`TVManager`, `MiTVGallery`, `PatchWall`, etc.) | **40+ packages and daemons removed** (~415 MB RAM freed, >250 MB storage reclaimed) plus system `hosts` ad/telemetry blocklist |
 | **4K Playback & Tuning** | 4K frame drops and memory stalls | **Mali-470 locked at 600 MHz**, ZRAM 900 MB LZ4 (`swappiness=60`, `page-cluster=0`), SurfaceFlinger tuning, `hashKey_Merlin_RU.bin` HW decoders (4K60 VP9/HEVC/AVC), `cubic` + `pfifo_fast` Wi-Fi stack |
 | **Display & HDMI 2.0** | HDMI Enhanced Mode hidden | **HDMI 2.0 Enhanced Mode unlocked** (4K 60Hz HDR / 10-bit) + BOE 43" color matrices on A11 MIU tables |
-| **Google Apps & WebView** | 2020 system builds | **WebView 139** (`speed` AOT), Google-signed Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, and HyperOS TV components |
+| **Google Apps & WebView** | 2020 system builds | **WebView 141** + **TrichromeLibrary 141**, Google-signed Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, and HyperOS TV components |
 | **Root CA Store** | Outdated 2020 certificates | **189 current root CAs** (Mozilla CA Bundle + AOSP 17 + valid A11 roots) in `/system` and `/tvconfig` |
 | **Fonts & Controllers** | Legacy Roboto, basic A9 keylayouts | **Medeo v1.1.0** (`MedeoSans` + `MedeoMono`), **Noto 3D Emoji**, and **177 keylayouts + 21 IDC configs** (AOSP 17 + HyperOS TV) |
 
@@ -156,7 +156,7 @@ flowchart LR
 - **Memory & GPU:** Mali-470 locked at 600 MHz; 900 MB LZ4 ZRAM (`swappiness=60`, `page-cluster=0`); SurfaceFlinger tuning.
 - **Network:** `cubic` + `pfifo_fast` Wi-Fi stack.
 - **Display:** HDMI 2.0 Enhanced Mode (4K 60Hz HDR / 10-bit); BOE 43" color matrices on A11 MIU tables.
-- **Google:** WebView 139 (`speed` AOT), Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, HyperOS TV components.
+- **Google:** WebView 141 + TrichromeLibrary 141, Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, HyperOS TV components.
 - **Certificates:** 189 root CAs (Mozilla CA Bundle + AOSP 17 + A11) in `/system` and `/tvconfig`.
 - **Fonts & input:** Medeo v1.1.0, Noto 3D Emoji, 177 keylayouts and 21 IDC configs.
 - **4K decoders:** `hashKey_Merlin_RU.bin` in `/tvconfig/config/HASHKEY_SIGN/`.
@@ -288,11 +288,11 @@ flowchart LR
 Compare your hash output with the official values below (also stored in [`SHA256SUMS.txt`](SHA256SUMS.txt)):
 
 ```text
-# v1.7.1-wipedata (MiTVUpgrade_6886.bin)
-ffcc1168d85c85b7d664cec7d15ea74bed866fd82bd06d39670639a590a99f94
+# v1.7.2-wipedata (MiTVUpgrade_6886.bin)
+92b1f0d71d428f28389af6afaffea0d1ab232592f788d44e634541f21eac5d04
 
-# v1.7.1-keepdata (MiTVUpgrade_6886.bin)
-69fbdfd70bc1b16e21be7d3fec2682a94bd0ebcc1aaa5d2de115491bfd358a09
+# v1.7.2-keepdata (MiTVUpgrade_6886.bin)
+196f13a8dd977097edcc684159dace1bfad48af382a78a1c2f81ef66c563cc90
 ```
 
 **Linux / macOS**

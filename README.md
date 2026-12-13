@@ -7,7 +7,7 @@
 **`machuca 1065`** · Magisk 31.1 · NinoHome 4.5.1 · Xiaomi Mi TV 4S 43" Russia (`L43M5-5ARUM` / `nino`)
 
 <p>
-  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.1%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="Загрузки v1.7.1" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.1%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
+  <a href="https://github.com/vexrime-gif/mitv-4s-43-android11/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.2%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=24292F&color=0066CC&logo=github&logoColor=FFFFFF" /><img alt="Загрузки v1.7.2" src="https://img.shields.io/github/downloads/vexrime-gif/mitv-4s-43-android11/total?style=for-the-badge&label=v1.7.2%20%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&labelColor=1D1D1F&color=0066CC&logo=github&logoColor=FFFFFF" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=24292F&logo=android&logoColor=4ADE80" /><img alt="Android 11" src="https://img.shields.io/badge/Android-11%20(API%2030)-15803D?style=for-the-badge&labelColor=1D1D1F&logo=android&logoColor=4ADE80" /></picture></a>
   <a href="#comparison"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%AF%D0%B4%D1%80%D0%BE-4.9.243%2B-4338CA?style=for-the-badge&labelColor=24292F&logo=linux&logoColor=A5B4FC" /><img alt="Linux 4.9.243+" src="https://img.shields.io/badge/%D0%AF%D0%B4%D1%80%D0%BE-4.9.243%2B-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=linux&logoColor=A5B4FC" /></picture></a>
   <a href="#downloads"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=24292F" /><img alt="Magisk 31.1" src="https://img.shields.io/badge/Magisk-31.1-0F766E?style=for-the-badge&labelColor=1D1D1F" /></picture></a>
@@ -50,8 +50,8 @@
 
 | Сборка | Назначение | Размер | Релиз |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 1.99 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.1%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.7.1 wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.1%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.1-wipedata) |
-| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 1.99 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.1%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.7.1 keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.1%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.1-keepdata) |
+| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 2.00 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.2%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.7.2 wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.2%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.2-wipedata) |
+| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 2.00 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.2%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.7.2 keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.2%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.2-keepdata) |
 
 ---
 
@@ -63,7 +63,7 @@
 | :--- | :--- |
 | **Система** | Android 11 (`machuca 1065`), Magisk 31.1, NinoHome 4.5.1; удалены реклама и 40+ служб Xiaomi/Google. |
 | **Oasis** | Системный менеджер Oasis 1.1.0: память, кэш, процессы, приложения и автозапуск; швейцарская типографика, тёмная тема по умолчанию, два баннера. |
-| **WebView** | `158.0.8127.92` системным APK вместо 139 и TrichromeLibrary. |
+| **WebView** | `141.0.7390.122` + `TrichromeLibrary` 141: ES2-fallback, GPU-рендер на Mali-470; версии 158/160 требуют GLES3. |
 | **Шрифты** | Noto Color Emoji 3.054 в `/product/fonts`, исправленный `fonts.xml`, Medeo 1.1.0. |
 | **Темы** | 20 тем: светлые, тёмные, чистый OLED, швейцарская сетка, моно, Баухаус, Графит, Лён, Полночь, Угли, Мох, Карбон, Океан и Фиалка; обои из Wikimedia не тонируются темой, заставка запускается после простоя; баннеры приложений остались прямоугольными. |
 | **Время** | tzdata `2025c` (597 зон), пояс по умолчанию `Europe/Moscow`; выбранный пояс сохраняется; часы лаунчера переключаются сразу при смене пояса. |
@@ -140,7 +140,7 @@ flowchart LR
 | **Мусор и ОЗУ** | 40+ рекламных и фоновых служб (`TVManager`, `MiTVGallery`, `PatchWall` и др.) | **Удалено >40 пакетов и демонов** (~415 МБ ОЗУ свободно, >250 МБ в системе) + системный `hosts`-блокер рекламы |
 | **4K-видео и настройка** | Просадки кадров и нехватка памяти в 4K | **Mali-470 зафиксирован на 600 МГц**, ZRAM 900 МБ LZ4 (`swappiness=60`, `page-cluster=0`), тюнинг SurfaceFlinger, ключ `hashKey_Merlin_RU.bin` (4K60 VP9/HEVC/AVC), стек Wi-Fi `cubic` + `pfifo_fast` |
 | **Экран и HDMI 2.0** | Расширенный режим HDMI скрыт | **Разблокирован HDMI 2.0 Enhanced Mode** (4K 60Hz HDR / 10-bit) + цветовые матрицы BOE 43" на таблицах MIU от A11 |
-| **Google и WebView** | Сборки 2020 года | **WebView 139** (`speed` AOT), Google-подписанные Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS и компоненты HyperOS TV |
+| **Google и WebView** | Сборки 2020 года | **WebView 141** + **TrichromeLibrary 141**, Google-подписанные Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS и компоненты HyperOS TV |
 | **Сертификаты HTTPS** | Устаревшая база 2020 года | **189 актуальных корневых CA** (Mozilla CA Bundle + AOSP 17 + действующие корни A11) в `/system` и `/tvconfig` |
 | **Шрифты и геймпады** | Старый Roboto, базовые конфиги A9 | **Medeo v1.1.0** (`MedeoSans` + `MedeoMono`), **Noto 3D Emoji**, **177 `keylayout` и 21 `idc` конфиг** (AOSP 17 + HyperOS TV) |
 
@@ -156,7 +156,7 @@ flowchart LR
 - **Память и GPU:** Mali-470 на 600 МГц, ZRAM 900 МБ LZ4 (`swappiness=60`, `page-cluster=0`), тюнинг SurfaceFlinger.
 - **Сеть:** Wi-Fi стек `cubic` + `pfifo_fast`.
 - **Экран:** HDMI 2.0 Enhanced Mode (4K 60Hz HDR / 10-bit), цветовые матрицы BOE 43" на таблицах MIU от A11.
-- **Google:** WebView 139 (`speed` AOT), Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, компоненты HyperOS TV.
+- **Google:** WebView 141 + TrichromeLibrary 141, Play Store, YouTube, GMS, Gboard TV, Katniss, GoogleTTS, компоненты HyperOS TV.
 - **Сертификаты:** 189 корневых CA (Mozilla CA Bundle + AOSP 17 + A11) в `/system` и `/tvconfig`.
 - **Шрифты и ввод:** Medeo v1.1.0, Noto 3D Emoji, 177 `keylayout` и 21 `idc`-конфиг.
 - **4K-декодеры:** `hashKey_Merlin_RU.bin` в `/tvconfig/config/HASHKEY_SIGN/`.
@@ -288,11 +288,11 @@ flowchart LR
 Сверьте полученный хэш с официальными значениями ниже (актуальные суммы также хранятся в [`SHA256SUMS.txt`](SHA256SUMS.txt)):
 
 ```text
-# v1.7.1-wipedata (MiTVUpgrade_6886.bin)
-ffcc1168d85c85b7d664cec7d15ea74bed866fd82bd06d39670639a590a99f94
+# v1.7.2-wipedata (MiTVUpgrade_6886.bin)
+92b1f0d71d428f28389af6afaffea0d1ab232592f788d44e634541f21eac5d04
 
-# v1.7.1-keepdata (MiTVUpgrade_6886.bin)
-69fbdfd70bc1b16e21be7d3fec2682a94bd0ebcc1aaa5d2de115491bfd358a09
+# v1.7.2-keepdata (MiTVUpgrade_6886.bin)
+196f13a8dd977097edcc684159dace1bfad48af382a78a1c2f81ef66c563cc90
 ```
 
 **Linux / macOS**
