@@ -29,7 +29,7 @@
   <a href="README.md">RU</a> / <a href="README.en.md">EN</a> / <b>ZH</b> / <a href="README.fi.md">FI</a>
 </p>
 
-<img src="screenshots/02_home_ninohome4.png" alt="Xiaomi Mi TV 4S 43 上的 NinoHome 4.3.0" width="100%" />
+<img src="screenshots/02_home_ninohome4.png" alt="Xiaomi Mi TV 4S 43 上的 NinoHome 4.4.0" width="100%" />
 
 </div>
 
@@ -202,8 +202,8 @@ flowchart LR
       <sub><b>系统信息</b> — Android 11 · 内核 4.9.243+ · 版本 <code>RTT2.211214.001.1065</code></sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.3.0 主屏幕" width="100%" /><br />
-      <sub><b>NinoHome 4.3.0</b> — 常用应用、“继续观看”和跨服务内容栏</sub>
+      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.4.0 主屏幕" width="100%" /><br />
+      <sub><b>NinoHome 4.4.0</b> — 常用应用和推荐内容</sub>
     </td>
   </tr>
   <tr>
@@ -213,27 +213,27 @@ flowchart LR
     </td>
     <td width="50%" align="center">
       <img src="screenshots/04_home_apps_grid.png" alt="所有应用网格" width="100%" /><br />
-      <sub><b>无推荐模式</b> — 常用应用下方的 6 列“所有应用”网格</sub>
+      <sub><b>应用</b> — 搜索、安装 APK 和八列应用网格</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="screenshots/05_move_mode.png" alt="应用移动模式" width="100%" /><br />
-      <sub><b>移动模式（OLED Black）</b> — 用遥控器方向键调整常用应用顺序</sub>
+      <sub><b>移动模式</b> — 用遥控器调整常用应用顺序</sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/06_themes_settings.png" alt="NinoHome 4.3.0 主题设置" width="100%" /><br />
-      <sub><b>设置</b> — NinoHome 4.3.0 主题选择器</sub>
+      <img src="screenshots/06_themes_settings.png" alt="NinoHome 4.4.0 主题设置" width="100%" /><br />
+      <sub><b>外观</b> — 已选择瑞士之夜主题</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="screenshots/07_weather.png" alt="天气面板" width="100%" /><br />
-      <sub><b>天气</b> — Open-Meteo 24 小时温度曲线与 5 天预报</sub>
+      <sub><b>天气</b> — 逐小时预报和降水量</sub>
     </td>
     <td width="50%" align="center">
       <img src="screenshots/08_screensaver.png" alt="NinoDream 屏保" width="100%" /><br />
-      <sub><b>NinoDream 屏保</b> — 16 张按时段变化的 1080p 内置风景图 + 在线图库</sub>
+      <sub><b>NinoDream 屏保</b> — 风景背景上的时钟、日期和天气</sub>
     </td>
   </tr>
 </table>

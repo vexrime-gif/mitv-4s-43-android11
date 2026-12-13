@@ -29,7 +29,7 @@
   <a href="README.md">RU</a> / <a href="README.en.md">EN</a> / <a href="README.zh.md">ZH</a> / <b>FI</b>
 </p>
 
-<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.3.0 Xiaomi Mi TV 4S 43 -televisiossa" width="100%" />
+<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.4.0 Xiaomi Mi TV 4S 43 -televisiossa" width="100%" />
 
 </div>
 
@@ -202,8 +202,8 @@ flowchart LR
       <sub><b>Järjestelmätiedot</b> — Android 11 · Kernel 4.9.243+ · Build <code>RTT2.211214.001.1065</code></sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.3.0 -aloitusnäyttö" width="100%" /><br />
-      <sub><b>NinoHome 4.3.0</b> — kiinnitetyt sovellukset, jatka katsomista ja palveluiden hyllyt</sub>
+      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.4.0 -aloitusnäyttö" width="100%" /><br />
+      <sub><b>NinoHome 4.4.0</b> — Kiinnitetyt sovellukset ja suositukset</sub>
     </td>
   </tr>
   <tr>
@@ -213,27 +213,27 @@ flowchart LR
     </td>
     <td width="50%" align="center">
       <img src="screenshots/04_home_apps_grid.png" alt="Kaikki sovellukset -ruudukko" width="100%" /><br />
-      <sub><b>Ilman suosituksia</b> — 6 sarakkeen sovellusruudukko suoraan suosikkien alla</sub>
+      <sub><b>Sovellukset</b> — Haku, APK-asennus ja kahdeksan sarakkeen ruudukko</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="screenshots/05_move_mode.png" alt="Sovellusten järjestelytila" width="100%" /><br />
-      <sub><b>Siirtotila (OLED-musta)</b> — kiinnitettyjen sovellusten järjestely kaukosäätimen nuolilla</sub>
+      <sub><b>Siirtotila</b> — Kiinnitettyjen sovellusten järjestäminen kaukosäätimellä</sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/06_themes_settings.png" alt="NinoHome 4.3.0 -teema-asetukset" width="100%" /><br />
-      <sub><b>Asetukset</b> — teeman valinta NinoHome 4.3.0:ssä</sub>
+      <img src="screenshots/06_themes_settings.png" alt="NinoHome 4.4.0 -teema-asetukset" width="100%" /><br />
+      <sub><b>Ulkoasu</b> — Swiss Night -teema valittuna</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="screenshots/07_weather.png" alt="Sääpaneeli" width="100%" /><br />
-      <sub><b>Sää</b> — Open-Meteo 24 tunnin lämpötilakäyrä ja 5 päivän ennuste</sub>
+      <sub><b>Sää</b> — Tuntiennuste ja sademäärä</sub>
     </td>
     <td width="50%" align="center">
       <img src="screenshots/08_screensaver.png" alt="NinoDream-näytönsäästäjä" width="100%" /><br />
-      <sub><b>NinoDream</b> — 16 mukana tulevaa 1080p-päivänajan maisemaa + verkkogalleria</sub>
+      <sub><b>NinoDream</b> — Kello, päivämäärä ja sää maisemakuvan päällä</sub>
     </td>
   </tr>
 </table>

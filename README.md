@@ -29,7 +29,7 @@
   <b>RU</b> / <a href="README.en.md">EN</a> / <a href="README.zh.md">ZH</a> / <a href="README.fi.md">FI</a>
 </p>
 
-<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.3.0 на Xiaomi Mi TV 4S 43" width="100%" />
+<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.4.0 на Xiaomi Mi TV 4S 43" width="100%" />
 
 </div>
 
@@ -202,8 +202,8 @@ flowchart LR
       <sub><b>О системе</b> — Android 11 · ядро 4.9.243+ · сборка <code>RTT2.211214.001.1065</code></sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/02_home_ninohome4.png" alt="Главный экран NinoHome 4.3.0" width="100%" /><br />
-      <sub><b>NinoHome 4.3.0</b> — избранные приложения, «Продолжить просмотр» и полки сервисов</sub>
+      <img src="screenshots/02_home_ninohome4.png" alt="Главный экран NinoHome 4.4.0" width="100%" /><br />
+      <sub><b>NinoHome 4.4.0</b> — Избранные приложения и рекомендации</sub>
     </td>
   </tr>
   <tr>
@@ -213,27 +213,27 @@ flowchart LR
     </td>
     <td width="50%" align="center">
       <img src="screenshots/04_home_apps_grid.png" alt="Сетка всех приложений" width="100%" /><br />
-      <sub><b>Режим без рекомендаций</b> — 6-колоночная сетка «Все приложения» под избранным</sub>
+      <sub><b>Приложения</b> — Поиск, установка APK и сетка в восемь колонок</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="screenshots/05_move_mode.png" alt="Режим перемещения приложений" width="100%" /><br />
-      <sub><b>Перемещение (OLED Black)</b> — перестановка плиток стрелками пульта</sub>
+      <sub><b>Перемещение</b> — Порядок приложений на главном экране</sub>
     </td>
     <td width="50%" align="center">
       <img src="screenshots/06_themes_settings.png" alt="Темы оформления в настройках" width="100%" /><br />
-      <sub><b>Настройки</b> — 10 цветовых тем (Nino, HyperOS, Apple Glass, OLED Black и др.)</sub>
+      <sub><b>Оформление</b> — Выбрана тема «Швейцарская ночь»</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="screenshots/07_weather.png" alt="Погода Open-Meteo" width="100%" /><br />
-      <sub><b>Погода</b> — 24-часовой график температуры Open-Meteo и прогноз на 5 дней</sub>
+      <sub><b>Погода</b> — Почасовой прогноз и осадки</sub>
     </td>
     <td width="50%" align="center">
       <img src="screenshots/08_screensaver.png" alt="Заставка NinoDream" width="100%" /><br />
-      <sub><b>Заставка NinoDream</b> — 16 встроенных 1080p пейзажей по времени суток + онлайн-галерея</sub>
+      <sub><b>Заставка NinoDream</b> — Часы, дата и погода на фоне пейзажа</sub>
     </td>
   </tr>
 </table>

@@ -29,7 +29,7 @@
   <a href="README.md">RU</a> / <b>EN</b> / <a href="README.zh.md">ZH</a> / <a href="README.fi.md">FI</a>
 </p>
 
-<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.3.0 on Xiaomi Mi TV 4S 43" width="100%" />
+<img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.4.0 on Xiaomi Mi TV 4S 43" width="100%" />
 
 </div>
 
@@ -202,8 +202,8 @@ flowchart LR
       <sub><b>System Info</b> — Android 11 · Kernel 4.9.243+ · Build <code>RTT2.211214.001.1065</code></sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.3.0 Home Screen" width="100%" /><br />
-      <sub><b>NinoHome 4.3.0</b> — Pinned apps, Continue Watching & cross-service shelves</sub>
+      <img src="screenshots/02_home_ninohome4.png" alt="NinoHome 4.4.0 Home Screen" width="100%" /><br />
+      <sub><b>NinoHome 4.4.0</b> — Pinned apps and recommendations</sub>
     </td>
   </tr>
   <tr>
@@ -213,27 +213,27 @@ flowchart LR
     </td>
     <td width="50%" align="center">
       <img src="screenshots/04_home_apps_grid.png" alt="All Apps Grid Mode" width="100%" /><br />
-      <sub><b>No-Recs Mode</b> — 6-column All Apps grid directly below Favorites</sub>
+      <sub><b>Apps</b> — Search, APK installation and an eight-column grid</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="screenshots/05_move_mode.png" alt="App Reordering Mode" width="100%" /><br />
-      <sub><b>Move Mode (OLED Black)</b> — Reordering pinned apps with D-pad arrows</sub>
+      <sub><b>Move mode</b> — Reorder pinned apps with the remote</sub>
     </td>
     <td width="50%" align="center">
-      <img src="screenshots/06_themes_settings.png" alt="NinoHome 4.3.0 Theme Settings" width="100%" /><br />
-      <sub><b>Settings</b> — Theme selector in NinoHome 4.3.0</sub>
+      <img src="screenshots/06_themes_settings.png" alt="NinoHome 4.4.0 Theme Settings" width="100%" /><br />
+      <sub><b>Appearance</b> — Swiss Night selected</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="screenshots/07_weather.png" alt="Weather Dashboard" width="100%" /><br />
-      <sub><b>Weather</b> — Open-Meteo 24-hour temperature curve & 5-day forecast</sub>
+      <sub><b>Weather</b> — Hourly forecast and precipitation</sub>
     </td>
     <td width="50%" align="center">
       <img src="screenshots/08_screensaver.png" alt="NinoDream Screensaver" width="100%" /><br />
-      <sub><b>NinoDream</b> — 16 bundled 1080p daypart sceneries + online gallery</sub>
+      <sub><b>NinoDream</b> — Clock, date and weather over a landscape</sub>
     </td>
   </tr>
 </table>
