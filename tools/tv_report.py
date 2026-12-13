@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Full diagnostic report for the Android 11 TV port, focused on video playback.
 
-One run, one archive. Read-only, standard library only.
+One run, one archive. Python standard library and ADB.
 
     adb connect <TV_IP>:5555
     python tv_report.py <TV_IP>:5555
@@ -16,17 +16,22 @@ What it does:
      decoder is hardware or software (HAL process, /dev/mma denials, frame gaps).
 
 Options:
+    --self-test    run bundled 720p AVC, HEVC and VP9 clips through MediaCodec
     --playback N   seconds of playback recording (default 90, 0 disables)
     --remote       also record the remote buttons (45 s)
     --after-boot   reboot first, then collect: logcat keeps the boot-time HAL messages
     --quick        skip the heaviest static commands
-    --full         also pull kernel log, VD driver nodes and HAL/MI3/utopia strings
+    --full         temporarily push VideoInventory.dex for MediaCodecList and pull kernel log, VD driver nodes and HAL/MI3/utopia strings
     --auto         no Enter prompts (5 s pauses)
     --no-redact    keep MAC/IP/SSID values
 
 Output: TV_Report_<date>/{raw,playback,remote}/, report.txt and TV_Report_<date>.zip
 """
 import re
+import argparse
+import shlex
+from collections import Counter
+from contextlib import contextmanager
 import shutil
 import subprocess
 import sys
@@ -59,7 +64,7 @@ COMMANDS = [
     # storage
     ("partitions", "cat /proc/partitions"),
     ("part_sizes", "for p in /dev/block/by-name/*; do n=${p##*/}; d=$(readlink -f $p); b=${d##*/}; "
-                   "s=$(cat /sys/class/block/$b/size 2>/dev/null); echo \"$n $b $((s*512))\"; done"),
+                   "s=$(cat /sys/class/block/$b/size 2>/dev/null); [ -n \"$s\" ] && printf '%s %s %s\\n' \"$n\" \"$b\" \"$s\"; done | awk '{printf \"%s %s %.0f\\n\",$1,$2,$3*512}' "),
     ("mounts", "cat /proc/mounts; df -h"),
     ("emmc_attrs", "for f in name manfid date life_time pre_eol_info; do echo -n \"$f: \"; "
                    "cat /sys/block/mmcblk0/device/$f 2>/dev/null; done"),
@@ -95,7 +100,7 @@ COMMANDS = [
     ("media_codec", "dumpsys media.codec 2>/dev/null | head -40"),
     ("codec_props", "getprop | grep -i -E 'codec|decoder|omx|c2\\.|vdec|media.codec'"),
     ("codec_xml", "for f in /vendor/etc/media_codecs*.xml /system/etc/media_codecs*.xml; do "
-                  "echo \"== $f\"; cat $f; done"),
+                  "[ -f $f ] || continue; echo \"== $f\"; cat $f; done"),
     ("codec_libs", "for f in /vendor/lib/libOMX.MStar.so /vendor/lib/libmi3.so /vendor/lib/libutopia.so "
                    "/vendor/lib/libhashkey_ca.so /vendor/lib64/libOMX.MStar.so /vendor/bin/hw/*media.omx*; do "
                    "[ -f \"$f\" ] || continue; echo \"== $f\"; ls -lZ \"$f\"; sha256sum \"$f\" 2>/dev/null; "
@@ -127,7 +132,7 @@ COMMANDS = [
     ("kernel_cmdline", "cat /proc/cmdline; tr '\\0' '\\n' < /proc/device-tree/chosen/bootargs 2>/dev/null; "
                        "for f in /proc/device-tree/*/mi_platform_id /proc/device-tree/*/hardware_version; do "
                        "echo -n \"$f \"; tr '\\0' ' ' < $f; echo; done; true"),
-    ("kmsg", "cat /proc/kmsg 2>/dev/null | head -c 200000; dmesg 2>/dev/null; true"),
+    ("kmsg", "dmesg 2>/dev/null"),
     ("dmesg_errors", "dmesg 2>/dev/null | grep -i -E 'vdec|codec|hashkey|tee|optee|vdecomx|mma|MI_|mstar|error|fail' "
                      "| head -400; true"),
     ("vdec_nodes", "ls -lZ /dev/vdecomx /dev/mma /dev/mik 2>&1; ls /sys/module | grep -i -E 'vd|mi|mdrv|mik' | head -40; "
@@ -150,6 +155,115 @@ FULL_ONLY = {"kmsg", "codec_libs", "hal_live", "modules", "dma_heap", "kernel_cm
 HEAVY = {"codec_xml", "logcat", "ps", "getevent_pl", "dumpsys_input",
          "kmsg", "dmesg_errors", "codec_libs", "hal_live", "modules"}
 
+EXTRA = {
+    "block_map": """
+for p in /sys/class/block/*; do
+    [ -r "$p/size" ] || continue
+    name=${p##*/}
+    start=$(cat "$p/start" 2>/dev/null || echo 0)
+    sectors=$(cat "$p/size")
+    printf '%s start=%s sectors=%s ro=%s bytes=' "$name" "$start" "$sectors" "$(cat "$p/ro")"
+    awk '{printf "%.0f\\n",$1*512}' "$p/size"
+done
+ls -l /dev/block/by-name
+if [ -d /dev/block/mapper ]; then ls -l /dev/block/mapper; fi
+""",
+    "filesystem": "df -k; cat /proc/diskstats; cat /proc/filesystems; cat /proc/swaps",
+    "recovery_logs": """for f in /cache/recovery/last_log /cache/recovery/log /cache/recovery/last_install /cache/recovery/last_kmsg; do
+        if [ -r "$f" ]; then echo "== $f"; cat "$f"; fi
+    done""",
+    "kernel_warnings": "dmesg -r",
+    "services": "service list; getprop | grep -E 'init.svc|ro.boottime'",
+    "buffers": "logcat -b all -g",
+    "memory_pressure": "cat /proc/vmstat; for f in /proc/pressure/*; do [ -f $f ] || continue; echo $f; cat $f; done",
+    "picture": "settings list global | grep -Ei '^(tv_picture|picture_|hdr_|hdmi_|display_color)'",
+    "video_files": "sha256sum /vendor/etc/media_codecs*.xml /apex/com.android.media.swcodec/etc/media_codecs.xml /product/config/PQ_BIN/pq_H10/*.bin /vendor/tvconfig/config/PQ_general/gammatable_H10.ini",
+    "hdmi_control": "dumpsys hdmi_control",
+    "tv_inputs": "dumpsys tv_input",
+    "audio_policy": "dumpsys media.audio_policy",
+    "audio_flinger": "dumpsys media.audio_flinger",
+    "media_metrics": "dumpsys media.metrics",
+    "display_full": "dumpsys display; dumpsys SurfaceFlinger",
+    "activity_errors": "dumpsys activity lastanr; dumpsys activity exit-info",
+    "webview": "dumpsys webviewupdate",
+    "power": "dumpsys power; dumpsys thermalservice",
+}
+COMMANDS.extend(EXTRA.items())
+FULL_ONLY.update(EXTRA)
+ROOT_ONLY.update({"cmdline", "emmc_attrs", "input_devices", "filesystem", "memory_pressure", "magisk", "block_map", "kernel_warnings", "video_files", "partitions"})
+
+
+@contextmanager
+def capture_stream(serial, folder, clean):
+    """Drain the device ring buffers continuously, including during slow dumpsys calls."""
+    stop = threading.Event()
+    def record():
+        with (folder / "live.log").open("w", encoding="utf-8") as dest:
+            while not stop.is_set():
+                proc = subprocess.Popen([ADB, "-s", serial, "logcat", "-b", "all", "-v", "threadtime", "-T", "1"],
+                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                def drain():
+                    for data in proc.stdout:
+                        line = data.decode("utf-8", "replace")
+                        dest.write(redact(line) if clean else line)
+                worker = threading.Thread(target=drain, daemon=True)
+                worker.start()
+                while proc.poll() is None and not stop.wait(0.5):
+                    dest.flush()
+                if proc.poll() is None:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=4)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.wait()
+                worker.join()
+                if not stop.is_set():
+                    dest.write("\n[ADB stream interrupted, retry in 3s]\n")
+                    stop.wait(3)
+    thread = threading.Thread(target=record, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        thread.join()
+
+
+def summarize(folder):
+    counts = Counter()
+    tags = Counter()
+    interrupted = False
+    with (folder / "warnings-errors.txt").open("w", encoding="utf-8") as dest:
+        for path in [folder / "raw/logcat.txt", folder / "live.log", folder / "raw/kernel_warnings.txt",
+                     folder / "raw/recovery_logs.txt", folder / "playback/kernel_after.txt"]:
+            if not path.exists():
+                continue
+            dest.write("\n== " + path.name + "\n")
+            with path.open(encoding="utf-8", errors="replace") as stream:
+                for line in stream:
+                    if "[ADB stream interrupted" in line:
+                        interrupted = True
+                    match = re.search(r"^\d\d-\d\d\s+[\d:.]+\s+\d+\s+\d+\s+([WEFA])\s+([^:]+):", line)
+                    if match:
+                        level, tag = match.groups()
+                        tags[tag.strip()[:60] or "(untagged)"] += 1
+                    elif path.name.endswith(".txt") and path.name != "logcat.txt":
+                        if not re.search(r"^<[0-4]>|^E:|\b(?:failed|error|warning|panic|denied|timeout|I/O error)\b", line, re.I):
+                            continue
+                        level = "kernel/recovery"
+                    else:
+                        continue
+                    counts[path.name, level] += 1
+                    dest.write(line)
+    lines = ["== Warnings and errors by source (snapshots can overlap)"]
+    lines.extend(f"  {name} {level}: {n}" for (name, level), n in sorted(counts.items()))
+    lines.extend(f"  {name}: {n}" for name, n in tags.most_common(12))
+    if interrupted:
+        lines.append("  WARNING: gaps in live ADB stream")
+    return lines + [""]
+
+
 MAC = re.compile(r"\b([0-9a-fA-F]{2}[:.-]){5}[0-9a-fA-F]{2}\b")
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 IPV6 = re.compile(r"\b(?:[0-9a-fA-F]{1,4}:){3,7}[0-9a-fA-F]{1,4}\b")
@@ -161,16 +275,20 @@ CODEC_HINTS = re.compile(r"(allocate\(|makeComponentInstance|OMXClient|ACodec|CC
                          r"OMX\.MS|OMXMaster|starboard_media|ExoPlayer|/dev/mma|mstar_mma|"
                          r"MS_OMX_CORE|OMX_WRAPPER|MSTAR_VDEC|MS_OMX_Plugin|Component List|"
                          r"hashkey|Hashkey|HashKey|MI_VIDEO|mi_video|vdec|VDEC|VdecOpen|"
-                         r"GetFullDecodeCaps|CheckIpHashKey|ioctl_wrapper|MtkTvFApi)", re.I)
+                         r"GetFullDecodeCaps|CheckIpHashKey|ioctl_wrapper|MtkTvFApi|Load PQ|color-(?:range|standard|transfer))", re.I)
 
 
 def redact(text):
     text = MAC.sub("02:00:00:00:00:00", text)
     text = IPV4.sub("0.0.0.0", text)
     text = IPV6.sub("::", text)
+    text = re.sub(r"android\.hardware\.media\.omx@\d+\.\d+-service[\w.-]*\b", "android.hardware.media.omx-service", text)
     text = EMAIL.sub("user@example.invalid", text)
     text = SERIAL_PROPS.sub(r"\1=<redacted>", text)
     text = SSID.sub(r'\1"<redacted>"', text)
+    text = re.sub(r"(?i)\b(?:https?|rtsp|rtmp)://[^\s<>]+", "<url>", text)
+    text = re.sub(r"(?im)(\b(?:authorization|cookie|set-cookie|password|access_token|refresh_token|android_id|serialno|serial_number|ro\.boot\.serialno|ro\.serialno|androidboot\.serialno|ssid|ime[i]|device_id)\b[\] \t]*[:=][ \t]*).*", r"\1<redacted>", text)
+    text = re.sub(r"(?i)\bBearer +[a-z0-9._~+/=-]+", "Bearer <redacted>", text)
     return text
 
 
@@ -241,7 +359,7 @@ def parse_codec_list(text):
 
 
 def layer_frames(serial, layer):
-    _, text = adb(serial, "shell", 'dumpsys SurfaceFlinger --latency "%s"' % layer.replace('"', '\\"'))
+    _, text = adb(serial, "shell", 'dumpsys SurfaceFlinger --latency ' + shlex.quote(layer))
     return len(parse_latency(text))
 
 
@@ -251,12 +369,14 @@ def pick_layer(serial, focus_hint):
     layers = [l.strip() for l in out.splitlines() if l.strip()]
     if not layers:
         return "", layers
-    candidates = [l for l in layers if "SurfaceView" in l] or layers
+    candidates = [l for l in layers if "SurfaceView" in l]
+    if not candidates:
+        return "", layers
     if focus_hint:
         preferred = [l for l in candidates if focus_hint in l]
         if preferred:
-            candidates = preferred + [l for l in candidates if l not in preferred]
-    best, best_frames = candidates[0], -1
+            candidates = preferred
+    best, best_frames = "", 0
     for l in candidates[:4]:
         n = layer_frames(serial, l)
         if n > best_frames:
@@ -281,6 +401,29 @@ def parse_latency(text):
     return frames
 
 
+def omx_owners(text, processes):
+    codec_pids = set(re.findall(r"^\s*mediacodec\s+(\d+)\s+.*\smedia\.codec\s*$", processes, re.M))
+    owners = {}
+    for line in text.splitlines():
+        match = re.search(r"makeComponentInstance\(([^)]+)\)(.*)", line)
+        if not match:
+            continue
+        name, process = match.groups()
+        pid = re.search(r"OMXMaster\s*\(\s*(\d+)\)", line)
+        if pid and pid.group(1) in codec_pids:
+            owner = "media.codec"
+        elif "android.hardware.media.omx" in process:
+            owner = "OMX HAL"
+        elif "android.hardwar process" in process:
+            owner = "android.hardwar (truncated)"
+        elif "application process" in process or "app process" in process:
+            owner = "app"
+        else:
+            owner = "unknown process"
+        owners.setdefault(owner, set()).add(name)
+    return {owner: sorted(names) for owner, names in owners.items()}
+
+
 def video_probe(serial, seconds, out_dir, do_redact, auto):
     print("\n=== видео ===")
     _, focus0 = adb(serial, "shell", "dumpsys window | grep -m1 mCurrentFocus")
@@ -289,12 +432,17 @@ def video_probe(serial, seconds, out_dir, do_redact, auto):
     if m:
         pkg = m.group(1)
     print("  сейчас на экране: %s" % (pkg or "неизвестно"))
-    print("  откройте видео, на котором фризит (YouTube 1080p / TiViMate) и не трогайте пульт.")
-    shell(serial, "logcat -b all -c 2>/dev/null; logcat -c 2>/dev/null", root=True)
-    start_ts = datetime.now().strftime("%m-%d %H:%M:%S")
-    pause(auto, "стартуем запись %d с" % seconds)
+    print("2. Сейчас откройте проблемное видео с начала в Иви или TizenTube. Выберите 1080p.", flush=True)
+    rc, timestamp = adb(serial, "shell", "date '+%m-%d %H:%M:%S.000'")
+    start_ts = timestamp.strip()
+    if rc or not re.fullmatch(r"\d\d-\d\d \d\d:\d\d:\d\d\.000", start_ts):
+        raise RuntimeError("Cannot read TV clock for playback log")
+    pause(auto, "Когда пойдёт картинка или проявится ошибка, начните замер на %d с" % seconds)
+    print("Идёт запись. Оставьте видео играть без перемотки и пауз.", flush=True)
 
-    layer, layers = pick_layer(serial, pkg)
+    _, focus = adb(serial, "shell", "dumpsys window | grep -m1 mCurrentFocus")
+    current = re.search(r"u0 ([\w.]+)/", focus)
+    layer, layers = pick_layer(serial, current.group(1) if current else pkg)
     print("  слой: %s" % (layer or "нет"))
 
     rows, latency = [], []
@@ -307,11 +455,19 @@ def video_probe(serial, seconds, out_dir, do_redact, auto):
         _, foc = adb(serial, "shell", "dumpsys window | grep -m1 mCurrentFocus")
         focus_line = foc.strip().splitlines()[0][:120] if foc.strip() else ""
         avail = re.search(r"MemAvailable:\s+(\d+)", mem)
-        row = {"time": ts, "load": la.split()[0] if la.strip() else "",
+        row = {"time": ts, "load": la.split()[0] if re.match(r"^\s*\d+\.\d+", la) else "",
                "mem_available_kb": avail.group(1) if avail else "", "focus": focus_line, "layer": layer}
+        if tick % 5 == 0:
+            match = re.search(r"u0 ([\w.]+)/", focus_line)
+            if not layer or (match and match.group(1) not in layer):
+                layer, _ = pick_layer(serial, match.group(1) if match else "")
+            row["layer"] = layer
+            print("  Осталось %d с • %s" % (max(0, seconds - (time.time() - start)), layer or "ищу видеослой"), flush=True)
+        if do_redact:
+            row["focus"], row["layer"] = redact(focus_line), redact(layer)
         if tick % 5 == 0 and layer:
             _, text = adb(serial, "shell",
-                          'dumpsys SurfaceFlinger --latency "%s"' % layer.replace('"', '\\"'))
+                          'dumpsys SurfaceFlinger --latency ' + shlex.quote(layer))
             latency.append("### %s\n%s" % (ts, text))
             frames = parse_latency(text)
             row["frames"] = len(frames)
@@ -323,7 +479,7 @@ def video_probe(serial, seconds, out_dir, do_redact, auto):
                     row["avg_gap_ms"] = round(sum(gaps) / len(gaps), 1)
         rows.append(row)
         tick += 1
-        time.sleep(2)
+        time.sleep(max(0, min(2, seconds - (time.time() - start))))
 
     pb = out_dir / "playback"
     pb.mkdir(exist_ok=True)
@@ -332,17 +488,14 @@ def video_probe(serial, seconds, out_dir, do_redact, auto):
         w = csv.DictWriter(f, fieldnames=sorted({k for r in rows for k in r}))
         w.writeheader()
         w.writerows(rows)
-    (pb / "sf_latency.txt").write_text("\n\n".join(latency), encoding="utf-8")
+    latency_text = "\n\n".join(latency)
+    (pb / "sf_latency.txt").write_text(redact(latency_text) if do_redact else latency_text, encoding="utf-8")
 
-    _, log = adb(serial, "shell", "logcat -d -b all -v brief", timeout=240)
-    hits = []
-    for l in log.splitlines():
-        m = re.match(r"(\d\d-\d\d \d\d:\d\d:\d\d)", l)
-        if m and m.group(1) < start_ts:
-            continue
-        if CODEC_HINTS.search(l):
-            hits.append(l)
-    text = "\n".join(hits)
+    rc, log = adb(serial, "shell", f"logcat -d -b all -v brief -T '{start_ts}'", timeout=240)
+    if rc:
+        print("Playback log unavailable:", rc)
+    (pb / "logcat.txt").write_text(redact(log) if do_redact else log, encoding="utf-8")
+    text = "\n".join(line for line in log.splitlines() if CODEC_HINTS.search(line))
     if do_redact:
         text = redact(text)
     (pb / "codec_log.txt").write_text(text, encoding="utf-8")
@@ -351,29 +504,23 @@ def video_probe(serial, seconds, out_dir, do_redact, auto):
     allocs = {}
     for m in re.finditer(r"allocate\(([^)]+)\)", text):
         allocs[m.group(1)] = allocs.get(m.group(1), 0) + 1
-    hal, inproc = [], []
-    for m in re.finditer(r"makeComponentInstance\(([^)]+)\)\s*(in android\.hardwar\w* process)?", text):
-        (hal if m.group(2) else inproc).append(m.group(1))
-    mma = [l for l in text.splitlines() if "mma" in l.lower() and "denied" in l.lower()]
+    owners = omx_owners(text, read_text(out_dir / "raw" / "ps.txt"))
+    mma = [line for line in text.splitlines() if "/dev/mma" in line and "denied" in line.lower()]
 
     gaps = [r["max_gap_ms"] for r in rows if "max_gap_ms" in r]
     verdict = []
-    if hal and not inproc:
-        verdict.append("видео идёт через аппаратный декодер в HAL: " + ", ".join(sorted(set(hal))))
-    elif hal and inproc:
-        verdict.append("смешанно: HAL " + ", ".join(sorted(set(hal))) + " / в процессе " + ", ".join(sorted(set(inproc))))
+    for owner, names in owners.items():
+        verdict.append(owner + ": " + ", ".join(names))
     if allocs:
         verdict.append("создавались кодеки: " + ", ".join("%s ×%d" % (k, v) for k, v in sorted(allocs.items())))
-    if inproc and not hal:
-        verdict.append("OMX поднимается внутри процесса приложения: " + ", ".join(sorted(set(inproc))))
-    if mma and inproc and not hal:
-        verdict.append("SELinux блокирует /dev/mma (%d строк) — аппаратный путь недоступен, только софт" % len(mma))
+    if mma:
+        verdict.append("отказы доступа к /dev/mma: %d" % len(mma))
     if gaps:
         verdict.append("макс. пауза между кадрами: %s мс" % max(gaps))
-    if not hal and not allocs:
-        verdict.append("кодеков не видно: видео не перезапускали во время записи")
+    if not (owners or allocs):
+        verdict.append("в логе нет создания кодеков")
     print("  " + ("; ".join(verdict) if verdict else "кодеков в логе не видно"))
-    return {"rows": rows, "allocs": allocs, "hal": sorted(set(hal)), "inproc": sorted(set(inproc)),
+    return {"rows": rows, "allocs": allocs, "owners": owners,
             "mma": len(mma), "gaps": gaps, "layer": layer}
 
 
@@ -423,6 +570,8 @@ def reboot_and_wait(serial, extra):
         if out.strip() == "1":
             break
         time.sleep(5)
+    else:
+        sys.exit("ТВ не завершил загрузку за 5 минут")
     print("  система загрузилась, жду %d с до перезапуска кодеков" % extra, flush=True)
     time.sleep(extra)
 
@@ -456,9 +605,6 @@ def codec_chain(raw):
         m = re.search(r"Codec\[(\d+)\] not support, 0x([0-9a-fA-F]+)", l)
         if m:
             out["refused"].append((int(m.group(1)), int(m.group(2), 16)))
-        m = re.search(r"(?:mask|Mask)\D{0,12}(0x[0-9a-fA-F]+)", l)
-        if m and out["mask"] is None:
-            out["mask"] = m.group(1)
         if re.search(r"hash.?key", l, re.I) and ("fail" in l.lower() or "error" in l.lower()
                                                  or "not init" in l.lower() or "v1.0" in l or "v2.0" in l):
             out["hashkey"].append(l.strip())
@@ -487,67 +633,203 @@ def read_text(path):
         return ""
 
 
-def main():
-    argv = [a for a in sys.argv[1:] if not a.startswith("--")]
-    serial = argv[0] if argv else ""
-    playback = int(sys.argv[sys.argv.index("--playback") + 1]) if "--playback" in sys.argv else 90
-    remote_seconds = int(sys.argv[sys.argv.index("--remote-seconds") + 1]) \
-        if "--remote-seconds" in sys.argv else 45
-    do_remote = "--remote" in sys.argv
-    do_redact = "--no-redact" not in sys.argv
-    quick = "--quick" in sys.argv
-    auto = "--auto" in sys.argv
+def collect_inventory(serial, raw):
+    dex = Path(__file__).resolve().parent / "tv/omxprobe/VideoInventory.dex"
+    if not dex.is_file():
+        print("VideoInventory.dex missing, using dumpsys only")
+        return
+    remote = "/data/local/tmp/tv-inventory-%d.dex" % time.time_ns()
+    try:
+        rc, output = adb(serial, "push", str(dex), remote)
+        if not rc:
+            rc, output = adb(serial, "shell", f"chmod 444 {remote} && CLASSPATH={remote} app_process /system/bin VideoInventory")
+        entries = sorted(set(re.findall(r"^video/[\w.+-]+ [\w.-]+$", output, re.M)))
+        if rc or not entries:
+            print("MediaCodecList unavailable, using dumpsys only", rc)
+            return
+        (raw / "video_inventory.txt").write_text("\n".join(entries) + "\n", encoding="utf-8")
+    finally:
+        adb(serial, "shell", "rm -f " + remote)
 
+
+def video_summary(raw, codecs):
+    video = {d["name"] for mime, entries in codecs.items() if mime.startswith("video/")
+             for d in entries if not d["enc"]}
+    lines = ["== video decoders (rank: lower = higher priority)"]
+    inventory = read_text(raw / "video_inventory.txt").splitlines()
+    if inventory:
+        lines.append("  MediaCodecList (includes secure decoders):")
+        lines.extend("    " + entry for entry in inventory)
+    if video:
+        names = sorted(name for name in video if name.startswith("OMX.MS."))
+        lines.append("  OMX.MS video decoders listed: %d" % len(names))
+        if not names:
+            lines.append("  No OMX.MS video decoder in media.player inventory")
+    else:
+        lines.append("  Video inventory unavailable in media.player")
+    playback = read_text(raw.parent / "playback" / "codec_log.txt")
+    running = set(re.findall(r"\[(OMX\.MS\.[\w.]+\.Decoder)\] Now Executing", playback))
+    for name in sorted(running):
+        lines.append("  Executing during playback: " + name)
+    lines.append("== Picture settings (saved values)")
+    settings = read_text(raw / "settings_global.txt")
+    for key in ("mode", "backlight", "brightness", "contrast", "saturation", "gamma",
+                "white_balance11_enable", "white_balance11_gain"):
+        value = re.search(r"^picture_" + key + r"=(-?\d+)\s*$", settings, re.M)
+        if value:
+            lines.append("  " + key + "=" + value.group(1))
+    log = read_text(raw / "logcat.txt") + "\n" + playback
+    for panel, source in sorted(set(re.findall(r"Load PQ\] Panel index=(\d+), Source index=(\d+)", log))):
+        lines.append("  PQ panel=" + panel + " source=" + source)
+    for event in ("Parsing Panel ini Gamma Failed", "Write PQ Gamma AutoDownload FAILED"):
+        if event in log:
+            lines.append("  Observed in logcat: " + event)
+    return lines + ["", "== Decoder ranks"]
+
+
+def decoder_test(serial, raw):
+    base = Path(__file__).resolve().parent / "tv/omxprobe"
+    samples = {"avc": "libx264.mp4", "hevc": "libx265.mp4", "vp9": "test.webm"}
+    files = [base / "DecodeCheck.dex"] + [base / "samples" / f for f in samples.values()]
+    if not all(path.is_file() for path in files):
+        return ["Missing test files. Extract the entire diagnostics ZIP."]
+    remote = "/data/local/tmp/mitv-check-%d" % time.time_ns()
+    if adb(serial, "shell", "mkdir " + remote, timeout=10)[0]:
+        return ["Cannot create test directory"]
+    results = []
+    try:
+        for path in files:
+            if adb(serial, "push", str(path), remote + "/" + path.name, timeout=30)[0]:
+                return ["Failed to copy " + path.name]
+        for codec, file in samples.items():
+            print("  Тест 720p • " + codec.upper(), flush=True)
+            cmd = (f"cd {remote} && chmod 444 DecodeCheck.dex && "
+                   f"CLASSPATH={remote}/DecodeCheck.dex app_process /system/bin DecodeCheck "
+                   f"{file} auto {file} c2.android.{codec}.decoder")
+            rc, text = adb(serial, "shell", cmd, timeout=45)
+            (raw / ("test_" + codec + ".txt")).write_text(redact(text), encoding="utf-8")
+            for name in ("auto", f"c2.android.{codec}.decoder"):
+                found = re.search(r"^" + re.escape(name) + r" -> ([\w.-]+) frames=(\d+) elapsed_ms=(\d+)", text, re.M)
+                if found:
+                    decoder, frames, elapsed = found.groups()
+                    status = "OK" if frames == "50" else "INCOMPLETE"
+                    results.append(f"{codec} {name}: {decoder} {frames}/50 frames {elapsed} ms {status}")
+                else:
+                    results.append(f"{codec} {name}: no completed decode (see test_{codec}.txt, rc={rc})")
+    finally:
+        names = " ".join(remote + "/" + path.name for path in files)
+        if adb(serial, "shell", f"rm -f {names}; rmdir {remote}", timeout=10)[0]:
+            print("Проверьте удаление тестовых файлов в " + remote)
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Mi TV • диагностика Android 9/11")
+    parser.add_argument("serial", nargs="?", help="ADB ID или IP:5555")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--full", action="store_true", help="полный отчёт с MediaCodecList и логами")
+    modes.add_argument("--quick", action="store_true", help="облегчённый снимок")
+    parser.add_argument("--playback", type=int, default=90, help="секунд видео, 0 для пропуска")
+    parser.add_argument("--self-test", action="store_true", help="проверить AVC, HEVC и VP9 на тестовых роликах 720p")
+    parser.add_argument("--remote", action="store_true", help="добавить тест пульта")
+    parser.add_argument("--remote-seconds", type=int, default=45)
+    parser.add_argument("--after-boot", action="store_true", help="перезагрузить телевизор перед сбором")
+    parser.add_argument("--auto", action="store_true", help="без ожидания Enter")
+    parser.add_argument("--no-redact", action="store_true", help="сохранить личные данные в логах")
+    opts = parser.parse_args()
+    if opts.playback < 0 or opts.remote_seconds < 1:
+        parser.error("Проверьте длительность записи")
+    serial, playback, remote_seconds = opts.serial, opts.playback, opts.remote_seconds
+    do_remote, do_redact, quick, auto = opts.remote, not opts.no_redact, opts.quick, opts.auto
+    full = opts.full
     if not serial:
         _, out = run([ADB, "devices"])
         devs = [l.split()[0] for l in out.splitlines()[1:] if l.strip().endswith("\tdevice")
             and not l.split()[0].startswith("0.0.0.0:")]
         if not devs:
             sys.exit("No device in 'adb devices'. Run: adb connect <TV_IP>:5555")
+        if len(devs) != 1:
+            parser.error("Несколько устройств. Укажите ADB ID нужного телевизора.")
         serial = devs[0]
     print("device:", serial)
 
-    full = "--full" in sys.argv
+    if serial.startswith("-"):
+        parser.error("Некорректный идентификатор ADB")
+    if adb(serial, "get-state", timeout=10)[0]:
+        sys.exit("ТВ недоступен. Проверьте adb devices и разрешение на экране ТВ.")
+    print("1. Оставьте ТВ на главном экране." + (" Дождитесь подсказки перед запуском видео." if playback else ""), flush=True)
 
-    if "--after-boot" in sys.argv:
+    if opts.after_boot:
         reboot_and_wait(serial, 40)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     out_dir = Path("TV_Report_%s" % stamp)
     raw = out_dir / "raw"
-    raw.mkdir(parents=True, exist_ok=True)
+    raw.mkdir(parents=True, exist_ok=False)
+    (out_dir / "playback").mkdir(exist_ok=True)
 
-    if full:
-        libdir = raw / "libs"
-        libdir.mkdir(exist_ok=True)
-        for remote in ("/vendor/lib/libOMX.MStar.so", "/vendor/lib/libmi3.so",
-                       "/vendor/lib/libhashkey_ca.so"):
-            dest = libdir / Path(remote).name
-            rc, out = adb(serial, "pull", remote, str(dest), timeout=120)
-            print("  %-28s rc=%s" % ("pull " + Path(remote).name, rc), flush=True)
+    tests = []
+    status = []
+    result, cap = None, ""
+    codecs, omx_state = {}, ""
+    interrupted = False
+    try:
+        with capture_stream(serial, out_dir, do_redact):
+            if full:
+                collect_inventory(serial, raw)
+                libdir = raw / "libs"
+                libdir.mkdir(exist_ok=True)
+                for remote in ("/vendor/lib/libOMX.MStar.so", "/vendor/lib/libmi3.so",
+                               "/vendor/lib/libhashkey_ca.so"):
+                    dest = libdir / Path(remote).name
+                    rc, out = adb(serial, "pull", remote, str(dest), timeout=120)
+                    print("  %-28s rc=%s" % ("pull " + Path(remote).name, rc), flush=True)
 
-    print("\n=== система ===")
-    for name, cmd in COMMANDS:
-        if quick and name in HEAVY:
-            continue
-        if not full and name in FULL_ONLY:
-            continue
-        rc, text = shell(serial, cmd, root=name in ROOT_ONLY, timeout=240)
-        if do_redact:
-            text = redact(text)
-        (raw / ("%s.txt" % name)).write_text("$ %s\n(rc=%s)\n%s" % (cmd, rc, text), encoding="utf-8")
-        print("  %-18s rc=%-3s %8d" % (name, rc, len(text)), flush=True)
+            print("\n=== система ===")
+            for name, cmd in COMMANDS:
+                if quick and name in HEAVY:
+                    continue
+                if not full and name in FULL_ONLY:
+                    continue
+                rc, text = shell(serial, cmd, root=name in ROOT_ONLY, timeout=60)
+                status.append((name, rc, len(text)))
+                if do_redact:
+                    text = redact(text)
+                (raw / ("%s.txt" % name)).write_text("$ %s\n(rc=%s)\n%s" % (cmd, rc, text), encoding="utf-8")
+                print("  %-18s rc=%-3s %8d" % (name, rc, len(text)), flush=True)
 
-    codecs = parse_codec_list((raw / "media_player_list.txt").read_text(encoding="utf-8", errors="replace")) \
-        if (raw / "media_player_list.txt").exists() else {}
-    omx_state = (raw / "omx_state.txt").read_text(encoding="utf-8", errors="replace") \
-        if (raw / "omx_state.txt").exists() else ""
+            codecs = parse_codec_list((raw / "media_player_list.txt").read_text(encoding="utf-8", errors="replace")) \
+                if (raw / "media_player_list.txt").exists() else {}
+            omx_state = (raw / "omx_state.txt").read_text(encoding="utf-8", errors="replace") \
+                if (raw / "omx_state.txt").exists() else ""
 
-    result = video_probe(serial, playback, out_dir, do_redact, auto) if playback else None
-    cap = remote_probe(serial, remote_seconds, out_dir, do_redact, auto) if do_remote else ""
+            if opts.self_test:
+                tests = decoder_test(serial, raw)
+                print("\n".join(tests), flush=True)
+            result = video_probe(serial, playback, out_dir, do_redact, auto) if playback else None
 
+            if playback:
+                print("3. Видео можно остановить. Сохраняю состояние системы и ошибки.", flush=True)
+                for name, cmd in (("kernel_after", "dmesg -r"), ("metrics_after", "dumpsys media.metrics"),
+                                  ("display_after", "dumpsys SurfaceFlinger"), ("memory_after", "cat /proc/meminfo; cat /proc/diskstats")):
+                    rc, text = shell(serial, cmd, root=name in ("kernel_after", "memory_after"), timeout=20)
+                    status.append((name, rc, len(text)))
+                    (out_dir / "playback" / (name + ".txt")).write_text(redact(text) if do_redact else text, encoding="utf-8")
+            if do_remote:
+                cap = remote_probe(serial, remote_seconds, out_dir, do_redact, auto)
+    except (KeyboardInterrupt, EOFError, RuntimeError) as error:
+        interrupted = True
+        print("Сбор прерван. Упаковываю доступные данные.", error)
+    (out_dir / "commands.tsv").write_text("probe\trc\tchars\n" + "".join(
+        f"{name}\t{rc}\t{size}\n" for name, rc, size in status), encoding="utf-8")
     lines = ["Diagnostic report for the Android 11 TV port", "collected: %s" % stamp, ""]
-    lines += ["== build", (raw / "build_info.txt").read_text(encoding="utf-8", errors="replace").strip(), ""]
+    if interrupted:
+        lines.append("INCOMPLETE: collection interrupted")
+    lines += ["== build", read_text(raw / "build_info.txt").strip(), ""]
+    if tests:
+        lines += ["== Synthetic video 720p, no display"] + tests
+    lines += summarize(out_dir)
+    lines.append("Nonzero exit codes: " + ", ".join(name for name, rc, size in status if rc))
     omx_lines = [l for l in omx_state.splitlines() if "media.codec hw" in l or "media.omx" in l
                  or l.startswith("running") or l.startswith("stopped") or l.strip().isdigit()]
     lines += ["== OMX HAL", "\n".join(omx_lines).strip(), ""]
@@ -556,15 +838,7 @@ def main():
     lines += ["== OMX init script", omx_init.strip(), ""]
 
     chain = codec_chain(raw)
-    omx_ms = sum(1 for mime, decs in codecs.items() for d in decs
-                 if not d["enc"] and d["name"].startswith("OMX.MS."))
-    lines += ["== video decoders (rank: lower = higher priority)",
-              "  hardware OMX.MS decoders: %d" % omx_ms]
-    if omx_ms < 5:
-        lines.append("  WARNING: HAL did not register the video decoders, apps fall back to software")
-        if chain["list"]:
-            lines.append("  cause: HAL enumerated only %d components, the video ones were rejected by VD"
-                         % len(chain["list"]))
+    lines += video_summary(raw, codecs)
     for mime in ("video/avc", "video/hevc", "video/x-vnd.on2.vp9", "video/av01", "video/x-vnd.on2.vp8"):
         decs = [d for d in codecs.get(mime, []) if not d["enc"]]
         if not decs:
@@ -588,10 +862,10 @@ def main():
     if chain["refused"]:
         idx = sorted({i for i, _ in chain["refused"]})
         lines.append("  refused codec indexes: %s" % ", ".join(map(str, idx)))
-    for l in dict.fromkeys(chain["hashkey"])[:5]:
+    for l in list(dict.fromkeys(chain["hashkey"]))[:5]:
         lines.append("  hashkey: " + l[-160:])
     for l in dict.fromkeys(chain["errors"][:8]):
-        lines.append("  kernel: " + l[-160:])
+        lines.append("  diagnostic: " + l[-160:])
     lines.append("")
 
     vdec = [l for l in read_text(raw / "vdec_nodes.txt").splitlines() if l.strip()][:12]
@@ -599,10 +873,12 @@ def main():
         lines += ["== VD nodes / drivers"] + ["  " + l for l in vdec] + [""]
     if result:
         lines += ["== playback"]
-        if result["hal"]:
-            lines.append("  hardware via HAL: " + ", ".join(result["hal"]))
-        if result["inproc"]:
-            lines.append("  OMX in app process: " + ", ".join(result["inproc"]))
+        if not result["gaps"]:
+            lines.append("No frame intervals measured. Check playback and SurfaceView availability.")
+        if not result["allocs"] and not result["owners"]:
+            lines.append("No codec creation recorded. Restart the clip at the video prompt.")
+        for owner, names in result["owners"].items():
+            lines.append("  OMX created in " + owner + ": " + ", ".join(names))
         if result["allocs"]:
             lines.append("  codecs created: " + ", ".join("%s x%d" % (k, v) for k, v in result["allocs"].items()))
         lines.append("  /dev/mma denials: %d" % result["mma"])
@@ -614,6 +890,8 @@ def main():
     if cap:
         lines += ["== remote", "events: %d" % cap.count("0001")]
 
+    if do_redact:
+        lines = [redact(line) for line in lines]
     (out_dir / "report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     zip_path = out_dir.with_suffix(".zip")
@@ -622,7 +900,11 @@ def main():
             if f.is_file():
                 z.write(f, f.relative_to(out_dir))
     print("\nreport:", (out_dir / "report.txt").resolve())
+    with zipfile.ZipFile(zip_path) as archive:
+        if archive.testzip() is not None:
+            raise RuntimeError("Ошибка проверки ZIP")
     print("archive:", zip_path.resolve())
+    print("Проверьте архив на личные данные перед отправкой. Сводка в report.txt, ошибки в warnings-errors.txt.")
 
 
 if __name__ == "__main__":
