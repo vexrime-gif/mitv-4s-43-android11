@@ -1,5 +1,5 @@
-# Android 11 v1.7.2 (machuca 1065) — Xiaomi Mi TV 4S 43" (L43M5-5ARUM / nino)
+# Android 11 v1.7.3-perf (machuca 1065) — Xiaomi Mi TV 4S 43" (L43M5-5ARUM / nino)
 # wipedata: clean /data, required when coming from Android 9
-92b1f0d71d428f28389af6afaffea0d1ab232592f788d44e634541f21eac5d04  MiTVUpgrade_6886_wipedata.bin
+7363b8aa289e52732e5c6d6d2a77728149a3e5ac3bcaf13373c1cd7be8777743  MiTVUpgrade_6886_wipedata.bin
 # keepdata: upgrade of an existing Android 11 install, keeps apps and accounts
-196f13a8dd977097edcc684159dace1bfad48af382a78a1c2f81ef66c563cc90  MiTVUpgrade_6886_keepdata.bin
+e31da782f1b5a8252be96b5c4f4c239c8636e7e83bfa6a4c89731495fc27341f  MiTVUpgrade_6886_keepdata.bin
