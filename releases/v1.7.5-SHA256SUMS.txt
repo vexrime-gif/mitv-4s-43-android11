@@ -1,3 +1,2 @@
 aa3f51e9a32ab288d6544e18632745ab5e16736b7e7107d7e99b36633ac22d0f  keepdata/MiTVUpgrade_6886.bin
 acb34b02afecd043f3c4a5c2ae9f7fba321156cf02d35fc31fb0c83aec0e4936  wipedata/MiTVUpgrade_6886.bin
-c6566ee6e5eaa2742463d17f4af21dfce249edb3917297a323b119ce89198b8c  NinoHome-4.6.0.apk
