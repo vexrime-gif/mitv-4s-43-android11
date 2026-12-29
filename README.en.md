@@ -46,18 +46,38 @@
 
 ## Downloads
 
+### v1.7.5 · Pre-release
+
+> [!WARNING]
+> **L43M5-5ARUM (nino) only.** A full v1.7.5 flash has not been tested on the TV. Back up important data before installing.
+
+| Starting point | v1.7.5 package | Effect on data |
+| :--- | :--- | :--- |
+| This Android 11 port | [**keepdata**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.5-keepdata) | Keeps apps, accounts and settings |
+| Android 9 or a clean install | [**wipedata**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.5-wipedata) | **Erases everything in `/data`** |
+
+[Launcher only · APK](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/download/v1.7.5-keepdata/NinoHome-4.6.0.apk) · [Check the image](./tools/check_update.py) · [Release notes and tests](./releases/v1.7.5.md) · [v1.7.5 SHA-256 checksums](./releases/v1.7.5-SHA256SUMS.txt)
+
+- **NinoHome 4.6.0** ranks exact matches first, restores focus to the search button and remembers the last input. It reuses unchanged app details for faster list updates.
+- **Certificates.** Android and `tvconfig` now share 124 root certificates, down from 189. The set combines Mozilla’s December 3, 2026 bundle and AOSP 17 QPR2.
+- **Fonts.** The update adds 1,067 symbols and three Medeo Mono styles. Host tests covered 3,972 Unicode 18 emoji sequences.
+- **System.** Startup preserves custom animation settings and trims caches only when storage runs low. Filesystem metadata was repaired in the `3rd_rw`, `factory_a` and `tvservice` images.
+- Android and ICU now use the same 2026f time zone data. All 597 identifiers are retained.
+
+### v1.7.3-perf · Stable release
+
 Both releases package `MiTVUpgrade_6886.bin`. Confirm the SHA-256 hash in [Checksums](#checksums) before copying to USB.
 
 | Build | Recommended For | Size | Release |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.7.3-perf wipedata" src="https://img.shields.io/badge/Download-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-wipedata) |
+| **`wipedata`** | **Required when upgrading from Android 9.** Wipes `/data` for a clean install.[^2] | 1.87 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.7.3-perf wipedata" src="https://img.shields.io/badge/Download-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-wipedata) |
 | **`keepdata`** | **Updating an existing Android 11 port.** Preserves apps, accounts, and settings. | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Download-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Download v1.7.3-perf keepdata" src="https://img.shields.io/badge/Download-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-keepdata) |
 
 ---
 
 <a id="changes"></a>
 
-## What's inside
+## What's inside · v1.7.3-perf
 
 | Area | Change |
 | :--- | :--- |
@@ -193,7 +213,7 @@ flowchart LR
 
 <a id="gallery"></a>
 
-## Gallery
+## Gallery · NinoHome 4.4.0
 
 <table>
   <tr>
@@ -285,7 +305,7 @@ flowchart LR
 
 ## Verify Checksums
 
-Compare your hash output with the official values below (also stored in [`SHA256SUMS.txt`](SHA256SUMS.txt)):
+For **v1.7.5**, use the [separate SHA-256 checksums](./releases/v1.7.5-SHA256SUMS.txt). The values below and [`SHA256SUMS.txt`](SHA256SUMS.txt) apply to **v1.7.3-perf**.
 
 ```text
 # v1.7.3-perf-wipedata (MiTVUpgrade_6886.bin)

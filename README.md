@@ -46,18 +46,38 @@
 
 ## Скачать прошивку
 
+### v1.7.5 · Тестовая сборка
+
+> [!WARNING]
+> **Только для L43M5-5ARUM (nino).** Полную прошивку v1.7.5 на телевизоре ещё не проверяли. Сохраните важные данные перед установкой.
+
+| Какая система установлена | Пакет v1.7.5 | Что будет с данными |
+| :--- | :--- | :--- |
+| Этот порт Android 11 | [**keepdata**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.5-keepdata) | Приложения, аккаунты и настройки сохраняются |
+| Android 9 или нужна чистая установка | [**wipedata**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.5-wipedata) | **Все данные в `/data` будут удалены** |
+
+[Только лаунчер · APK](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/download/v1.7.5-keepdata/NinoHome-4.6.0.apk) · [Проверить образ](./tools/check_update.py) · [Описание и результаты проверок](./releases/v1.7.5.md) · [SHA-256 для v1.7.5](./releases/v1.7.5-SHA256SUMS.txt)
+
+- **NinoHome 4.6.0** показывает точные совпадения первыми, возвращает фокус на кнопку поиска и запоминает последний источник сигнала. Для ускорения обновления списка лаунчер повторно использует данные неизменившихся приложений.
+- **Сертификаты.** Android и `tvconfig` используют один набор из 124 корневых сертификатов вместо 189. Источники — Mozilla от 3 декабря 2026 года и AOSP 17 QPR2.
+- **Шрифты.** Добавлены 1 067 символов и три начертания Medeo Mono. На компьютере проверены 3 972 последовательности эмодзи Unicode 18.
+- **Система.** При загрузке сохраняются выбранные настройки анимации, а кэш очищается только при нехватке места. Исправлены метаданные файловых систем в образах `3rd_rw`, `factory_a` и `tvservice`.
+- Часовые пояса Android и ICU синхронизированы на версии 2026f. Сохранены 597 идентификаторов.
+
+### v1.7.3-perf · Стабильная сборка
+
 Оба релиза содержат образ `MiTVUpgrade_6886.bin`. Перед записью на флешку сверьте контрольную сумму в разделе [Проверка SHA-256](#checksums).
 
 | Сборка | Назначение | Размер | Релиз |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 2.00 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.7.3-perf wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-wipedata) |
-| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 2.00 ГБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.7.3-perf keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-keepdata) |
+| **`wipedata`** | **Обязательно при переходе с Android 9.** Полностью очищает `/data` для чистой установки.[^2] | 1,87 ГиБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.7.3-perf wipedata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-wipedata) |
+| **`keepdata`** | **Обновление уже установленного порта Android 11.** Сохраняет приложения, аккаунты и настройки. | 1,86 ГиБ | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Скачать v1.7.3-perf keepdata" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-keepdata) |
 
 ---
 
 <a id="changes"></a>
 
-## Что сделано
+## Что сделано · v1.7.3-perf
 
 | Область | Что сделано |
 | :--- | :--- |
@@ -194,7 +214,7 @@ flowchart LR
 
 <a id="gallery"></a>
 
-## Галерея
+## Галерея · NinoHome 4.4.0
 
 <table>
   <tr>
@@ -286,7 +306,7 @@ flowchart LR
 
 ## Проверка контрольных сумм
 
-Сверьте полученный хэш с официальными значениями ниже (актуальные суммы также хранятся в [`SHA256SUMS.txt`](SHA256SUMS.txt)):
+Для **v1.7.5** используйте [отдельные суммы SHA-256](./releases/v1.7.5-SHA256SUMS.txt). Значения ниже и файл [`SHA256SUMS.txt`](SHA256SUMS.txt) относятся к **v1.7.3-perf**.
 
 ```text
 # v1.7.3-perf-wipedata (MiTVUpgrade_6886.bin)

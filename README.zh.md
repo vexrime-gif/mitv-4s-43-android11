@@ -46,18 +46,38 @@
 
 ## 下载固件
 
+### v1.7.5 · 预发布版
+
+> [!WARNING]
+> **仅适用于 L43M5-5ARUM（nino）。** 尚未在电视上完成 v1.7.5 整包刷机测试。安装前请备份重要数据。
+
+| 当前系统或安装方式 | v1.7.5 固件包 | 数据处理方式 |
+| :--- | :--- | :--- |
+| 已安装本项目的 Android 11 移植版 | [**keepdata**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.5-keepdata) | 保留应用、账号和设置 |
+| Android 9 或全新安装 | [**wipedata**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.5-wipedata) | **清空 `/data` 分区中的所有数据** |
+
+[仅下载启动器 · APK](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/download/v1.7.5-keepdata/NinoHome-4.6.0.apk) · [校验固件包](./tools/check_update.py) · [更新说明与测试结果](./releases/v1.7.5.md) · [v1.7.5 SHA-256 校验值](./releases/v1.7.5-SHA256SUMS.txt)
+
+- **NinoHome 4.6.0** 优先显示完全匹配的结果，退出搜索时将焦点移回搜索按钮，并记住上次选择的信号源。刷新应用列表时会复用未变更的应用信息，减少重复加载。
+- **证书。** Android 和 `tvconfig` 使用相同的根证书集，数量从 189 个调整为 124 个，来源为 Mozilla 2026 年 12 月 3 日的证书包和 AOSP 17 QPR2。
+- **字体。** 新增 1,067 个符号和三种 Medeo Mono 字体样式。在电脑上测试了 3,972 个 Unicode 18 表情符号序列。
+- **系统。** 启动时保留自定义动画设置，仅在存储空间不足时清理缓存。修复了 `3rd_rw`、`factory_a` 和 `tvservice` 三个分区镜像的文件系统元数据。
+- Android 和 ICU 已同步至 2026f 版时区数据，保留了全部 597 个时区标识符。
+
+### v1.7.3-perf · 稳定版
+
 两个 Release 均包含 `MiTVUpgrade_6886.bin`。写入 U 盘前，请在 [校验 SHA-256](#checksums) 中核对哈希。
 
 | 版本 | 适用场景 | 大小 | Release |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 2.00 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.7.3-perf wipedata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-wipedata) |
-| **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 2.00 GB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.7.3-perf keepdata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-keepdata) |
+| **`wipedata`** | **从 Android 9 升级时必选。** 会完全清空 `/data`，进行全新安装。[^2] | 1.87 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.7.3-perf wipedata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-wipedata) |
+| **`keepdata`** | **更新已安装的 Android 11 移植版。** 保留应用、账号和设置。 | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="下载 v1.7.3-perf keepdata" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-keepdata) |
 
 ---
 
 <a id="changes"></a>
 
-## 包含内容
+## 包含内容 · v1.7.3-perf
 
 | 方面 | 内容 |
 | :--- | :--- |
@@ -194,7 +214,7 @@ flowchart LR
 
 <a id="gallery"></a>
 
-## 图库
+## 图库 · NinoHome 4.4.0
 
 <table>
   <tr>
@@ -286,7 +306,7 @@ flowchart LR
 
 ## 校验 SHA-256
 
-将计算出的哈希与下方官方值比对（最新校验值也保存在 [`SHA256SUMS.txt`](SHA256SUMS.txt) 中）：
+**v1.7.5** 请使用[单独的 SHA-256 校验值](./releases/v1.7.5-SHA256SUMS.txt)。下方数值及 [`SHA256SUMS.txt`](SHA256SUMS.txt) 仅适用于 **v1.7.3-perf**。
 
 ```text
 # v1.7.3-perf-wipedata (MiTVUpgrade_6886.bin)

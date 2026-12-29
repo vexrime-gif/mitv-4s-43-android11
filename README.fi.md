@@ -46,18 +46,38 @@
 
 ## Lataukset
 
+### v1.7.5 · Esijulkaisu
+
+> [!WARNING]
+> **Vain mallille L43M5-5ARUM (nino).** Koko v1.7.5-laiteohjelmiston asennusta ei ole vielä testattu televisiossa. Varmuuskopioi tärkeät tiedot ennen asennusta.
+
+| Lähtötilanne | v1.7.5-paketti | Vaikutus tietoihin |
+| :--- | :--- | :--- |
+| Tämä Android 11 -portti | [**keepdata**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.5-keepdata) | Säilyttää sovellukset, tilit ja asetukset |
+| Android 9 tai puhdas asennus | [**wipedata**](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.5-wipedata) | **Poistaa kaikki tiedot `/data`-osiosta** |
+
+[Pelkkä käynnistyssovellus · APK](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/download/v1.7.5-keepdata/NinoHome-4.6.0.apk) · [Tarkista laiteohjelmisto](./tools/check_update.py) · [Julkaisutiedot ja testitulokset](./releases/v1.7.5.md) · [Version v1.7.5 SHA-256-tarkistussummat](./releases/v1.7.5-SHA256SUMS.txt)
+
+- **NinoHome 4.6.0** näyttää tarkat osumat ensin, palauttaa kohdistuksen hakupainikkeeseen ja muistaa viimeksi käytetyn tulolähteen. Sovellusluettelo päivittyy nopeammin, koska muuttumattomien sovellusten tietoja käytetään uudelleen.
+- **Varmenteet.** Android ja `tvconfig` käyttävät samoja 124 juurivarmennetta aiemman 189 sijaan. Lähteinä ovat Mozillan 3.12.2026 julkaisema varmennepaketti ja AOSP 17 QPR2.
+- **Fontit.** Mukana on 1 067 uutta merkkiä ja kolme uutta Medeo Mono -leikkausta. Tietokoneella testattiin 3 972 Unicode 18 -emojiyhdistelmää.
+- **Järjestelmä.** Käynnistys säilyttää käyttäjän animaatioasetukset ja siivoaa välimuistia vain, kun tallennustila on vähissä. Tiedostojärjestelmän metatiedot korjattiin osioiden `3rd_rw`, `factory_a` ja `tvservice` levykuvissa.
+- Android ja ICU käyttävät nyt samoja 2026f-aikavyöhyketietoja. Kaikki 597 tunnistetta säilyvät.
+
+### v1.7.3-perf · Vakaa julkaisu
+
 Molemmat julkaisut sisältävät `MiTVUpgrade_6886.bin` -tiedoston. Tarkista SHA-256-tiiviste kohdasta [Tarkistussummat](#checksums) ennen USB-muistille kopiointia.
 
 | Asennus | Suositeltu tilanne | Koko | Julkaisu |
 | :--- | :--- | :---: | :---: |
-| **`wipedata`** | **Pakollinen siirryttäessä Android 9:stä.** Tyhjentää `/data`-osion puhdasta asennusta varten.[^2] | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.7.3-perf wipedata" src="https://img.shields.io/badge/Lataa-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-wipedata) |
-| **`keepdata`** | **Jo asennetun Android 11 -portin päivitys.** Säilyttää sovellukset, tilit ja asetukset. | 1.86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.7.3-perf keepdata" src="https://img.shields.io/badge/Lataa-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-keepdata) |
+| **`wipedata`** | **Pakollinen siirryttäessä Android 9:stä.** Tyhjentää `/data`-osion puhdasta asennusta varten.[^2] | 1,87 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.7.3-perf wipedata" src="https://img.shields.io/badge/Lataa-v1.7.3-perf%20wipedata-0066CC?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-wipedata) |
+| **`keepdata`** | **Jo asennetun Android 11 -portin päivitys.** Säilyttää sovellukset, tilit ja asetukset. | 1,86 GiB | [<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Lataa-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=24292F&logo=github&logoColor=FFFFFF" /><img alt="Lataa v1.7.3-perf keepdata" src="https://img.shields.io/badge/Lataa-v1.7.3-perf%20keepdata-4338CA?style=for-the-badge&labelColor=1D1D1F&logo=github&logoColor=FFFFFF" /></picture>](https://github.com/vexrime-gif/mitv-4s-43-android11/releases/tag/v1.7.3-perf-keepdata) |
 
 ---
 
 <a id="changes"></a>
 
-## Mitä mukana
+## Mitä mukana · v1.7.3-perf
 
 | Alue | Sisältö |
 | :--- | :--- |
@@ -194,7 +214,7 @@ flowchart LR
 
 <a id="gallery"></a>
 
-## Galleria
+## Galleria · NinoHome 4.4.0
 
 <table>
   <tr>
@@ -286,7 +306,7 @@ flowchart LR
 
 ## Tarkistussummat
 
-Vertaa laskettua tiivistettä alla oleviin virallisiin arvoihin (myös tiedostossa [`SHA256SUMS.txt`](SHA256SUMS.txt)):
+Käytä versiolle **v1.7.5** [erillisiä SHA-256-tarkistussummia](./releases/v1.7.5-SHA256SUMS.txt). Alla olevat arvot ja tiedosto [`SHA256SUMS.txt`](SHA256SUMS.txt) koskevat versiota **v1.7.3-perf**.
 
 ```text
 # v1.7.3-perf-wipedata (MiTVUpgrade_6886.bin)
